@@ -205,7 +205,7 @@ function tray(k, [w, d, h, a, b]) {
       p.flap([-dx, -L - b], [w + dx, -L - b], Math.min(h * 0.4, 8), a * 0.06);
     }
   } else if (k === "correo") {
-    const s = Math.min(d * 0.24, 20);
+    const s = Math.min(d * 0.24, 20, h);
     p.rect(0, -h, w, h);
     p.rect(0, -h - d, w, d);
     p.flap([0, -h - d], [w, -h - d], s, w * 0.12);

@@ -249,7 +249,17 @@ function unfold(faces, cells) {
       if (count === 3) reverse.push(u);
     }
   }
-  return { faces: [...result.values()], lines, flat, reverse };
+  return {
+    faces: [...result.values()],
+    lines,
+    flat,
+    reverse,
+    source: cells
+      ? [...result.keys()].map((i) =>
+          faces[i].map((key) => key.split(",").map(Number)),
+        )
+      : null,
+  };
 }
 const center2 = ([a, b]) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 const cache = new Map();
@@ -267,6 +277,7 @@ export function solids(k, w) {
       scale = ([x, y]) => [x * w, y * w];
     for (const f of net.faces) p.face(f.map(scale));
     const g = p.end();
+    if (net.source) g.voxels = net.source;
     g.fold = g.fold.filter(
       (edge) =>
         !net.flat.some((u) => dist(center2(edge), scale(center2(u))) < 1e-5),

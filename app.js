@@ -199,6 +199,45 @@ function fields() {
   });
   render();
 }
+let studio,
+  active = q.get("vista") === "3d",
+  revision = 0;
+for (const [id, key] of [
+  ["stock", "grosor"],
+  ["tolerance", "reserva"],
+]) {
+  const input = $("#" + id);
+  if (q.has(key)) input.value = q.get(key);
+  if (!input.validity.valid) input.value = input.defaultValue;
+  input.oninput = render;
+}
+$("#flat").onclick = () => {
+  active = false;
+  render();
+};
+$("#solid").onclick = () => {
+  active = true;
+  render();
+};
+async function showStudio() {
+  const token = ++revision;
+  $("#flat").setAttribute("aria-pressed", !active);
+  $("#solid").setAttribute("aria-pressed", active);
+  $("#view").hidden = $(".legend").hidden = active;
+  $("#studio").hidden = !active;
+  studio?.stop();
+  if (!active) return;
+  try {
+    const lib = await import("./folding/studio.js");
+    if (token !== revision) return;
+    studio ??= lib.studio();
+    studio.update(k, values, g, drawing === g ? -1 : Number($("#part").value));
+  } catch (err) {
+    console.error(err);
+    $("#fit").textContent =
+      "Error al cargar la vista 3D. Recarga la página o usa el plano 2D.";
+  }
+}
 function render() {
   let error = "";
   try {
@@ -228,6 +267,7 @@ function render() {
   }
   $("#reverse").hidden = !g?.reverse?.length;
   preview();
+  showStudio();
   page = drawing && sheet(drawing, $("#paper").value);
   $("#notice").textContent = !g
     ? error
@@ -251,6 +291,11 @@ function render() {
     });
     if (drawing !== g) p.set("pieza", String(Number(select.value) + 1));
     values.forEach((v, i) => p.set("m" + i, v));
+    if (active) {
+      p.set("vista", "3d");
+      p.set("grosor", $("#stock").value);
+      p.set("reserva", $("#tolerance").value);
+    }
     history.replaceState(null, "", "?" + p);
   }
 }

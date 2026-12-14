@@ -98,9 +98,9 @@ add(
 add(
   "separador",
   "Separador de celdas",
-  "Ancho celda|Fondo celda|Alto|Columnas|Filas|Grosor",
+  "Ancho celda|Fondo celda|Alto|Columnas|Filas|Ranura",
   [32, 25, 20, 3, 4, 1],
-  "Orienta las ranuras de una serie hacia arriba y las de la otra hacia abajo. Encaja las tiras a media altura. El grosor fija la ranura.",
+  "Orienta las ranuras de una serie hacia arriba y las de la otra hacia abajo. Encaja las tiras a media altura. Ajusta el ancho de ranura al espesor del material.",
 );
 add(
   "inserto",
@@ -292,7 +292,7 @@ export function dimension(name) {
           ? [1, 45]
           : [20, 160];
   if (name.endsWith("%")) return [0, 50];
-  if (name === "Grosor" || name === "Holgura") return [0.1, 100, false, true];
+  if (name === "Ranura" || name === "Holgura") return [0.1, 100, false, true];
   if (name === "Curva") return [-100, 100, false, true];
   if (
     [

@@ -198,9 +198,9 @@ Marca las curvas sin cortar, pega el lateral y presiona los arcos hacia el inter
 
 Archivo `separador` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=separador)
 
-Ancho celda 32 mm · Fondo celda 25 mm · Alto 20 mm · Columnas 3 · Filas 4 · Grosor 1 mm
+Ancho celda 32 mm · Fondo celda 25 mm · Alto 20 mm · Columnas 3 · Filas 4 · Ranura 1 mm
 
-Orienta las ranuras de una serie hacia arriba y las de la otra hacia abajo. Encaja las tiras a media altura. El grosor fija la ranura.
+Orienta las ranuras de una serie hacia arriba y las de la otra hacia abajo. Encaja las tiras a media altura. Ajusta el ancho de ranura al espesor del material.
 
 ## Bandeja acomodadora
 

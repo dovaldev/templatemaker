@@ -2,9 +2,23 @@
 
 [Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 62 plantillas en SVG, PDF y DXF](plantillas/)
 
-[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v2.1.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
+[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.0.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad, el papel y la pieza seleccionada. No necesitas una cuenta.
+
+## Montaje 3D y espesor
+
+Abre la [caja que explota en 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&vista=3d) y pulsa Desmontar o Montar. Puedes pausar, recorrer el movimiento con el deslizador, girar con el ratón, el dedo o las flechas, separar piezas y cambiar el zoom. La etiqueta de regalo es plana. En la vista 3D, Compartir también conserva grosor y reserva.
+
+[Three.js](https://github.com/mrdoob/three.js) proporciona las transformaciones y rotaciones en el espacio. [Earcut](https://github.com/mapbox/earcut) triangula las caras y los orificios. El visor dibuja los dos lados y los cantos en un canvas con un búfer de profundidad propio. Funciona sin WebGL. El código de montaje y las pruebas están en este repositorio. El solucionador de Soma puede regenerar las posiciones mediante `node folding/solve.mjs > folding/solution.json`.
+
+El grosor inicial de 0,30 mm y la reserva de 0,10 mm son ejemplos. Para estimar el espesor, mide diez hojas juntas y divide por diez. La reserva es una tolerancia adicional elegida por el usuario. Las cotas del plano se miden entre pliegues. Cambiar el espesor modifica el visor y la estimación, sin alterar los archivos de corte. Para corregirlos, ajusta las medidas de diseño.
+
+- Para tapas se compara la separación mínima lateral de los perfiles montados con el espesor de dos medias paredes y una capa extra por la unión interior. En el cajón se usa el juego de la funda por lado con la misma reserva de material.
+- El separador compara cada cruce de ranuras y descuenta una hoja del ancho. El inserto compara la profundidad del fondo con la altura disponible. El visor da un margen numérico en estos 14 modelos. En los demás, indica qué medidas o uniones se han comprobado.
+- Las pruebas geométricas comparan los bordes seleccionados de cada cuerpo con sus aberturas previstas en la superficie media, antes de añadir espesor. En la almohada solo se comparan las costuras longitudinales. En diseños curvos, pestañas, fuelles y cierres superpuestos, la animación es aproximada. El recorrido ilustra el montaje y puede atravesar otras caras. No certifica la ausencia de colisiones ni modela la elasticidad, el hendido, el adhesivo o las tolerancias de la máquina. Comprueba el resultado en el material definitivo al 100 %.
+
+Ejecuta `node qa/measurements.mjs | node qa/assembly.mjs` con pipefail activo para revisar los modelos en tres estados. Con el sitio servido, `node preview3d.mjs` prueba el visor en Chrome y acepta una URL como argumento.
 
 ## Libertad para usar los diseños
 

@@ -4,6 +4,8 @@ import { readFileSync as read } from "node:fs";
 const html = read("public/creditos.html", "utf8");
 const lock = JSON.parse(read("package-lock.json", "utf8"));
 const files = {
+  three: "LICENSE",
+  earcut: "LICENSE",
   lucide: "LICENSE",
   "@fontsource-variable/manrope": "LICENSE",
   "@pdf-lib/standard-fonts": "LICENSE.md",

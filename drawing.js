@@ -96,9 +96,11 @@ export function piece() {
   const edges = new Map(),
     fold = [],
     faces = [],
-    holes = [];
+    holes = [],
+    windows = [];
   function outline(points, hole = false) {
     if (!hole) faces.push(points);
+    else windows.push(points);
     points.forEach((a, i) => {
       const b = points[(i + 1) % points.length];
       if (dist(a, b) < 1e-7) return;
@@ -129,7 +131,7 @@ export function piece() {
   };
   function end() {
     const cut = [...edges.values(), ...holes];
-    return { ...bounds(cut.flat()), cut, faces, fold };
+    return { ...bounds(cut.flat()), cut, faces, fold, windows };
   }
   return {
     face: (p) => outline(p),

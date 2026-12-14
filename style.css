@@ -222,7 +222,7 @@ select {
   border-radius: 8px;
   padding: 6px;
 }
-span:before {
+.legend span:before {
   content: "";
   display: inline-block;
   width: 25px;
@@ -230,7 +230,7 @@ span:before {
   border-top: 2px solid #152451;
   margin-right: 6px;
 }
-span + span:before {
+.legend span + span:before {
   border-top: 2px dashed #4363ed;
 }
 output {
@@ -435,4 +435,109 @@ article {
 }
 #pieces label {
   margin: 4px 0;
+}
+article {
+  min-width: 0;
+}
+.stage {
+  position: relative;
+}
+#scene {
+  display: block;
+  width: 100%;
+  height: clamp(235px, 35vh, 410px);
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 10px 9px #20295721);
+}
+#scene:active {
+  cursor: grabbing;
+}
+.zoom {
+  position: absolute;
+  right: 0;
+  top: 14px;
+  display: grid;
+  gap: 4px;
+}
+.zoom button {
+  width: 34px;
+  height: 34px;
+  font-size: 18px;
+  padding: 0;
+}
+.orbit {
+  color: #516182;
+  min-height: 32px;
+}
+#separation {
+  font-size: 13px;
+  gap: 7px;
+  margin: 0;
+}
+#apart {
+  width: auto;
+}
+#motion label {
+  gap: 14px;
+  font-size: 13px;
+}
+#progress {
+  flex: 1;
+  padding: 0;
+  accent-color: #405cf4;
+  cursor: pointer;
+}
+#percent {
+  min-width: 48px;
+  text-align: right;
+}
+#motion button {
+  flex: 1;
+}
+#assemble {
+  background: #405cf4;
+  color: white;
+  border-color: #405cf4;
+}
+.stock {
+  margin: 12px 0;
+  background: #ffffffed;
+  border: 1px solid #dce1ed;
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.stock label {
+  flex: 1;
+  justify-content: start;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+.stock input {
+  padding: 5px;
+  width: 78px;
+}
+.stock summary {
+  cursor: pointer;
+  color: #344fcf;
+  font-weight: 700;
+  margin-top: 5px;
+}
+@media (max-width: 950px) {
+  .modes button,
+  #share,
+  #motion button {
+    font-size: 12px;
+    padding: 9px 7px;
+  }
+  .modes {
+    gap: 4px;
+  }
+  #share svg {
+    display: none;
+  }
 }

@@ -1,0 +1,138 @@
+import { model3d } from "./engine.js";
+import { paint } from "./render.js";
+import { inspect } from "./fit.js";
+const el = (id) => document.getElementById(id);
+const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
+export function studio() {
+  const canvas = el("scene"),
+    slider = el("progress"),
+    apart = el("apart"),
+    result = el("fit");
+  let model,
+    az = 0,
+    tilt = 0,
+    zoom = 1,
+    t = 1,
+    stock,
+    frame,
+    drag,
+    lastKey;
+  function draw() {
+    if (!model || !canvas.clientWidth) return;
+    const faces = model.draw(t, apart.checked ? 0.85 : 0, stock);
+    paint(
+      canvas,
+      faces,
+      stock,
+      az + 0.59 * t,
+      Math.PI / 2 - t * 0.94 + tilt,
+      zoom,
+    );
+    slider.value = t * 100;
+    el("percent").textContent = Math.round(t * 100) + " %";
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    el("pause").disabled = true;
+  }
+  function play(dir) {
+    stop();
+    if (dir === 1 && t === 1) t = 0;
+    if (dir === -1 && t === 0) t = 1;
+    apart.checked = false;
+    const start = performance.now(),
+      from = t;
+    el("pause").disabled = false;
+    function tick(now) {
+      t = clamp(from + (dir * (now - start)) / 4000, 0, 1);
+      draw();
+      if (dir === 1 ? t < 1 : t > 0) frame = requestAnimationFrame(tick);
+      else stop();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  el("pause").onclick = stop;
+  el("assemble").onclick = () => play(1);
+  el("unfold").onclick = () => play(-1);
+  slider.oninput = () => {
+    stop();
+    t = slider.valueAsNumber / 100;
+    draw();
+  };
+  apart.onchange = () => {
+    stop();
+    t = 1;
+    draw();
+  };
+  el("home").onclick = () => {
+    az = tilt = 0;
+    zoom = 1;
+    draw();
+  };
+  el("plus").onclick = () => {
+    zoom = Math.min(5, zoom * 1.25);
+    draw();
+  };
+  el("minus").onclick = () => {
+    zoom = Math.max(0.35, zoom / 1.25);
+    draw();
+  };
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    drag = e;
+  };
+  canvas.onlostpointercapture = () => (drag = null);
+  canvas.onpointermove = (e) => {
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    az -= (e.clientX - drag.clientX) * 0.012;
+    tilt += (e.clientY - drag.clientY) * 0.012;
+    drag = e;
+    draw();
+  };
+  canvas.onkeydown = (e) => {
+    if (!e.key.startsWith("Arrow")) return;
+    e.preventDefault();
+    az += e.key === "ArrowRight" ? 0.15 : e.key === "ArrowLeft" ? -0.15 : 0;
+    tilt += e.key === "ArrowUp" ? 0.15 : e.key === "ArrowDown" ? -0.15 : 0;
+    draw();
+  };
+  new ResizeObserver(draw).observe(canvas);
+  function update(k, values, g, selected) {
+    const valid =
+      g && el("stock").validity.valid && el("tolerance").validity.valid;
+    canvas.hidden = !valid;
+    for (const id of ["motion", "separation", "assemble", "unfold", "progress"])
+      el(id).hidden = !valid;
+    result.classList.remove("warn");
+    if (!valid) {
+      model = null;
+      result.textContent = g
+        ? "Introduce un grosor de 0,01 a 5 mm y una reserva de 0 a 5 mm."
+        : "Revisa las medidas del plano.";
+      return;
+    }
+    if (k !== lastKey) {
+      t = 1;
+      az = tilt = 0;
+      zoom = 1;
+      apart.checked = false;
+      lastKey = k;
+    }
+    stock = el("stock").valueAsNumber;
+    const all = model3d(k, values, g);
+    model = selected < 0 ? all : model3d(k, values, g, selected);
+    el("motion").hidden = k === "etiqueta";
+    el("separation").hidden = selected >= 0 || all.plans.length === 1;
+    if (el("separation").hidden) apart.checked = false;
+    const report = inspect(all, stock, el("tolerance").valueAsNumber);
+    result.classList.toggle("warn", report.warning);
+    result.textContent =
+      (report.warning
+        ? "Revisa el encaje. "
+        : report.margin !== null
+          ? "Margen estimado positivo. "
+          : "") + report.detail;
+    draw();
+  }
+  return { update, stop };
+}

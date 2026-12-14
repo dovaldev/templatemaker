@@ -47,7 +47,7 @@
     <div class="row download">
       <a
         id="zip"
-        href="https://github.com/dovaldev/templatemaker/releases/download/v2.1.0/Pliega-CC0.zip"
+        href="https://github.com/dovaldev/templatemaker/releases/download/v3.0.0/Pliega-CC0.zip"
         >Descargar catálogo CC0 ↓</a
       ><small>PDF · SVG · DXF</small>
     </div>
@@ -89,10 +89,87 @@
       </aside>
       <article>
         <div class="row">
-          <b><i data-lucide="scan"></i> Vista previa</b
-          ><button id="share"><i data-lucide="link-2"></i> Compartir</button>
+          <div class="row modes">
+            <button id="flat" aria-pressed="true">Plano 2D</button
+            ><button id="solid" aria-pressed="false">Montaje 3D</button>
+          </div>
+          <button id="share"><i data-lucide="link-2"></i> Compartir</button>
         </div>
         <div id="view"></div>
+        <div id="studio" hidden>
+          <div class="stage">
+            <canvas
+              id="scene"
+              tabindex="0"
+              aria-label="Modelo 3D. Arrastra o usa las flechas para girar."
+            ></canvas>
+            <div class="zoom">
+              <button id="plus" aria-label="Acercar">+</button
+              ><button id="minus" aria-label="Alejar">−</button
+              ><button id="home" aria-label="Centrar vista">↺</button>
+            </div>
+          </div>
+          <div class="row orbit">
+            <small>Arrastra para girar</small
+            ><label id="separation"
+              ><input type="checkbox" id="apart" />Separar piezas</label
+            >
+          </div>
+          <div id="motion">
+            <label
+              ><span>Plano</span
+              ><input
+                aria-label="Progreso de montaje"
+                id="progress"
+                type="range"
+                min="0"
+                max="100"
+                step="0.1"
+                value="100"
+              /><span id="percent">100 %</span></label
+            >
+            <div class="row">
+              <button id="unfold">Desmontar</button
+              ><button id="pause" disabled>Pausa</button
+              ><button id="assemble">Montar</button>
+            </div>
+          </div>
+          <div class="stock">
+            <div class="row">
+              <label
+                >Grosor (mm)<input
+                  type="number"
+                  id="stock"
+                  value="0.30"
+                  required
+                  min="0.01"
+                  max="5"
+                  step="any" /></label
+              ><label
+                >Reserva (mm)<input
+                  type="number"
+                  id="tolerance"
+                  value="0.10"
+                  required
+                  min="0"
+                  max="5"
+                  step="any"
+              /></label>
+            </div>
+            <div id="fit" role="status">Cargando el montaje…</div>
+            <details>
+              <summary>Cómo comprobar el encaje</summary>
+              Mide una pila de 10 hojas y divide el espesor por 10. La reserva
+              es el espacio adicional que quieres dejar para corte y pegado. El
+              cálculo usa el conjunto montado y las medidas entre pliegues. El
+              grosor cambia la simulación y los avisos. Para modificar el
+              archivo, ajusta las medidas del plano. Las curvas y los solapes
+              son aproximados. No se simulan todas las colisiones, el radio del
+              pliegue ni la compresión. Haz una prueba al 100 % con el material
+              real.
+            </details>
+          </div>
+        </div>
         <div class="row" id="pieces" hidden>
           <label
             >Descarga

@@ -127,6 +127,41 @@ function shaped(k, v) {
       b,
     );
   }
+  if (k === "porcion") {
+    // Expand each side about the incenter so that every edge moves by c.
+    const radius = (w * d) / (w + 2 * Math.hypot(w / 2, d)),
+      factor = 1 + c / radius;
+    return [...wrap(path(w, d), h), ...wrap(path(w * factor, d * factor), l)];
+  }
+  if (k === "corazon") {
+    // Square dilation of the four monotone arcs around the notch and tip.
+    const body = path(w, d),
+      right = body.slice(0, 97);
+    const peak = right.findIndex(([, y]) => y === 0);
+    const mid = w / 2;
+    const side = [];
+    if (right[peak][0] > mid + c) {
+      const j = right.findIndex(([x]) => x >= mid + c);
+      const [x, y] = right[j - 1],
+        [u, z] = right[j];
+      side.push([mid, y + ((z - y) * (mid + c - x)) / (u - x) - c]);
+      for (let i = j; i <= peak; i++)
+        if (right[i][0] > mid + c + 1e-6) side.push(add(right[i], [-c, -c]));
+    } else side.push([mid, -c]);
+    for (let i = peak; i <= 48; i++) side.push(add(right[i], [c, -c]));
+    for (let i = 48; i <= 96; i++) side.push(add(right[i], [c, c]));
+    const lid = [
+      ...side,
+      ...side
+        .slice(1)
+        .reverse()
+        .map(([x, y]) => [w - x, y]),
+    ];
+    return [
+      ...wrap(body, h, true, [96]),
+      ...wrap(lid, l, true, [side.length - 1, side.length]),
+    ];
+  }
   const parts = (a, b, t) =>
     wrap(
       path(a, b),
