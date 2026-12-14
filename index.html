@@ -11,7 +11,7 @@
   <header>
     <nav>
       <strong><img src="/mark.svg" width="36" alt="" />Pliega</strong
-      ><a href="#licencia">Licencias</a
+      ><a href="/creditos.html">Licencias</a
       ><a href="https://github.com/dovaldev/templatemaker"
         ><i data-lucide="code-xml"></i> GitHub ↗</a
       >
@@ -23,7 +23,29 @@
       Elige una forma, ajusta las medidas y descarga tu plantilla. Libre para
       uso personal y comercial.
     </p>
+    <div class="toolbar">
+      <input
+        id="search"
+        type="search"
+        aria-label="Buscar plantillas"
+        placeholder="Buscar por nombre o forma…"
+      />
+      <select id="category" aria-label="Categoría">
+        <option value="">Todas las categorías</option>
+      </select>
+      <small id="count" aria-live="polite"></small
+      ><button id="expand" aria-expanded="false" aria-controls="gallery">
+        Ver todas ↓
+      </button>
+    </div>
     <div id="gallery"></div>
+    <div class="row download">
+      <a
+        id="zip"
+        href="https://github.com/dovaldev/templatemaker/releases/download/v2.0.0/Pliega-CC0.zip"
+        >Descargar catálogo CC0 ↓</a
+      ><small>PDF · SVG · DXF</small>
+    </div>
     <section>
       <aside>
         <div class="row">
@@ -51,6 +73,7 @@
             <option>A3</option>
             <option>Carta</option>
             <option>Libre</option>
+            <option>Mosaico A4</option>
           </select></label
         >
         <div id="notice" role="status"></div>
@@ -65,8 +88,15 @@
           ><button id="share"><i data-lucide="link-2"></i> Compartir</button>
         </div>
         <div id="view"></div>
+        <div class="row" id="pieces" hidden>
+          <label
+            >Detalle
+            <select id="part"></select
+          ></label>
+        </div>
         <div class="row legend">
-          <span>Corte</span><span>Pliegue</span><output></output>
+          <span>Corte</span><span>Pliegue</span
+          ><span id="reverse" hidden>Inverso</span><output></output>
         </div>
       </article>
     </section>
@@ -79,8 +109,10 @@
         <h3>Plantillas libres · CC0</h3>
         <p>
           Puedes copiar, adaptar, vender y compartir los diseños y las descargas
-          sin atribución. <a href="/licenses/CC0.txt">CC0 1.0</a> ·
+          sin atribución exigida por CC0, según permita la ley.
+          <a href="/licenses/CC0.txt">CC0 1.0</a> ·
           <a href="/licenses/MIT.txt">Código MIT</a> ·
+          <a href="/creditos.html">Créditos</a> ·
           <a
             href="https://github.com/dovaldev/templatemaker/tree/main/plantillas"
             >Ver archivos</a

@@ -1,0 +1,451 @@
+# Guía de las plantillas de Pliega
+
+Los diseños y las instrucciones de montaje originales se ofrecen bajo CC0 1.0, en la medida permitida por ley. Recorta por la línea continua y pliega por la discontinua. Imprime al 100 % y prueba el ajuste con papel antes de cortar cartulina. Las piezas numeradas se unen por parejas en cada sólido.
+
+## Caja de regalo
+
+Archivo `caja` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=caja)
+
+Ancho 55 mm · Fondo 35 mm · Alto 65 mm
+
+Pega la pestaña lateral por dentro. Dobla primero las solapas pequeñas y cierra las grandes con cinta.
+
+## Caja con tapa
+
+Archivo `tapa` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=tapa)
+
+Ancho 85 mm · Fondo 55 mm · Alto 22 mm · Alto tapa 14.3 mm · Holgura 1 mm
+
+Monta las dos bandejas pegando las esquinas por dentro. La holgura se añade por cada lado.
+
+## Sobre
+
+Archivo `sobre` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=sobre)
+
+Ancho 115 mm · Fondo 75 mm
+
+Pliega los laterales, pega sobre ellos el borde de la solapa inferior y cierra el sobre.
+
+## Bandeja
+
+Archivo `bandeja` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=bandeja)
+
+Ancho 100 mm · Fondo 70 mm · Alto 25 mm
+
+Levanta los cuatro lados y pega las pestañas en la cara interior.
+
+## Funda
+
+Archivo `funda` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=funda)
+
+Ancho 65 mm · Fondo 30 mm · Alto 95 mm
+
+Une los extremos por la pestaña lateral. Los dos extremos del tubo quedan abiertos.
+
+## Prisma triangular
+
+Archivo `prisma` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=prisma)
+
+Lado 45 mm · Alto 95 mm
+
+Cierra el tubo y pega las pestañas de los triángulos por dentro.
+
+## Caja hexagonal
+
+Archivo `hexagono` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=hexagono)
+
+Lado 32 mm · Alto 55 mm
+
+Une la banda lateral y pega las dos bases por sus pestañas.
+
+## Pirámide
+
+Archivo `piramide` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=piramide)
+
+Lado 55 mm · Alto 58 mm
+
+Levanta los triángulos y pega cada pestaña bajo la cara contigua.
+
+## Cono
+
+Archivo `cono` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=cono)
+
+Diámetro 85 mm · Alto 105 mm
+
+Curva el papel y une los dos radios con cinta por el interior.
+
+## Cilindro
+
+Archivo `cilindro` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=cilindro)
+
+Diámetro 65 mm · Alto 80 mm
+
+Enrolla la banda y pega la pestaña. Los extremos quedan abiertos.
+
+## Estrella
+
+Archivo `estrella` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=estrella)
+
+Diámetro 120 mm · Puntas 5
+
+Recorta el contorno. Alterna pliegues de montaña en las puntas y de valle en los entrantes.
+
+## Caja de cerillas
+
+Archivo `cajon` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=cajon)
+
+Ancho 85 mm · Fondo 50 mm · Alto 24 mm
+
+Monta la bandeja y pega la banda alrededor sin fijarla al cajón. La funda tiene 2 mm de holgura total por dimensión.
+
+## Bolsa de papel
+
+Archivo `bolsa` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=bolsa)
+
+Ancho 50 mm · Fondo 32 mm · Alto 86 mm · Dobladillo 12 mm
+
+Dobla el borde superior hacia dentro. Une el lateral, hunde los fuelles y solapa las aletas inferiores, primero las cortas.
+
+## Caja de tarjetas
+
+Archivo `tarjetas` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=tarjetas)
+
+Ancho 61 mm · Fondo 18 mm · Alto 90 mm · Lengüeta 14 mm
+
+Pega el lateral. Recoge las aletas pequeñas e introduce las lengüetas en los extremos opuestos. La muesca facilita la apertura.
+
+## Caja curva
+
+Archivo `curva` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=curva)
+
+Ancho 52 mm · Fondo 28 mm · Alto 80 mm · Curva 4 mm
+
+Marca los arcos con suavidad, curva las paredes y pega la costura siguiendo la curva. Encaja las lengüetas. Invierte el signo para cambiar la curvatura.
+
+## Cartón de leche
+
+Archivo `leche` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=leche)
+
+Ancho 42 mm · Fondo 36 mm · Alto 68 mm · Tejado 18 mm
+
+Cierra el lateral y el fondo. Hunde los triángulos del tejado y pega la cresta. Solo para contenido seco.
+
+## Caja con asa
+
+Archivo `asa` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=asa)
+
+Ancho 55 mm · Fondo 32 mm · Alto 60 mm · Tejado 18 mm
+
+Une el lateral, solapa la base y recoge los fuelles superiores. Pasa un cordón por las perforaciones de la cresta.
+
+## Sobre de envío
+
+Archivo `correo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=correo)
+
+Ancho 110 mm · Fondo 70 mm · Alto 10 mm
+
+Forma los cantos, pliega las alas laterales y pega el frente corto. Envuelve el contenido con la tapa larga y sella la punta.
+
+## Expositor de sobremesa
+
+Archivo `expositor` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=expositor)
+
+Ancho 56 mm · Fondo 65 mm · Alto 56 mm · Frontal 22 mm
+
+Levanta la trasera alta y el frente bajo. Une los laterales inclinados mediante las pestañas interiores.
+
+## Caja baja con bisagra
+
+Archivo `baja` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=baja)
+
+Ancho 90 mm · Fondo 60 mm · Alto 16 mm
+
+Pega las cuatro esquinas de la bandeja. Dobla las aletas de la tapa hacia dentro y encaja el borde frontal.
+
+## Bandeja encajable
+
+Archivo `encajable` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=encajable)
+
+Ancho 85 mm · Fondo 55 mm · Alto 25 mm · Apertura ° 9
+
+Levanta las cuatro paredes inclinadas y une los cantos con cinta. Usa la misma inclinación para apilar varias bandejas.
+
+## Caja trapezoidal
+
+Archivo `trapecio` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=trapecio)
+
+Ancho 50 mm · Fondo 35 mm · Alto 32 mm · Ancho superior 68 mm · Fondo superior 48 mm
+
+Une con cinta los cantos inclinados, pliega la tapa ancha sobre la boca e introduce la lengüeta.
+
+## Caja de seis hojas
+
+Archivo `paneles` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=paneles)
+
+Ancho 140 mm · Fondo 96 mm · Alto 120 mm
+
+Imprime los seis paneles. Alterna paredes anchas y estrechas, pégalas y encaja las dos bases por sus pestañas.
+
+## Empaque de almohada
+
+Archivo `almohada` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=almohada)
+
+Ancho plano 67 mm · Largo 90 mm · Arco 12 mm · Muesca 11 mm
+
+Marca las curvas sin cortar, pega el lateral y presiona los arcos hacia el interior, uno sobre otro.
+
+## Separador de celdas
+
+Archivo `separador` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=separador)
+
+Ancho celda 32 mm · Fondo celda 25 mm · Alto 20 mm · Columnas 3 · Filas 4 · Grosor 1 mm
+
+Orienta las ranuras de una serie hacia arriba y las de la otra hacia abajo. Encaja las tiras a media altura. El grosor fija la ranura.
+
+## Bandeja acomodadora
+
+Archivo `inserto` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=inserto)
+
+Ancho 110 mm · Fondo 75 mm · Alto 18 mm · Ancho hueco 69 mm · Fondo hueco 44 mm · Profundidad 12 mm · Muesca 16 mm
+
+Dobla los cuatro costados hacia abajo. Levanta los laterales del fondo suelto y fíjalos bajo la ventana con cinta. Alinea los huecos con las dos muescas para poder sacar el objeto.
+
+## Marco de fotos
+
+Archivo `marco` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=marco)
+
+Ancho 110 mm · Fondo 80 mm · Alto 12 mm · Borde 15 mm
+
+Vacía la ventana y pliega los cantos. Coloca la foto en la trasera suelta y fíjala con las pestañas, dejando un lado accesible.
+
+## Cesta con tira
+
+Archivo `cesta` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=cesta)
+
+Ancho 65 mm · Fondo 48 mm · Alto 30 mm · Subida asa 45 mm
+
+Pega las esquinas de la cesta y arquea la tira sobre el ancho. Pega ambos extremos por dentro.
+
+## Etiqueta de regalo
+
+Archivo `etiqueta` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=etiqueta)
+
+Ancho 44 mm · Largo 76 mm · Orificio 5 mm
+
+Extrae el círculo y pasa una cinta por el orificio.
+
+## Farol de papel
+
+Archivo `farol` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=farol)
+
+Lado 44 mm · Alto 92 mm · Borde 8 mm
+
+Vacía las ventanas y cubre el interior con papel vegetal. Cierra la banda por la pestaña. Utiliza solo luz LED.
+
+## Ataúd
+
+Archivo `ataud` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=ataud)
+
+Ancho 46 mm · Fondo 90 mm · Alto 18 mm · Alto tapa 11 mm · Holgura 1 mm
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.
+
+## Porción de pastel
+
+Archivo `porcion` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=porcion)
+
+Ancho 48 mm · Fondo 76 mm · Alto 26 mm · Alto tapa 17 mm · Holgura 1 mm
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.
+
+## Caja corazón
+
+Archivo `corazon` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=corazon)
+
+Ancho 62 mm · Fondo 54 mm · Alto 23 mm · Alto tapa 12 mm · Holgura 1.5 mm
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa. Empieza en la hendidura y dobla en la punta.
+
+## Caja con forma de huevo
+
+Archivo `huevo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=huevo)
+
+Ancho 48 mm · Fondo 68 mm · Alto 21 mm · Alto tapa 12 mm · Holgura 1 mm · Asimetría % 25
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.
+
+## Caja elíptica
+
+Archivo `elipse` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=elipse)
+
+Ancho 70 mm · Fondo 48 mm · Alto 25 mm · Alto tapa 14 mm · Holgura 1 mm
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.
+
+## Caja romboidal
+
+Archivo `rombo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=rombo)
+
+Lado 42 mm · Alto 22 mm · Alto tapa 10 mm · Holgura 1 mm · Ángulo ° 65
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.
+
+## Caja redonda
+
+Archivo `redonda` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=redonda)
+
+Diámetro 56 mm · Alto 28 mm · Alto tapa 14 mm · Holgura 1 mm
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.
+
+## Polígono con tapa
+
+Archivo `poligonalTapa` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=poligonalTapa)
+
+Diámetro 58 mm · Alto 35 mm · Alto tapa 15 mm · Holgura 1 mm · Lados 7
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.
+
+## Caja estrella
+
+Archivo `estrellaCaja` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=estrellaCaja)
+
+Diámetro 66 mm · Alto 18 mm · Alto tapa 10 mm · Holgura 1.5 mm · Puntas 5
+
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa. Alterna pliegues entrantes y salientes.
+
+## Caja que explota
+
+Archivo `explosiva` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=explosiva)
+
+Diámetro 57 mm · Alto 36 mm · Alto tapa 14 mm · Holgura 1 mm · Lados 6
+
+Pega solo las pestañas de la tapa. Recoge los laterales de la base sin pegarlos y sujétalos con la tapa. Las paredes de la base se abren al quitarla.
+
+## Caja poligonal
+
+Archivo `poligonal` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=poligonal)
+
+Diámetro 62 mm · Alto 66 mm · Lados 6
+
+Une la banda y recoge las pestañas pequeñas. Fija un polígono como fondo y usa el opuesto como tapa abatible.
+
+## Caja piramidal
+
+Archivo `piramideRect` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=piramideRect)
+
+Ancho 58 mm · Fondo 45 mm · Alto 54 mm
+
+Cierra el abanico con cinta. Abate el rectángulo como base y encaja la lengüeta en la cara opuesta para poder abrirlo.
+
+## Pirámide poligonal
+
+Archivo `piramideN` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=piramideN)
+
+Diámetro 66 mm · Alto 48 mm · Lados 7
+
+Reúne las caras por el vértice, cierra el abanico y abate la base. Une las aristas con cinta por dentro.
+
+## Gema
+
+Archivo `gema` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=gema)
+
+Diámetro 62 mm · Alto 74 mm · Lados 6
+
+Forma dos pirámides idénticas y une sus bocas, alineando los vértices. Une las aristas con cinta por dentro.
+
+## Cono truncado
+
+Archivo `tronco` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=tronco)
+
+Diámetro inferior 74 mm · Diámetro superior 36 mm · Alto 76 mm
+
+Enrolla el sector y une sus extremos rectos con cinta. Para una punta cerrada elige Cono.
+
+## Tubo a inglete
+
+Archivo `inglete` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=inglete)
+
+Diámetro 48 mm · Largo 78 mm · Corte inicial ° 32 · Corte final ° 18 · Giro ° 65
+
+Curva la tira y junta los extremos rectos. El giro desplaza la segunda inclinación alrededor del eje.
+
+## Cono a inglete
+
+Archivo `conoSesgado` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=conoSesgado)
+
+Diámetro inferior 70 mm · Diámetro superior 32 mm · Alto 66 mm · Corte inicial ° 12 · Corte final ° -16 · Giro ° 45
+
+Une las generatrices rectas con cinta. Los diámetros se miden antes de inclinar los dos planos.
+
+## Esfera por gajos
+
+Archivo `esfera` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=esfera)
+
+Diámetro 65 mm · Gajos 8 · Tramos 12
+
+Dobla ligeramente por las latitudes y pega los gajos consecutivos con cinta interior de polo a polo. Es una aproximación facetada.
+
+## Estrella con relieve
+
+Archivo `estrella3d` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=estrella3d)
+
+Diámetro exterior 95 mm · Diámetro interior 44 mm · Relieve total 35 mm · Puntas 5
+
+Pliega cada punta por la cresta. Une las aristas cortas hasta formar dos estrellas y junta sus perímetros con cinta.
+
+## Paralelepípedo
+
+Archivo `oblicuo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=oblicuo)
+
+Arista A 42 mm · Arista B 31 mm · Arista C 55 mm · Ángulo AB ° 75 · Ángulo AC ° 78 · Ángulo BC ° 85
+
+Cada pareja forma caras opuestas AB, AC y BC. Reúne en un vértice los tres ángulos indicados y cierra las caras restantes con cinta.
+
+## Cubo
+
+Archivo `cubo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=cubo)
+
+Arista 40 mm
+
+Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+
+## Tetraedro
+
+Archivo `tetraedro` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=tetraedro)
+
+Arista 65 mm
+
+Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+
+## Octaedro
+
+Archivo `octaedro` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=octaedro)
+
+Arista 44 mm
+
+Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+
+## Dodecaedro
+
+Archivo `dodecaedro` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=dodecaedro)
+
+Arista 22 mm
+
+Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+
+## Icosaedro
+
+Archivo `icosaedro` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=icosaedro)
+
+Arista 38 mm
+
+Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+
+## Cubo Soma
+
+Archivo `soma` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=soma)
+
+Arista 12 mm
+
+Monta los siete policubos y combínalos en un cubo 3 × 3 × 3. Invierte los pliegues naranjas. Une con cinta cada par de bordes con el mismo número dentro de su pieza.

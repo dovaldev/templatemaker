@@ -1,3 +1,4 @@
+import { extra, generate, dimension } from "./catalog.js";
 export const models = {
   caja: [
     "Caja de regalo",
@@ -6,8 +7,8 @@ export const models = {
   ],
   tapa: [
     "Caja con tapa",
-    [85, 55, 22],
-    "Monta las dos bandejas pegando las esquinas por dentro. La tapa tiene 1 mm extra por lado.",
+    [85, 55, 22, 14.3, 1],
+    "Monta las dos bandejas pegando las esquinas por dentro. La holgura se añade por cada lado.",
   ],
   sobre: [
     "Sobre",
@@ -59,15 +60,42 @@ export const models = {
     [85, 50, 24],
     "Monta la bandeja y pega la banda alrededor sin fijarla al cajón. La funda tiene 2 mm de holgura total por dimensión.",
   ],
+  ...extra,
 };
 export function labels(k) {
+  if (k === "tapa") return ["Ancho", "Fondo", "Alto", "Alto tapa", "Holgura"];
+  if (extra[k]) return extra[k][3];
   if (k === "estrella") return ["Diámetro", "Puntas"];
   if (["cono", "cilindro"].includes(k)) return ["Diámetro", "Alto"];
   if (["prisma", "hexagono", "piramide"].includes(k)) return ["Lado", "Alto"];
   return ["Ancho", "Fondo", "Alto"].slice(0, models[k][1].length);
 }
 const seq = (n) => Array.from({ length: n }, (_, i) => i);
-export function make(k, [w, d, h]) {
+export function make(k, v) {
+  if (k === "tapa" && v.length === 3) v = [...v, v[2] * 0.65, 1];
+  if (!Object.hasOwn(models, k) || v.length !== models[k][1].length)
+    throw new RangeError("Revisa las medidas.");
+  labels(k).forEach((name, i) => {
+    const [lo, hi, integer, mm] = dimension(name);
+    if (
+      !Number.isFinite(v[i]) ||
+      v[i] < lo ||
+      v[i] > hi ||
+      (integer && !Number.isInteger(v[i]))
+    )
+      throw new RangeError(
+        name +
+          " debe estar entre " +
+          lo +
+          " y " +
+          hi +
+          (mm ? " mm" : "") +
+          (integer ? " (número entero)" : "") +
+          ".",
+      );
+  });
+  if (extra[k]) return generate(k, v);
+  const [w, d, h] = v;
   const edges = new Map(),
     fold = [],
     faces = [];
@@ -137,7 +165,7 @@ export function make(k, [w, d, h]) {
   }
   if (["bandeja", "tapa", "cajon"].includes(k)) {
     tray(w, d, h);
-    if (k === "tapa") tray(w + 2, d + 2, h * 0.65, d + h * 1.65 + 8);
+    if (k === "tapa") tray(w + 2 * v[4], d + 2 * v[4], v[3], d + h + v[3] + 8);
     if (k === "cajon") band([d + 2, h + 2, d + 2, h + 2], w, d + h + 8);
   } else if (["caja", "funda"].includes(k))
     band([w, d, w, d], h, 0, k === "caja");
@@ -158,8 +186,8 @@ export function make(k, [w, d, h]) {
       face([
         [0, y],
         [w, y],
-        [w * 0.88, z],
-        [w * 0.12, z],
+        [w - t * 0.43, z],
+        [t * 0.43, z],
       ]);
     }
   } else if (k === "prisma" || k === "hexagono") {

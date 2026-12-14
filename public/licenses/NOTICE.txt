@@ -1,0 +1,52 @@
+Pliega · DovalDev
+Avisos adicionales de componentes de terceros
+
+El programa agrupa y minimiza el código distribuido para servirlo en el navegador.
+Conserva estos avisos, las licencias y los créditos al redistribuir la aplicación.
+
+pdf-lib / @pdf-lib/standard-fonts
+base64-arraybuffer (https://github.com/niklasvh/base64-arraybuffer)
+Copyright (c) 2012 Niklas von Hertzen
+MIT
+
+@pdf-lib/standard-fonts, basado en el proyecto de Christopher Brown
+Copyright 2015–2018 Christopher Brown.
+MIT
+
+pdf-lib / api/svgPath
+Originated from pdfkit Copyright (c) 2014 Devon Govett
+Updated for pdf-lib & TypeScript by Jeremy Messenger
+https://github.com/foliojs/pdfkit
+MIT
+
+Los componentes MIT anteriores se distribuyen con el siguiente permiso.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+pdf-lib / core/streams
+Copyright 2012 Mozilla Foundation
+Copyright 1996-2003 Glyph & Cog, LLC
+Apache License 2.0 (Apache-2.0.txt)
+pdf-lib contiene adaptaciones de flujos de PDF.js y un port de FlateStream de XPDF.
+https://github.com/mozilla/pdf.js
+https://www.xpdfreader.com/
+
+Pako incluye una adaptación de zlib. Ver pako.txt y zlib.txt.
+Lucide contiene iconos derivados de Feather. Ver ambos avisos en lucide.txt.
+UPNG.js es obra de Photopea. Ver upng.txt.
