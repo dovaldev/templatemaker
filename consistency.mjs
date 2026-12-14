@@ -37,7 +37,7 @@ try {
       }
     }),
   );
-  console.log("56 SVG + 56 DXF idénticos al repositorio, 56 PDF guardados");
+  console.log("62 SVG + 62 DXF idénticos al repositorio, 62 PDF guardados");
 } finally {
   await browser.close();
 }

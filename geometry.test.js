@@ -35,7 +35,7 @@ test("Cobertura de tipos y modelos adicionales", () => {
   assert.equal(Object.keys(coverage).length, 40);
   assert.equal(new Set(ids).size, 44);
   for (const id of ids) assert.ok(Object.hasOwn(models, id));
-  assert.equal(Object.keys(models).length, 56);
+  assert.equal(Object.keys(models).length, 62);
 });
 for (const [k, [, v]] of Object.entries(models))
   test(k, async () => {
@@ -182,4 +182,30 @@ test("Las curvas de hendido mantienen el patrón discontinuo en SVG", () => {
     runs.reduce((a, b) => a + Math.floor(b / 96), 0),
     4,
   );
+});
+test("Papelería con medidas reales y pliegues alternos", () => {
+  const band = make("faja", [64, 48, 9]);
+  near(band.width, 64 * Math.PI + 9);
+  near(band.height, 48);
+  const album = make("album", [43, 64, 6]);
+  near(album.width, 258);
+  assert.equal(album.reverse.length, 2);
+  assert.equal(album.fold.length, 5);
+  assert.match(dxf(album), /reverse/);
+  assert.equal(make("esquinas", [28, 5]).parts.length, 4);
+  assert.throws(() => make("mesa", [90, 46, 92]), RangeError);
+  assert.throws(() => make("bolsillo", [90, 45, 24]), RangeError);
+  assert.throws(() => make("botella", [62, 92, 55]), RangeError);
+});
+test("Separación íntegra de bandejas, tapas y fundas", () => {
+  for (const id of ["tapa", "cajon"]) {
+    const g = make(id, models[id][1]);
+    assert.equal(g.parts.length, 2);
+    for (const p of g.parts) check(p, id);
+    for (const key of ["cut", "fold", "faces"])
+      assert.equal(g.parts.flatMap((p) => p[key]).length, g[key].length);
+  }
+  const big = make("tapa", [120, 110, 50, 30, 1]);
+  assert.equal(sheet(big, "A4"), null);
+  assert.ok(sheet(big.parts[1], "A4"));
 });

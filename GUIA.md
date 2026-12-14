@@ -449,3 +449,51 @@ Archivo `soma` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=so
 Arista 12 mm
 
 Monta los siete policubos y combínalos en un cubo 3 × 3 × 3. Invierte los pliegues naranjas. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+
+## Colgador de botella
+
+Archivo `botella` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=botella)
+
+Ancho 62 mm · Largo frontal 92 mm · Orificio 32 mm
+
+Recorta el círculo, dobla el cuello a 90° y deslízalo sobre la botella. Deja unos milímetros de holgura para el tapón.
+
+## Faja para tarro
+
+Archivo `faja` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=faja)
+
+Diámetro 64 mm · Alto 48 mm · Solape 9 mm
+
+Rodea el cuerpo cilíndrico con la tira. Usa la banda final como solape y pégala por detrás.
+
+## Tarjeta de mesa
+
+Archivo `mesa` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=mesa)
+
+Ancho 90 mm · Cara inclinada 46 mm · Fondo 32 mm
+
+Marca las tres líneas. Forma un prisma triangular con la base corta y pega la pestaña bajo la base.
+
+## Miniálbum acordeón
+
+Archivo `album` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=album)
+
+Ancho de página 43 mm · Alto 64 mm · Páginas 6
+
+Alterna pliegues de montaña y valle. Cierra el acordeón y pega las fotografías dejando libres los pliegues.
+
+## Bolsillo de álbum
+
+Archivo `bolsillo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=bolsillo)
+
+Ancho 86 mm · Alto 64 mm · Pestaña 9 mm
+
+Dobla las tres pestañas hacia atrás y pega solo esas pestañas al álbum. La muesca superior permite sacar una tarjeta.
+
+## Esquineras para fotos
+
+Archivo `esquinas` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=esquinas)
+
+Lado 28 mm · Pestaña 5 mm
+
+Pliega los dos bordes rectos y pega las pestañas por debajo de la foto, sobre la página. Deja libre la diagonal para deslizar la foto.

@@ -6,6 +6,7 @@ import { models, labels, make } from "./geometry.js";
 import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
 const categories = {
+  "Papelería y eventos": "botella faja mesa album bolsillo esquinas",
   "Cajas y envases":
     "caja tapa tarjetas curva cajon baja almohada paneles trapecio funda",
   "Regalos y fiesta":
@@ -24,6 +25,11 @@ const normalize = (s) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
 const aliases = {
+  botella: "vino etiqueta cuello",
+  faja: "bote etiqueta envolvente",
+  mesa: "nombre boda invitado",
+  album: "fotos desplegable acordeon",
+  esquinas: "esquinera fotografia",
   porcion: "rebanada pastel tarta cuña",
   estrellaCaja: "estrella starbox",
   cajon: "fósforos",
@@ -79,7 +85,7 @@ function thumb(key, i) {
 }
 const $ = (s) => document.querySelector(s),
   q = new URLSearchParams(location.search);
-let k, values, g, page;
+let k, values, g, page, requestedPart, drawing;
 const scale = () => ({ mm: 1, cm: 10, in: 25.4 })[$("#unit").value];
 const focus = [
   "explosiva",
@@ -88,12 +94,12 @@ const focus = [
   "sobre",
   "elipse",
   "huevo",
-  "caja",
-  "tapa",
-  "cajon",
-  "corazon",
-  "bolsa",
-  "estrellaCaja",
+  "botella",
+  "faja",
+  "mesa",
+  "album",
+  "bolsillo",
+  "esquinas",
 ];
 const original = Object.keys(models);
 const keys = [...focus, ...original.filter((k) => !focus.includes(k))];
@@ -157,6 +163,7 @@ function choose(key, params) {
     el.setAttribute("aria-pressed", keys[i] === k),
   );
   $("#part").replaceChildren();
+  requestedPart = params?.get("pieza") || "";
   fields();
 }
 function fields() {
@@ -168,10 +175,23 @@ function fields() {
       factor = mm ? scale() : 1;
     input.type = "number";
     input.required = true;
+    const [min, max] = dimension(name);
+    input.min = +(min / factor).toFixed(6);
+    input.max = +(max / factor).toFixed(6);
+    input.setAttribute("aria-describedby", "notice");
     input.step = points ? "1" : "any";
-    input.value = +(values[i] / factor).toFixed(6);
+    input.value = Number.isFinite(values[i])
+      ? +(values[i] / factor).toFixed(6)
+      : "";
     input.oninput = () => {
-      values[i] = input.value === "" ? NaN : +(input.value * factor).toFixed(6);
+      values[i] =
+        input.value === ""
+          ? NaN
+          : input.valueAsNumber === Number(input.min)
+            ? min
+            : input.valueAsNumber === Number(input.max)
+              ? max
+              : +(input.value * factor).toFixed(6);
       render();
     };
     el.append(name, input);
@@ -198,13 +218,23 @@ function render() {
       select.add(new Option("Pieza " + (i + 1), String(i))),
     );
   }
+  if (requestedPart && parts.length > 1) {
+    if (
+      /^[1-9]\d*$/.test(requestedPart) &&
+      Number(requestedPart) <= parts.length
+    )
+      select.value = String(Number(requestedPart) - 1);
+    requestedPart = "";
+  }
   $("#reverse").hidden = !g?.reverse?.length;
   preview();
-  page = g && sheet(g, $("#paper").value);
+  page = drawing && sheet(drawing, $("#paper").value);
   $("#notice").textContent = !g
     ? error
     : !page
-      ? "No cabe a escala real. Prueba Mosaico A4 o papel Libre."
+      ? $("#paper").value === "Mosaico A4"
+        ? "El mosaico supera 120 hojas. Reduce las medidas o elige papel Libre."
+        : "No cabe a escala real. Prueba Mosaico A4 o papel Libre."
       : page.tiles
         ? page.tiles.length +
           " hojas. Recorta por el marco gris y une las hojas por fila y columna al 100 %."
@@ -219,20 +249,25 @@ function render() {
       papel: $("#paper").value,
       unidad: $("#unit").value,
     });
+    if (drawing !== g) p.set("pieza", String(Number(select.value) + 1));
     values.forEach((v, i) => p.set("m" + i, v));
     history.replaceState(null, "", "?" + p);
   }
 }
 function preview() {
   const selected = $("#part").value;
-  const drawing = (selected !== "" && g?.parts?.[selected]) || g;
+  drawing = (selected !== "" && g?.parts?.[selected]) || g;
+  $("#scope").textContent =
+    drawing === g
+      ? "Se descarga el conjunto completo."
+      : "Se descarga solo la pieza " + (Number(selected) + 1) + ".";
   $("#view").innerHTML = drawing ? svg(drawing, true) : "";
   $("output").textContent = drawing
     ? [drawing.width, drawing.height].map((n) => +n.toFixed(2)).join(" × ") +
       " mm"
     : "";
 }
-$("#part").onchange = preview;
+$("#part").onchange = render;
 $("#reset").onclick = () => choose(k);
 $("#unit").onchange = fields;
 $("#paper").onchange = render;
@@ -248,9 +283,18 @@ $("#share").onclick = async () => {
 for (const id of ["pdf", "svg", "dxf"])
   $("#" + id).onclick = async () => {
     const a = document.createElement("a");
-    a.download = "pliega-" + k + "-CC0." + id;
+    a.download =
+      "pliega-" +
+      k +
+      (drawing === g ? "" : "-pieza-" + (Number($("#part").value) + 1)) +
+      "-CC0." +
+      id;
     const data =
-      id === "pdf" ? await pdf(g, page) : id === "svg" ? svg(g) : dxf(g);
+      id === "pdf"
+        ? await pdf(drawing, page)
+        : id === "svg"
+          ? svg(drawing)
+          : dxf(drawing);
     a.href = URL.createObjectURL(
       new Blob([data], {
         type: {

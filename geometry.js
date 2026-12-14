@@ -1,3 +1,4 @@
+import { bounds as extent } from "./drawing.js";
 import { extra, generate, dimension } from "./catalog.js";
 export const models = {
   caja: [
@@ -247,7 +248,7 @@ export function make(k, v) {
     return [Math.min(...a), Math.max(...a)];
   });
   const [[x, X], [y, Y]] = bounds;
-  return {
+  const result = {
     x,
     y,
     width: X - x,
@@ -256,4 +257,19 @@ export function make(k, v) {
     cut: [...edges.values()],
     fold,
   };
+
+  if (k === "tapa" || k === "cajon") {
+    // The original two-piece layouts reserve an 8 mm gap below the tray.
+    result.parts = [true, false].map((first) => {
+      const pick = (p) => p[0][1] < d + h + 4 === first;
+      const cut = result.cut.filter(pick);
+      return {
+        ...extent(cut.flat()),
+        cut,
+        faces: faces.filter(pick),
+        fold: fold.filter(pick),
+      };
+    });
+  }
+  return result;
 }

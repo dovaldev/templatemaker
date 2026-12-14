@@ -35,7 +35,7 @@ try {
       keys.add(k);
     }
   }
-  assert.equal(keys.size, 56);
+  assert.equal(keys.size, 62);
   await p.selectOption("#category", "");
   await p.click("#expand");
   const urls = [];
@@ -72,7 +72,7 @@ try {
       assert.ok(data.includes(id === "pdf" ? "%PDF" : "CC0"));
     }
   }
-  assert.equal(urls.length, 56);
+  assert.equal(urls.length, 62);
   await p.setViewportSize({ width: 1366, height: 930 });
   await p.goto(
     urls.find((url) => new URL(url).searchParams.get("modelo") === "caja"),

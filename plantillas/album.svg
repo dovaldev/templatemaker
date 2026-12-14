@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260mm" height="66mm" viewBox="-1 -1 260 66"><metadata>CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/</metadata>
+ <g id="cut" fill="none" stroke="#152451" stroke-width="0.2" ><path d="M0,0 43,0 M43,64 0,64 L0,0 M43,0 86,0 M86,64 43,64 M86,0 129,0 M129,64 86,64 M129,0 172,0 M172,64 129,64 M172,0 215,0 M215,64 172,64 M215,0 258,0 L258,64 L215,64"/></g><g id="fold" fill="none" stroke="#4363ed" stroke-width="0.2" stroke-dasharray="3 2"><path d="M43,64 43,0 M129,64 129,0 M215,64 215,0"/></g>
+ <path fill="none" stroke="#cf5a14" stroke-width="0.26" stroke-dasharray="2 1" d="M86,64 86,0M172,64 172,0"/>
+ </svg>

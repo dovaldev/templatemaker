@@ -1,3 +1,4 @@
+import { stationery, makeStationery } from "./stationery.js";
 import { equipment, requireFit } from "./packaging.js";
 import { shapes } from "./shapes.js";
 import { solids } from "./solids.js";
@@ -270,8 +271,10 @@ for (const [id, name, w] of [
       "Une con cinta cada par de bordes con el mismo número dentro de su pieza.",
   );
 }
+Object.assign(extra, stationery);
 export function dimension(name) {
   const count = {
+    Páginas: [2, 24],
     Puntas: [3, 24],
     Lados: [3, 24],
     Columnas: [2, 12],
@@ -293,6 +296,8 @@ export function dimension(name) {
   if (name === "Curva") return [-100, 100, false, true];
   if (
     [
+      "Pestaña",
+      "Solape",
       "Muesca",
       "Borde",
       "Orificio",
@@ -309,7 +314,8 @@ export function dimension(name) {
   return [10, 1000, false, true];
 }
 export function generate(k, v) {
-  const pieces = solids(k, v[0]) || shapes(k, v) || equipment(k, v);
+  const pieces =
+    makeStationery(k, v) || solids(k, v[0]) || shapes(k, v) || equipment(k, v);
   const g = layout(pieces);
   requireFit(
     Math.max(g.width, g.height) < 5000,

@@ -60,3 +60,9 @@ Se revisaron las 40 categorías públicas del catálogo español de Templatemake
 | [platonic-solids](https://www.templatemaker.nl/es/platonic-solids/) | [Dodecaedro](plantillas/dodecaedro.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=dodecaedro) |
 | [platonic-solids](https://www.templatemaker.nl/es/platonic-solids/) | [Icosaedro](plantillas/icosaedro.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=icosaedro) |
 | [soma](https://www.templatemaker.nl/es/soma/) | [Cubo Soma](plantillas/soma.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=soma) |
+| Adicional | [Colgador de botella](plantillas/botella.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=botella) |
+| Adicional | [Faja para tarro](plantillas/faja.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=faja) |
+| Adicional | [Tarjeta de mesa](plantillas/mesa.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=mesa) |
+| Adicional | [Miniálbum acordeón](plantillas/album.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=album) |
+| Adicional | [Bolsillo de álbum](plantillas/bolsillo.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=bolsillo) |
+| Adicional | [Esquineras para fotos](plantillas/esquinas.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=esquinas) |
