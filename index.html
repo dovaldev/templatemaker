@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Pliega · Plantillas de papel libres a medida</title
+  ><meta
+    name="description"
+    content="Diseña cajas, sobres y figuras de papel a medida. Descarga plantillas libres CC0 en PDF, SVG o DXF."
+  /><link rel="icon" href="/mark.svg" />
+  <header>
+    <nav>
+      <strong><img src="/mark.svg" width="36" alt="" />Pliega</strong
+      ><a href="#licencia">Licencias</a
+      ><a href="https://github.com/dovaldev/templatemaker"
+        ><i data-lucide="code-xml"></i> GitHub ↗</a
+      >
+    </nav>
+  </header>
+  <main>
+    <h1>Plantillas de papel <em>a medida</em></h1>
+    <p>
+      Elige una forma, ajusta las medidas y descarga tu plantilla. Libre para
+      uso personal y comercial.
+    </p>
+    <div id="gallery"></div>
+    <section>
+      <aside>
+        <div class="row">
+          <h2 id="title"></h2>
+          <button
+            id="reset"
+            title="Restablecer medidas"
+            aria-label="Restablecer medidas"
+          >
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div class="row">
+          <b>Medidas</b
+          ><select id="unit" aria-label="Unidad">
+            <option>mm</option>
+            <option>cm</option>
+            <option>in</option>
+          </select>
+        </div>
+        <div id="fields"></div>
+        <label
+          >Papel para PDF<select id="paper">
+            <option>A4</option>
+            <option>A3</option>
+            <option>Carta</option>
+            <option>Libre</option>
+          </select></label
+        >
+        <div id="notice" role="status"></div>
+        <div id="actions">
+          <button id="pdf"><i data-lucide="download"></i>Descargar PDF</button
+          ><button id="svg">SVG</button><button id="dxf">DXF</button>
+        </div>
+      </aside>
+      <article>
+        <div class="row">
+          <b><i data-lucide="scan"></i> Vista previa</b
+          ><button id="share"><i data-lucide="link-2"></i> Compartir</button>
+        </div>
+        <div id="view"></div>
+        <div class="row legend">
+          <span>Corte</span><span>Pliegue</span><output></output>
+        </div>
+      </article>
+    </section>
+    <div class="info">
+      <div>
+        <h3>Montaje</h3>
+        <p id="guide"></p>
+      </div>
+      <div id="licencia">
+        <h3>Plantillas libres · CC0</h3>
+        <p>
+          Puedes copiar, adaptar, vender y compartir los diseños y las descargas
+          sin atribución. <a href="/licenses/CC0.txt">CC0 1.0</a> ·
+          <a href="/licenses/MIT.txt">Código MIT</a> ·
+          <a
+            href="https://github.com/dovaldev/templatemaker/tree/main/plantillas"
+            >Ver archivos</a
+          >
+        </p>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>
