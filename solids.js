@@ -28,7 +28,11 @@ function hull(points) {
           const last = points[order.at(-1)];
           const length = (t) =>
             Math.hypot(...points[t].map((x, a) => x - last[a]));
-          ids.sort((a, b) => length(a) - length(b));
+          ids.sort(
+            (a, b) =>
+              Math.round(length(a) * 1e9) - Math.round(length(b) * 1e9) ||
+              a - b,
+          );
           order.push(ids.shift());
         }
         faces.set(key, order);
@@ -200,7 +204,11 @@ function unfold(faces, cells) {
           continue;
         choices.push({ target, q, score: Math.hypot(...center(q)) });
       }
-    for (const { target, q } of choices.sort((a, b) => a.score - b.score)) {
+    for (const { target, q } of choices.sort(
+      (a, b) =>
+        Math.round(a.score * 1e9) - Math.round(b.score * 1e9) ||
+        a.target - b.target,
+    )) {
       placed.set(target, q);
       const result = grow(placed);
       if (result) return result;

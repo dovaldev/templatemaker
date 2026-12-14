@@ -87,7 +87,9 @@ export function layout(parts) {
     );
     return { g, score };
   });
-  const result = options.sort((a, b) => a.score - b.score)[0].g;
+  const result = options.sort(
+    (a, b) => Math.round(a.score * 1e9) - Math.round(b.score * 1e9),
+  )[0].g;
   return { ...result, parts };
 }
 export function piece() {

@@ -2,7 +2,7 @@
 
 [Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 56 plantillas en SVG, PDF y DXF](plantillas/)
 
-[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v2.0.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
+[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v2.0.1/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad y el papel. No necesitas una cuenta.
 
@@ -32,3 +32,5 @@ Con Node.js 22.23 o compatible, ejecuta `npm ci`, `npm test` y `npm run build`. 
 Para la prueba de descargas, abre `npx vite preview` y ejecuta `node smoke.mjs` en otra terminal con Google Chrome instalado. Los archivos se guardan en una carpeta temporal. Puedes pasar la URL de otra instalación como argumento.
 
 Para añadir modelos, define sus medidas en catalog.js, añade sus caras en el módulo de geometría, asígnale una categoría en app.js y amplía geometry.test.js y smoke.mjs. La galería puede usar el desarrollo real como miniatura. Cada cara comparte sus aristas de pliegue con la adyacente. Aporta únicamente diseños propios que puedas dedicar a CC0 y código compatible con MIT.
+
+Para comprobar que Chrome y Node producen los mismos SVG y DXF, ejecuta `node consistency.mjs` con el servidor de vista previa activo. También admite una URL de despliegue. Los PDF se guardan para comparar su renderizado, ya que las fechas de generación pueden diferir.

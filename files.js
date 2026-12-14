@@ -14,11 +14,14 @@ function backwards(g, edge) {
     e.every(([x, y]) => edge.some(([u, v]) => Math.hypot(u - x, v - y) < 1e-5)),
   );
 }
+// Normalize the last decimals so that different Math implementations
+// produce the same coordinates and contour joins in vector downloads.
+const mm = (n) => +n.toFixed(6);
 export function svg(g, preview = false) {
   let { x, y, width: w, height: h } = g,
     m = preview ? 8 : 1;
-  let points = (p) => p.map(([x, y]) => x + "," + y).join(" ");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w + 2 * m}mm" height="${h + 2 * m}mm" viewBox="${x - m} ${y - m} ${w + 2 * m} ${h + 2 * m}"><metadata>${license}</metadata>
+  let points = (p) => p.map(([x, y]) => mm(x) + "," + mm(y)).join(" ");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${mm(w + 2 * m)}mm" height="${mm(h + 2 * m)}mm" viewBox="${mm(x - m)} ${mm(y - m)} ${mm(w + 2 * m)} ${mm(h + 2 * m)}"><metadata>${license}</metadata>
  ${preview ? g.faces.map((p) => '<polygon fill="#e1e9ff" points="' + points(p) + '"/>').join("") : ""}
  ${groups
    .map(
@@ -84,15 +87,15 @@ export function dxf(g) {
         100,
         "AcDbLine",
         10,
-        a - g.x,
+        mm(a - g.x),
         20,
-        g.y + g.height - b,
+        mm(g.y + g.height - b),
         30,
         0,
         11,
-        c - g.x,
+        mm(c - g.x),
         21,
-        g.y + g.height - d,
+        mm(g.y + g.height - d),
         31,
         0,
       ),
