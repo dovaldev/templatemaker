@@ -273,3 +273,4 @@ for (const [id, param] of [
 }
 choose(keys.includes(q.get("modelo")) ? q.get("modelo") : keys[0], q);
 createIcons({ icons: { Scan, RotateCcw, Download, Link2, CodeXml } });
+$("#expand").disabled = false;

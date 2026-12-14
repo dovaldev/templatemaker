@@ -12,6 +12,7 @@ try {
     Array.from({ length: 4 }, async () => {
       const page = await browser.newPage();
       await page.goto(process.argv[2] || "http://localhost:4173");
+      await page.waitForSelector("#view svg");
       await page.click("#expand");
       while (keys.length) {
         const k = keys.shift();
