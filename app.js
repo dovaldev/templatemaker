@@ -1,3 +1,6 @@
+import { errors, templates, fields as englishFields } from "./english.js";
+import spanish from "./spanish.json";
+import { es, display, millimeters, tr } from "./locale.js";
 import { paperEditor } from "./paper.js";
 import { art } from "./art.js";
 import "@fontsource-variable/manrope/index.css";
@@ -6,6 +9,35 @@ import { createIcons, Scan, RotateCcw, Download, Link2, CodeXml } from "lucide";
 import { models, labels, make } from "./geometry.js";
 import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
+if (es) {
+  document.querySelector("#zip").href =
+    "https://github.com/dovaldev/templatemaker/releases/download/v3.0.0/Pliega-CC0.zip";
+  document.documentElement.lang = "es";
+  const walk = document.createTreeWalker(
+    document.documentElement,
+    NodeFilter.SHOW_TEXT,
+  );
+  while (walk.nextNode()) {
+    const n = walk.currentNode,
+      key = n.data.trim().replace(/\s+/g, " ");
+    if (Object.hasOwn(spanish, key))
+      n.data = n.data.replace(n.data.trim(), spanish[key]);
+  }
+  for (const n of document.querySelectorAll(
+    "[aria-label],[title],[placeholder]",
+  ))
+    for (const name of ["aria-label", "title", "placeholder"]) {
+      const key = n.getAttribute(name);
+      if (Object.hasOwn(spanish, key)) n.setAttribute(name, spanish[key]);
+    }
+  document
+    .querySelectorAll('a[href="/credits.html"]')
+    .forEach((a) => (a.href = "/creditos.html"));
+  const link = document.querySelector("#language");
+  link.textContent = "EN";
+  link.lang = "en-US";
+  link.setAttribute("aria-label", "English");
+}
 const categories = {
   "Papelería y eventos": "botella faja mesa album bolsillo esquinas",
   "Cajas y envases":
@@ -87,7 +119,17 @@ function thumb(key, i) {
 const $ = (s) => document.querySelector(s),
   q = new URLSearchParams(location.search);
 let k, values, g, page, requestedPart, drawing;
-const scale = () => ({ mm: 1, cm: 10, in: 25.4 })[$("#unit").value];
+const unit = () => $("#unit").value;
+for (const opt of $("#unit").options) {
+  const code = opt.value;
+  opt.value = code;
+  const name = {
+    in: tr("Pulgadas", "Inches"),
+    mm: tr("Milímetros", "Millimeters"),
+    cm: tr("Centímetros", "Centimeters"),
+  }[code];
+  opt.textContent = name + " (" + code + ")";
+}
 const focus = [
   "explosiva",
   "almohada",
@@ -109,10 +151,12 @@ keys.forEach((key, i) => {
   el.innerHTML =
     (original.indexOf(key) < 12 ? art(original.indexOf(key)) : thumb(key, i)) +
     "<div>" +
-    models[key][0] +
+    tr(models[key][0], templates[key][0]) +
     "</div>";
   el.dataset.key = key;
-  el.dataset.name = normalize(models[key][0] + " " + (aliases[key] || ""));
+  el.dataset.name = normalize(
+    templates[key][0] + " " + models[key][0] + " " + (aliases[key] || ""),
+  );
   el.onclick = () => {
     choose(key);
     if (
@@ -123,8 +167,19 @@ keys.forEach((key, i) => {
   };
   $("#gallery").append(el);
 });
-for (const category of Object.keys(categories))
-  $("#category").add(new Option(category, category));
+const categoryNames = [
+  "Stationery & events",
+  "Boxes & packaging",
+  "Gifts & celebrations",
+  "Envelopes & bags",
+  "Organizers",
+  "Geometric boxes",
+  "Solids & decorations",
+  "Cones & tubes",
+];
+Object.keys(categories).forEach((category, i) =>
+  $("#category").add(new Option(tr(category, categoryNames[i]), category)),
+);
 let expanded = false;
 function filter() {
   const term = normalize($("#search").value.trim()),
@@ -140,9 +195,13 @@ function filter() {
   }
   $("#gallery").scrollTop = 0;
   $("#gallery").classList.toggle("initial", !expanded && !searching);
-  $("#count").textContent = count ? count + " modelos" : "Sin resultados";
+  $("#count").textContent = count
+    ? count + tr(" modelos", " templates")
+    : tr("Sin resultados", "No results");
   $("#expand").textContent =
-    expanded || searching ? "Ver destacados ↑" : "Ver todas ↓";
+    expanded || searching
+      ? tr("Ver destacados ↑", "Show favorites ↑")
+      : tr("Ver todas ↓", "Show all ↓");
   $("#expand").setAttribute("aria-expanded", expanded || searching);
 }
 $("#search").oninput = $("#category").onchange = filter;
@@ -158,8 +217,8 @@ function choose(key, params) {
   values = defaults.map((v, i) =>
     params?.has("m" + i) ? Number(params.get("m" + i)) : v,
   );
-  $("#title").textContent = title;
-  $("#guide").textContent = guide;
+  $("#title").textContent = tr(title, templates[k][0]);
+  $("#guide").textContent = tr(guide, templates[k][1]);
   Array.from($("#gallery").children).forEach((el, i) =>
     el.setAttribute("aria-pressed", keys[i] === k),
   );
@@ -173,17 +232,15 @@ function fields() {
     const el = document.createElement("label"),
       input = document.createElement("input"),
       [, , points, mm] = dimension(name),
-      factor = mm ? scale() : 1;
+      u = mm ? unit() : "mm";
     input.type = "number";
     input.required = true;
     const [min, max] = dimension(name);
-    input.min = +(min / factor).toFixed(6);
-    input.max = +(max / factor).toFixed(6);
+    input.min = display(min, u);
+    input.max = display(max, u);
     input.setAttribute("aria-describedby", "notice");
     input.step = points ? "1" : "any";
-    input.value = Number.isFinite(values[i])
-      ? +(values[i] / factor).toFixed(6)
-      : "";
+    input.value = Number.isFinite(values[i]) ? display(values[i], u) : "";
     input.oninput = () => {
       values[i] =
         input.value === ""
@@ -192,10 +249,12 @@ function fields() {
             ? min
             : input.valueAsNumber === Number(input.max)
               ? max
-              : +(input.value * factor).toFixed(6);
+              : millimeters(input.valueAsNumber, u);
+      if (mm) input.title = Number.isFinite(values[i]) ? values[i] + " mm" : "";
       render();
     };
-    el.append(name, input);
+    if (mm && Number.isFinite(values[i])) input.title = values[i] + " mm";
+    el.append(tr(name, englishFields[name]), input);
     $("#fields").append(el);
   });
   render();
@@ -203,19 +262,47 @@ function fields() {
 let studio,
   active = q.get("vista") === "3d",
   revision = 0;
-for (const [id, key] of [
-  ["stock", "grosor"],
-  ["tolerance", "reserva"],
-]) {
-  const input = $("#" + id);
-  if (q.has(key)) input.value = q.get(key);
-  if (!input.validity.valid) input.value = input.defaultValue;
-  input.oninput = render;
+// Keep the physical dimensions independent of rounded display values.
+const material = {};
+function showMaterial() {
+  for (const [id, key, min, initial] of [
+    ["stock", "grosor", 0.01, 0.3],
+    ["tolerance", "reserva", 0, 0.1],
+  ]) {
+    const input = $("#" + id);
+    if (!(id in material)) {
+      const n = q.has(key) ? Number(q.get(key)) : initial;
+      material[id] = Number.isFinite(n) && n >= min && n <= 5 ? n : initial;
+    }
+    input.min = display(min, unit());
+    input.max = display(5, unit());
+    input.value = Number.isFinite(material[id])
+      ? display(material[id], unit())
+      : "";
+    input.oninput = () => {
+      const n = input.valueAsNumber;
+      material[id] =
+        n === Number(input.min)
+          ? min
+          : n === Number(input.max)
+            ? 5
+            : millimeters(n, unit());
+      render();
+    };
+  }
+  document
+    .querySelectorAll(".stockUnit")
+    .forEach((n) => (n.textContent = "(" + unit() + ")"));
 }
-const artwork = paperEditor(() => {
-  active = false;
-  render();
-});
+const artwork = paperEditor(
+  () => {
+    active = false;
+    render();
+  },
+  () => {
+    if (g) saveLink($("#part"));
+  },
+);
 $("#flat").onclick = () => {
   active = false;
   render();
@@ -242,12 +329,44 @@ async function showStudio() {
       g,
       drawing === g ? -1 : Number($("#part").value),
       artwork.texture(),
+      material,
+      unit(),
     );
   } catch (err) {
     console.error(err);
-    $("#fit").textContent =
-      "Error al cargar la vista 3D. Recarga la página o usa el plano 2D.";
+    $("#fit").textContent = tr(
+      "Error al cargar la vista 3D. Recarga la página o usa el plano 2D.",
+      "Could not load the 3D preview. Reload or use the 2D layout.",
+    );
   }
+}
+function englishError(message, key, values) {
+  for (const [i, name] of labels(key).entries()) {
+    const [lo, hi, count, mm] = dimension(name),
+      v = values[i],
+      u = mm ? unit() : "mm";
+    if (
+      !Number.isFinite(v) ||
+      v < lo ||
+      v > hi ||
+      (count && !Number.isInteger(v))
+    )
+      return (
+        englishFields[name] +
+        " must be " +
+        (count ? "a whole number " : "") +
+        "between " +
+        display(lo, u) +
+        " and " +
+        display(hi, u) +
+        (mm ? " " + u : "") +
+        "."
+      );
+  }
+  return (
+    errors[message] ||
+    "These dimensions do not fit together. Adjust the measurements."
+  );
 }
 function render() {
   let error = "";
@@ -256,16 +375,16 @@ function render() {
   } catch (e) {
     if (!(e instanceof RangeError)) throw e;
     g = null;
-    error = e.message;
+    error = es ? e.message : englishError(e.message, k, values);
   }
   const valid = !!g;
   const parts = g?.parts || [];
   const select = $("#part");
   $("#pieces").hidden = parts.length < 2;
   if (parts.length > 1 && select.options.length !== parts.length + 1) {
-    select.replaceChildren(new Option("Conjunto", ""));
+    select.replaceChildren(new Option(tr("Conjunto", "All pieces"), ""));
     parts.forEach((_, i) =>
-      select.add(new Option("Pieza " + (i + 1), String(i))),
+      select.add(new Option(tr("Pieza ", "Piece ") + (i + 1), String(i))),
     );
   }
   if (requestedPart && parts.length > 1) {
@@ -285,56 +404,89 @@ function render() {
     ? error
     : !page
       ? $("#paper").value === "Mosaico A4"
-        ? "El mosaico supera 120 hojas. Reduce las medidas o elige papel Libre."
-        : "No cabe a escala real. Prueba Mosaico A4 o papel Libre."
+        ? tr(
+            "El mosaico supera 120 hojas. Reduce las medidas o elige papel Libre.",
+            "More than 120 sheets. Reduce the size or choose Custom size.",
+          )
+        : tr(
+            "No cabe a escala real. Prueba Mosaico A4 o papel Libre.",
+            "Doesn’t fit at actual size. Try Tiled A4 or Custom size.",
+          )
       : page.tiles
         ? page.tiles.length +
-          " hojas. Recorta por el marco gris y une las hojas por fila y columna al 100 %."
-        : (Array.isArray(page[0]) ? page.length + " hojas. " : "") +
-          "Imprime al 100 %, sin ajustar a página.";
+          tr(
+            " hojas. Recorta por el marco gris y une las hojas por fila y columna al 100 %.",
+            " sheets. Print at 100%, trim along the gray frame, and join the rows and columns.",
+          )
+        : (Array.isArray(page[0])
+            ? page.length + tr(" hojas. ", " sheets. ")
+            : "") +
+          tr(
+            "Imprime al 100 %, sin ajustar a página.",
+            "Print at 100% (actual size). Turn off Fit to page.",
+          );
   $("#notice").classList.toggle("warn", !page);
   $("#pdf").disabled = !page;
   for (let id of ["svg", "dxf", "share"]) $("#" + id).disabled = !g;
-  if (valid) {
-    let p = new URLSearchParams({
-      modelo: k,
-      papel: $("#paper").value,
-      unidad: $("#unit").value,
-    });
-    if (drawing !== g) p.set("pieza", String(Number(select.value) + 1));
-    values.forEach((v, i) => p.set("m" + i, v));
-    if (active) {
-      p.set("vista", "3d");
-      p.set("grosor", $("#stock").value);
-      p.set("reserva", $("#tolerance").value);
-    }
-    history.replaceState(null, "", "?" + p);
-  }
+  if (valid) saveLink(select);
+}
+function saveLink(select) {
+  let p = new URLSearchParams({
+    modelo: k,
+    papel: $("#paper").value,
+    unidad: $("#unit").value,
+  });
+  if (es) p.set("lang", "es");
+  if (artwork.isSample()) artwork.write(p);
+  if (drawing !== g) p.set("pieza", String(Number(select.value) + 1));
+  values.forEach((v, i) => p.set("m" + i, v));
+  if (active) p.set("vista", "3d");
+  if (Number.isFinite(material.stock)) p.set("grosor", material.stock);
+  if (Number.isFinite(material.tolerance)) p.set("reserva", material.tolerance);
+  const other = new URLSearchParams(p);
+  if (es) other.delete("lang");
+  else other.set("lang", "es");
+  $("#language").href = "?" + other;
+  history.replaceState(null, "", "?" + p);
 }
 function preview() {
   const selected = $("#part").value;
   drawing = (selected !== "" && g?.parts?.[selected]) || g;
   $("#scope").textContent =
     drawing === g
-      ? "Se descarga el conjunto completo."
-      : "Se descarga solo la pieza " + (Number(selected) + 1) + ".";
+      ? tr(
+          "Se descarga el conjunto completo.",
+          "The download includes all pieces.",
+        )
+      : tr("Se descarga solo la pieza ", "Only this piece will download — ") +
+        (Number(selected) + 1) +
+        ".";
   $("#view").innerHTML = drawing ? svg(drawing, true) : "";
   $("output").textContent = drawing
-    ? [drawing.width, drawing.height].map((n) => +n.toFixed(2)).join(" × ") +
-      " mm"
+    ? [drawing.width, drawing.height]
+        .map((n) => +display(n, unit()).toFixed(5))
+        .join(" × ") +
+      " " +
+      unit()
     : "";
 }
 $("#part").onchange = render;
 $("#reset").onclick = () => choose(k);
-$("#unit").onchange = fields;
+$("#unit").onchange = () => {
+  showMaterial();
+  fields();
+};
 $("#paper").onchange = render;
 $("#share").onclick = async () => {
   try {
     await navigator.clipboard.writeText(location.href);
-    $("#share").textContent = "Enlace copiado";
-    setTimeout(() => ($("#share").textContent = "Compartir"), 1800);
+    $("#share").textContent = tr("Enlace copiado", "Link copied");
+    setTimeout(
+      () => ($("#share").textContent = tr("Compartir", "Share")),
+      1800,
+    );
   } catch {
-    prompt("Copia este enlace", location.href);
+    prompt(tr("Copia este enlace", "Copy this link"), location.href);
   }
 };
 for (const id of ["pdf", "svg", "dxf"])
@@ -364,6 +516,10 @@ for (const id of ["pdf", "svg", "dxf"])
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 30000);
   };
+if (!es) {
+  $("#unit").value = "in";
+  $("#paper").value = "Carta";
+}
 for (const [id, param] of [
   ["unit", "unidad"],
   ["paper", "papel"],
@@ -372,6 +528,8 @@ for (const [id, param] of [
   if ([...el.options].some((o) => o.value === q.get(param)))
     el.value = q.get(param);
 }
+showMaterial();
+if (q.get("sample") === "meadow") artwork.sample(q);
 choose(keys.includes(q.get("modelo")) ? q.get("modelo") : keys[0], q);
 createIcons({ icons: { Scan, RotateCcw, Download, Link2, CodeXml } });
 $("#expand").disabled = false;

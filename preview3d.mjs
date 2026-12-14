@@ -15,7 +15,7 @@ try {
     if (m.type() === "error") console.error(m.text());
   });
   const base = process.argv[2] || "http://localhost:4173/";
-  await page.goto(base + "?modelo=explosiva&vista=3d");
+  await page.goto(base + "?modelo=explosiva&vista=3d&unidad=mm");
   await page.waitForSelector("#scene[width]");
   const image = () => page.locator("#scene").evaluate((c) => c.toDataURL());
   const click = (id) => page.click("#" + id);

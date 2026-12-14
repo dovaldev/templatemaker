@@ -1,3 +1,4 @@
+import { tr, units } from "../locale.js";
 import { covered } from "./surfaces.js";
 
 // Measure clearance normal to the folded outlines, even on a concave lid.
@@ -63,9 +64,13 @@ export function seams(faces) {
     paired: [...counts.values()].filter((n) => n >= 2).length,
   };
 }
-const mm = (x) =>
-  x.toLocaleString("es-ES", { maximumFractionDigits: 3 }) + " mm";
-export function inspect(model, stock, tolerance) {
+export function inspect(model, stock, tolerance, unit = "mm") {
+  const mm = (x) =>
+    (x / units[unit]).toLocaleString(tr("es-ES", "en-US"), {
+      maximumFractionDigits: unit === "mm" ? 3 : 6,
+    }) +
+    " " +
+    unit;
   const {
     k,
     values: [w, d, h, a, b, c],
@@ -81,13 +86,13 @@ export function inspect(model, stock, tolerance) {
     margin = margin === null ? usable : Math.min(margin, usable);
     notes.push(
       label +
-        " de " +
+        tr(" de ", " of ") +
         mm(gap) +
         " − " +
         mm(stock * layers) +
-        " de papel − " +
+        tr(" de papel − ", " of paper − ") +
         mm(tolerance) +
-        " de reserva = " +
+        tr(" de reserva = ", " allowance = ") +
         mm(usable) +
         ".",
     );
@@ -100,39 +105,61 @@ export function inspect(model, stock, tolerance) {
     const cover = covered.includes(k) ? 2 : 1;
     const gap = clearance(group(0)[0].points, group(cover)[0].points);
     check(
-      "Separación mínima lateral",
+      tr("Separación mínima lateral", "Minimum side gap"),
       gap,
       2,
-      "Aumenta la holgura o usa papel más fino.",
+      tr(
+        "Aumenta la holgura o usa papel más fino.",
+        "Increase clearance or use thinner paper.",
+      ),
     );
-    notes.push("Incluye una capa extra en la unión de la tapa.");
+    notes.push(
+      tr(
+        "Incluye una capa extra en la unión de la tapa.",
+        "Includes an extra layer at the lid seam.",
+      ),
+    );
     const lid =
       cover === 2 ? model.plans[3].p.faces[0][2][1] : k === "tapa" ? a : h;
     const height =
       cover === 2 ? model.plans[1].p.faces[0][2][1] : k === "tapa" ? h : d;
     if (lid > height) {
       warning = true;
-      notes.push("El faldón de la tapa sobrepasa el fondo. Reduce su altura.");
+      notes.push(
+        tr(
+          "El faldón de la tapa sobrepasa el fondo. Reduce su altura.",
+          "The lid extends past the base. Reduce the lid height.",
+        ),
+      );
     }
   } else if (k === "cajon") {
     check(
-      "Juego por lado de la funda",
+      tr("Juego por lado de la funda", "Sleeve gap per side"),
       1,
       2,
-      "Usa papel más fino en la costura de la funda.",
+      tr(
+        "Usa papel más fino en la costura de la funda.",
+        "Use thinner stock at the sleeve seam.",
+      ),
     );
   } else if (k === "separador") {
-    check("Ancho de ranura", c, 1, "Ensancha la ranura.");
-    if (c > stock * 2 + tolerance) notes.push("La ranura puede quedar floja.");
+    check(
+      tr("Ancho de ranura", "Slot width"),
+      c,
+      1,
+      tr("Ensancha la ranura.", "Widen the slot."),
+    );
+    if (c > stock * 2 + tolerance)
+      notes.push(tr("La ranura puede quedar floja.", "The slot may be loose."));
   } else if (k === "inserto") {
     check(
-      "Espacio bajo el fondo",
+      tr("Espacio bajo el fondo", "Space under the insert"),
       h - c,
       1,
-      "Reduce la profundidad del hueco.",
+      tr("Reduce la profundidad del hueco.", "Reduce the recess depth."),
     );
     notes.push(
-      "Hueco interior estimado de " +
+      tr("Hueco interior estimado de ", "Estimated inside opening of ") +
         mm(a - stock) +
         " × " +
         mm(b - stock) +
@@ -141,26 +168,43 @@ export function inspect(model, stock, tolerance) {
   } else if (k === "almohada") {
     const width = faces[96].points[0].distanceTo(faces[191].points[1]);
     notes.push(
-      "Ancho curvado aproximado de " +
+      tr("Ancho curvado aproximado de ", "Approximate curved width of ") +
         mm(width) +
-        ". Los arcos se modelan sin calcular la deformación de las solapas.",
+        tr(
+          ". Los arcos se modelan sin calcular la deformación de las solapas.",
+          ". The arcs do not account for flap deformation.",
+        ),
     );
     if (2 * h >= w) {
       warning = true;
       notes.push(
-        "Reduce el arco por debajo de medio ancho para poder curvar el papel.",
+        tr(
+          "Reduce el arco por debajo de medio ancho para poder curvar el papel.",
+          "Keep the arc height below half the width.",
+        ),
       );
     }
   } else if (k === "album")
     notes.push(
-      "Pila de " + h + " hojas de unos " + mm(stock * h) + " sin compresión.",
+      tr("Pila de ", "Stack of ") +
+        h +
+        tr(" hojas de unos ", " sheets measuring about ") +
+        mm(stock * h) +
+        tr(" sin compresión.", " before compression."),
     );
   else if (k === "etiqueta")
-    notes.push("Pieza plana de " + mm(stock) + " sin pliegues.");
+    notes.push(
+      tr("Pieza plana de ", "Flat piece measuring ") +
+        mm(stock) +
+        tr(" sin pliegues.", " thick with no folds."),
+    );
   else if (k === "soma") {
     warning = true;
     notes.push(
-      "Los bloques comparten caras sin holgura. El grosor puede impedir el encaje.",
+      tr(
+        "Los bloques comparten caras sin holgura. El grosor puede impedir el encaje.",
+        "The blocks meet without clearance. Paper thickness may prevent a snug fit.",
+      ),
     );
   } else if (
     [
@@ -179,30 +223,55 @@ export function inspect(model, stock, tolerance) {
   ) {
     const inner = [w, d, h].map((n) => n - stock);
     notes.push(
-      "Entre caras interiores, aprox. " +
+      tr(
+        "Entre caras interiores, aprox. ",
+        "Approximate inside dimensions of ",
+      ) +
         inner.map(mm).join(" × ") +
-        ", sin solapes.",
+        tr(", sin solapes.", ", excluding overlaps."),
     );
     if (Math.min(...inner) <= tolerance) {
       warning = true;
-      notes.push("Falta espacio interior.");
+      notes.push(tr("Falta espacio interior.", "Insufficient interior space."));
     }
   } else if (["cilindro", "faja", "inglete"].includes(k))
-    notes.push("Diámetro interior estimado de " + mm(w - stock) + ".");
-  else notes.push("Espesor representado de " + mm(stock) + ".");
+    notes.push(
+      tr("Diámetro interior estimado de ", "Estimated inside diameter of ") +
+        mm(w - stock) +
+        ".",
+    );
+  else
+    notes.push(
+      tr("Espesor representado de ", "Simulated thickness of ") +
+        mm(stock) +
+        ".",
+    );
   if (margin === null && k !== "etiqueta")
-    notes.push("Sin cálculo de holgura para esta unión.");
+    notes.push(
+      tr(
+        "Sin cálculo de holgura para esta unión.",
+        "Clearance is not calculated for this joint.",
+      ),
+    );
   if (joint) {
     if (joint.open !== joint.expected) {
       warning = true;
-      notes.push("Hay bordes que no coinciden en el montaje.");
+      notes.push(
+        tr(
+          "Hay bordes que no coinciden en el montaje.",
+          "Some edges do not line up.",
+        ),
+      );
     } else
       notes.push(
         k === "separador"
-          ? "Coinciden los centros de las ranuras."
+          ? tr("Coinciden los centros de las ranuras.", "Slot centers line up.")
           : k === "almohada"
-            ? "Coinciden los bordes longitudinales."
-            : "Coinciden las aristas comprobadas del cuerpo sin espesor.",
+            ? tr("Coinciden los bordes longitudinales.", "Long edges line up.")
+            : tr(
+                "Coinciden las aristas comprobadas del cuerpo sin espesor.",
+                "The checked edges line up before adding thickness.",
+              ),
       );
   }
   return { margin, warning, joint, detail: notes.join(" ") };

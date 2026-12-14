@@ -1,3 +1,5 @@
+import { meadow } from "./meadow.js";
+import { tr } from "./locale.js";
 // One transform in unfolded millimetres. Individual pieces retain their
 // offset within the complete sheet, even when viewed in isolation.
 export function placement(g, image, scale, angle, dx, dy) {
@@ -29,7 +31,7 @@ function svgNode(tag, attrs) {
     node.setAttribute(key, value);
   return node;
 }
-export function paperEditor(openFlat) {
+export function paperEditor(openFlat, sync) {
   const input = el("artFile"),
     view = el("view"),
     hint = el("artHint"),
@@ -73,19 +75,29 @@ export function paperEditor(openFlat) {
     geometry = g;
     paint = null;
     drag = null;
-    if (key !== previous) reset();
+    if (previous && key !== previous) reset();
     previous = key;
+    el("sample").hidden = !!image;
     el("artSettings").hidden = !image || active;
     el("uploadArt").textContent = image
       ? active
-        ? "Editar papel en 2D"
-        : "Cambiar papel"
-      : "＋ Subir papel";
+        ? tr("Editar papel en 2D", "Edit paper in 2D")
+        : tr("Cambiar papel", "Change paper")
+      : tr("＋ Subir papel", "＋ Add paper");
     hint.textContent = image
       ? active
-        ? "Papel en ambas caras. En el reverso se ve reflejado."
-        : "Arrastra el papel sobre el plano o usa las flechas."
-      : "JPG, PNG o WebP · Solo vista previa";
+        ? tr(
+            "Papel en ambas caras. En el reverso se ve reflejado.",
+            "The pattern appears mirrored on the back.",
+          )
+        : tr(
+            "Arrastra el papel sobre el plano o usa las flechas.",
+            "Drag the paper or use the arrow keys.",
+          )
+      : tr(
+          "JPG, PNG o WebP · Solo vista previa",
+          "JPG, PNG, or WebP · Preview only",
+        );
     view.classList.toggle("decorated", !!image && !active);
     view.tabIndex = image && !active ? 0 : -1;
     if (!image || !drawing || active) return;
@@ -145,7 +157,7 @@ export function paperEditor(openFlat) {
     input.value = "";
     if (!file) return;
     const token = ++version;
-    hint.textContent = "Preparando la imagen…";
+    hint.textContent = tr("Preparando la imagen…", "Preparing image…");
     try {
       if (
         !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
@@ -182,8 +194,10 @@ export function paperEditor(openFlat) {
       openFlat();
     } catch {
       if (token === version)
-        hint.textContent =
-          "No se pudo abrir. Usa un JPG, PNG o WebP de hasta 30 MB.";
+        hint.textContent = tr(
+          "No se pudo abrir. Usa un JPG, PNG o WebP de hasta 30 MB.",
+          "Choose a valid JPG, PNG, or WebP file up to 30 MB.",
+        );
     }
   };
   el("removeArt").onclick = () => {
@@ -224,5 +238,45 @@ export function paperEditor(openFlat) {
     dy += e.key === "ArrowUp" ? -step : e.key === "ArrowDown" ? step : 0;
     refresh();
   };
-  return { mount, texture };
+  function sample(params) {
+    version++;
+    image = meadow();
+    reset();
+    if (!params) return;
+    const read = (key, max) => {
+      const n = Number(params.get(key));
+      return Number.isFinite(n) && Math.abs(n) <= max ? n : 0;
+    };
+    dx = read("x", 10000);
+    dy = read("y", 10000);
+    scale.value = read("scale", 400) || 100;
+    angle.value = read("angle", 180);
+    tile.checked = params.get("tile") !== "0";
+  }
+  function write(params) {
+    params.set("sample", "meadow");
+    if (dx) params.set("x", +dx.toFixed(5));
+    if (dy) params.set("y", +dy.toFixed(5));
+    if (scale.value !== "100") params.set("scale", scale.value);
+    if (angle.value !== "0") params.set("angle", angle.value);
+    if (!tile.checked) params.set("tile", "0");
+  }
+  function saved() {
+    if (image?.sample) sync();
+  }
+  scale.onchange = angle.onchange = saved;
+  view.onpointerup = saved;
+  view.onkeyup = saved;
+
+  el("sample").onclick = () => {
+    sample();
+    openFlat();
+  };
+  return {
+    mount,
+    texture,
+    sample,
+    write,
+    isSample: () => image?.sample === true,
+  };
 }

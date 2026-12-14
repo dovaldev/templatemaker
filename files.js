@@ -1,3 +1,4 @@
+import { tr } from "./locale.js";
 import {
   PDFDocument,
   rgb,
@@ -135,9 +136,9 @@ export async function pdf(model, size) {
     if (tile) {
       const [col, row] = tile;
       page.drawText(
-        "Pliega   /   CC0   /   Fila " +
+        tr("Pliega   /   CC0   /   Fila ", "Pliega   /   CC0   /   Row ") +
           (row + 1) +
-          "   Columna " +
+          tr("   Columna ", "   Column ") +
           (col + 1) +
           "   /   100 %",
         { x: 12 * u, y: 8 * u, size: 8 },

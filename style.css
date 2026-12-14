@@ -620,3 +620,45 @@ article {
     padding: 7px;
   }
 }
+#language {
+  font-size: 12px;
+  padding: 5px 8px;
+  border: 1px solid #dce1ed;
+  border-radius: 8px;
+}
+#sample {
+  color: #8f364c;
+  background: #fff3ec;
+  border-color: #efcfbf;
+}
+.stockUnit {
+  font-weight: 500;
+}
+.stock input {
+  width: 112px;
+}
+@media (max-width: 500px) {
+  nav {
+    gap: 9px;
+  }
+  nav a svg {
+    display: none;
+  }
+  .paper-tools small {
+    flex-basis: 100%;
+  }
+  #artHint {
+    flex-basis: 100%;
+  }
+  .stock label {
+    gap: 3px;
+  }
+}
+#unit {
+  max-width: 57%;
+  font-size: 13px;
+}
+#fields input {
+  padding: 10px 7px;
+  font-size: 14px;
+}

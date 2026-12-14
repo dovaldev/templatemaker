@@ -11,7 +11,9 @@ try {
   await Promise.all(
     Array.from({ length: 4 }, async () => {
       const page = await browser.newPage();
-      await page.goto(process.argv[2] || "http://localhost:4173");
+      await page.goto(
+        (process.argv[2] || "http://localhost:4173") + "/?lang=es",
+      );
       await page.waitForSelector("#view svg");
       await page.click("#expand");
       while (keys.length) {

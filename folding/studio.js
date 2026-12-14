@@ -1,3 +1,4 @@
+import { tr } from "../locale.js";
 import { model3d } from "./engine.js";
 import { paint } from "./render.js";
 import { inspect } from "./fit.js";
@@ -101,7 +102,7 @@ export function studio() {
     draw();
   };
   new ResizeObserver(draw).observe(canvas);
-  function update(k, values, g, selected, paper) {
+  function update(k, values, g, selected, paper, material, unit) {
     const valid =
       g && el("stock").validity.valid && el("tolerance").validity.valid;
     canvas.hidden = !valid;
@@ -111,8 +112,11 @@ export function studio() {
     if (!valid) {
       model = null;
       result.textContent = g
-        ? "Introduce un grosor de 0,01 a 5 mm y una reserva de 0 a 5 mm."
-        : "Revisa las medidas del plano.";
+        ? tr(
+            "Introduce un grosor de 0,01 a 5 mm y una reserva de 0 a 5 mm.",
+            "Use a thickness of 0.01 to 5 mm and an allowance of 0 to 5 mm.",
+          )
+        : tr("Revisa las medidas del plano.", "Check the layout dimensions.");
       return;
     }
     if (k !== lastKey) {
@@ -122,7 +126,7 @@ export function studio() {
       apart.checked = false;
       lastKey = k;
     }
-    stock = el("stock").valueAsNumber;
+    stock = material.stock;
     const all = model3d(k, values, g);
     model = selected < 0 ? all : model3d(k, values, g, selected);
     texture = paper;
@@ -136,13 +140,16 @@ export function studio() {
     el("motion").hidden = k === "etiqueta";
     el("separation").hidden = selected >= 0 || all.plans.length === 1;
     if (el("separation").hidden) apart.checked = false;
-    const report = inspect(all, stock, el("tolerance").valueAsNumber);
+    const report = inspect(all, stock, material.tolerance, unit);
     result.classList.toggle("warn", report.warning);
     result.textContent =
       (report.warning
-        ? "Revisa el encaje. "
+        ? tr("Revisa el encaje. ", "Check the fit. ")
         : report.margin !== null
-          ? "Margen estimado positivo. "
+          ? tr(
+              "Margen estimado positivo. ",
+              "Estimated clearance is positive. ",
+            )
           : "") + report.detail;
     draw();
   }

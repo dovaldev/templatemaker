@@ -1,54 +1,57 @@
 <!doctype html>
-<html lang="es">
+
+<html lang="en-US">
   <meta charset="utf-8" /><meta
-    name="viewport"
     content="width=device-width, initial-scale=1"
-  /><title>Pliega · Plantillas de papel libres a medida</title
+    name="viewport"
+  /><title>Pliega · Free printable paper templates</title
   ><meta
+    content="Create custom boxes, envelopes, and paper crafts in inches, centimeters, or millimeters. Preview patterns in 3D and download PDF, SVG, or DXF templates."
     name="description"
-    content="Diseña cajas, sobres y figuras de papel a medida. Descarga plantillas libres CC0 en PDF, SVG o DXF."
-  /><link rel="icon" href="/mark.svg" />
+  /><link href="/mark.svg" rel="icon" />
+  <meta content="no-referrer" name="referrer" />
   <header>
     <nav>
-      <strong><img src="/mark.svg" width="36" alt="" />Pliega</strong
-      ><a href="/creditos.html">Licencias</a
+      <strong><img alt="" src="/mark.svg" width="36" />Pliega</strong
+      ><a href="/credits.html">Licenses </a
       ><a href="https://github.com/dovaldev/templatemaker"
         ><i data-lucide="code-xml"></i> GitHub ↗</a
       >
+      <a aria-label="Español" href="?lang=es" id="language" lang="es">ES</a>
     </nav>
   </header>
   <main>
-    <h1>Plantillas de papel <em>a medida</em></h1>
+    <h1>Custom paper <em>templates </em></h1>
     <p>
-      Elige una forma, ajusta las medidas y descarga tu plantilla. Libre para
-      uso personal y comercial.
+      Pick a shape, set the dimensions, and preview your paper in 3D. Download
+      free templates for personal or commercial use.
     </p>
     <div class="toolbar">
       <input
+        aria-label="Search templates"
         id="search"
+        placeholder="Search by name or shape…"
         type="search"
-        aria-label="Buscar plantillas"
-        placeholder="Buscar por nombre o forma…"
       />
-      <select id="category" aria-label="Categoría">
-        <option value="">Todas las categorías</option>
+      <select aria-label="Category" id="category">
+        <option value="">All categories</option>
       </select>
-      <small id="count" aria-live="polite"></small
+      <small aria-live="polite" id="count"></small
       ><button
-        id="expand"
-        disabled
-        aria-expanded="false"
         aria-controls="gallery"
+        aria-expanded="false"
+        disabled=""
+        id="expand"
       >
-        Ver todas ↓
+        Show all ↓
       </button>
     </div>
     <div id="gallery"></div>
     <div class="row download">
       <a
+        href="https://github.com/dovaldev/templatemaker/releases/download/v3.1.0/Pliega-US-Letter-CC0.zip"
         id="zip"
-        href="https://github.com/dovaldev/templatemaker/releases/download/v3.0.0/Pliega-CC0.zip"
-        >Descargar catálogo CC0 ↓</a
+        >Download US Letter templates ↓ </a
       ><small>PDF · SVG · DXF</small>
     </div>
     <section>
@@ -56,16 +59,16 @@
         <div class="row">
           <h2 id="title"></h2>
           <button
+            aria-label="Reset dimensions"
             id="reset"
-            title="Restablecer medidas"
-            aria-label="Restablecer medidas"
+            title="Reset dimensions"
           >
             <i data-lucide="rotate-ccw"></i>
           </button>
         </div>
         <div class="row">
-          <b>Medidas</b
-          ><select id="unit" aria-label="Unidad">
+          <b>Measurements </b
+          ><select aria-label="Unit" id="unit">
             <option>mm</option>
             <option>cm</option>
             <option>in</option>
@@ -73,184 +76,187 @@
         </div>
         <div id="fields"></div>
         <label
-          >Papel para PDF<select id="paper">
+          >PDF paper size
+          <select id="paper">
             <option>A4</option>
             <option>A3</option>
-            <option>Carta</option>
-            <option>Libre</option>
-            <option>Mosaico A4</option>
+            <option value="Carta">US Letter</option>
+            <option value="Libre">Custom size</option>
+            <option value="Mosaico A4">Tiled A4</option>
           </select></label
         >
         <div id="notice" role="status"></div>
         <div id="actions">
-          <button id="pdf"><i data-lucide="download"></i>Descargar PDF</button
+          <button id="pdf"><i data-lucide="download"></i>Download PDF</button
           ><button id="svg">SVG</button><button id="dxf">DXF</button>
         </div>
       </aside>
       <article>
         <div class="row">
           <div class="row modes">
-            <button id="flat" aria-pressed="true">Plano 2D</button
-            ><button id="solid" aria-pressed="false">Montaje 3D</button>
+            <button aria-pressed="true" id="flat">2D layout</button
+            ><button aria-pressed="false" id="solid">3D preview</button>
           </div>
-          <button id="share"><i data-lucide="link-2"></i> Compartir</button>
+          <button id="share"><i data-lucide="link-2"></i> Share</button>
         </div>
         <div class="paper-tools">
           <div class="row">
             <input
-              hidden
+              accept="image/png,image/jpeg,image/webp"
+              hidden=""
               id="artFile"
               type="file"
-              accept="image/png,image/jpeg,image/webp"
             />
-            <button id="uploadArt">＋ Subir papel</button
+            <button id="uploadArt">＋ Add paper</button
+            ><button id="sample" type="button">Try floral paper</button
             ><small id="artHint" role="status"
-              >JPG, PNG o WebP · Solo vista previa</small
-            >
+              >JPG, PNG, or WebP · Preview only
+            </small>
           </div>
-          <div id="artSettings" hidden>
+          <div hidden="" id="artSettings">
             <div class="row adjust">
               <label
-                >Tamaño
+                >Scale
                 <input
-                  type="range"
-                  min="5"
-                  max="400"
-                  value="100"
                   id="artScale"
+                  max="400"
+                  min="5"
+                  type="range"
+                  value="100"
                 /><span id="scaleLabel">100 %</span></label
               >
               <label
-                >Giro
+                >Rotation
                 <input
-                  type="range"
-                  min="-180"
-                  max="180"
-                  value="0"
                   id="artAngle"
+                  max="180"
+                  min="-180"
+                  type="range"
+                  value="0"
                 /><span id="angleLabel">0°</span></label
               >
             </div>
             <div class="row editArt">
               <label
-                ><input id="tileArt" type="checkbox" checked />Repetir</label
-              ><button id="centerArt">Restablecer</button
-              ><button id="removeArt">Quitar</button>
+                ><input checked="" id="tileArt" type="checkbox" />Repeat </label
+              ><button id="centerArt">Reset</button
+              ><button id="removeArt">Remove</button>
             </div>
             <small
-              >La imagen se queda en este navegador. No se incluye al compartir
-              ni descargar.</small
-            >
+              >Your own image stays in this tab. Links and downloads never
+              include it.
+            </small>
           </div>
         </div>
         <div id="view"></div>
-        <div id="studio" hidden>
+        <div hidden="" id="studio">
           <div class="stage">
             <canvas
+              aria-label="3D model. Drag or use the arrow keys to rotate."
               id="scene"
               tabindex="0"
-              aria-label="Modelo 3D. Arrastra o usa las flechas para girar."
             ></canvas>
             <div class="zoom">
-              <button id="plus" aria-label="Acercar">+</button
-              ><button id="minus" aria-label="Alejar">−</button
-              ><button id="home" aria-label="Centrar vista">↺</button>
+              <button aria-label="Zoom in" id="plus">+</button
+              ><button aria-label="Zoom out" id="minus">−</button
+              ><button aria-label="Center view" id="home">↺</button>
             </div>
           </div>
           <div class="row orbit">
-            <small>Arrastra para girar</small
+            <small>Drag to rotate </small
             ><label id="separation"
-              ><input type="checkbox" id="apart" />Separar piezas</label
-            >
+              ><input id="apart" type="checkbox" />Separate pieces
+            </label>
           </div>
           <div id="motion">
             <label
-              ><span>Plano</span
+              ><span>Flat </span
               ><input
-                aria-label="Progreso de montaje"
+                aria-label="Assembly progress"
                 id="progress"
-                type="range"
-                min="0"
                 max="100"
+                min="0"
                 step="0.1"
+                type="range"
                 value="100"
               /><span id="percent">100 %</span></label
             >
             <div class="row">
-              <button id="unfold">Desmontar</button
-              ><button id="pause" disabled>Pausa</button
-              ><button id="assemble">Montar</button>
+              <button id="unfold">Unfold</button
+              ><button disabled="" id="pause">Pause</button
+              ><button id="assemble">Fold</button>
             </div>
           </div>
           <div class="stock">
             <div class="row">
               <label
-                >Grosor (mm)<input
-                  type="number"
+                >Thickness <span class="stockUnit"></span
+                ><input
                   id="stock"
-                  value="0.30"
-                  required
+                  max="5"
                   min="0.01"
-                  max="5"
-                  step="any" /></label
-              ><label
-                >Reserva (mm)<input
-                  type="number"
-                  id="tolerance"
-                  value="0.10"
-                  required
-                  min="0"
-                  max="5"
+                  required=""
                   step="any"
+                  type="number"
+                  value="0.30" /></label
+              ><label
+                >Allowance <span class="stockUnit"></span
+                ><input
+                  id="tolerance"
+                  max="5"
+                  min="0"
+                  required=""
+                  step="any"
+                  type="number"
+                  value="0.10"
               /></label>
             </div>
-            <div id="fit" role="status">Cargando el montaje…</div>
+            <div id="fit" role="status">Loading preview…</div>
             <details>
-              <summary>Cómo comprobar el encaje</summary>
-              Mide una pila de 10 hojas y divide el espesor por 10. La reserva
-              es el espacio adicional que quieres dejar para corte y pegado. El
-              cálculo usa el conjunto montado y las medidas entre pliegues. El
-              grosor cambia la simulación y los avisos. Para modificar el
-              archivo, ajusta las medidas del plano. Las curvas y los solapes
-              son aproximados. No se simulan todas las colisiones, el radio del
-              pliegue ni la compresión. Haz una prueba al 100 % con el material
-              real.
+              <summary>How to check the fit</summary>
+              Measure a stack of 10 sheets and divide by 10. Allowance is extra
+              room for cutting and gluing. The fit estimate uses the assembled
+              model and distances between folds. Thickness affects the preview
+              and warnings. Adjust the layout dimensions to change the cut
+              files. Curves and overlaps are approximate. The preview does not
+              model every collision, bend radius, or compression. Test at actual
+              size with your chosen paper.
             </details>
           </div>
         </div>
-        <div class="row" id="pieces" hidden>
+        <div class="row" hidden="" id="pieces">
           <label
-            >Descarga
+            >Download
             <select id="part"></select
           ></label>
-          <small id="scope" aria-live="polite"></small>
+          <small aria-live="polite" id="scope"></small>
         </div>
         <div class="row legend">
-          <span>Corte</span><span>Pliegue</span
-          ><span id="reverse" hidden>Inverso</span><output></output>
+          <span>Cut </span><span>Crease </span
+          ><span hidden="" id="reverse">Reverse </span><output></output>
         </div>
       </article>
     </section>
     <div class="info">
       <div>
-        <h3>Montaje</h3>
+        <h3>Assembly instructions</h3>
         <p id="guide"></p>
       </div>
       <div id="licencia">
-        <h3>Plantillas libres · CC0</h3>
+        <h3>Free templates · CC0</h3>
         <p>
-          Puedes copiar, adaptar, vender y compartir los diseños y las descargas
-          sin atribución exigida por CC0, según permita la ley.
+          You can copy, modify, sell, and share the templates and downloads
+          without attribution under CC0, where permitted by law.
           <a href="/licenses/CC0.txt">CC0 1.0</a> ·
-          <a href="/licenses/MIT.txt">Código MIT</a> ·
-          <a href="/creditos.html">Créditos</a> ·
+          <a href="/licenses/MIT.txt">MIT code </a> ·
+          <a href="/credits.html">Credits </a> ·
           <a
             href="https://github.com/dovaldev/templatemaker/tree/main/plantillas"
-            >Ver archivos</a
-          >
+            >Browse files
+          </a>
         </p>
       </div>
     </div>
   </main>
-  <script type="module" src="/app.js"></script>
+  <script src="/app.js" type="module"></script>
 </html>

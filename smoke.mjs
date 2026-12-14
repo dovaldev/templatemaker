@@ -9,7 +9,7 @@ try {
   const p = await browser.newPage({ viewport: { width: 1366, height: 960 } });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  await p.goto(process.argv[2] || "http://localhost:4173");
+  await p.goto((process.argv[2] || "http://localhost:4173") + "/?lang=es");
   p.setDefaultTimeout(5000);
   await p.waitForSelector("#view svg");
   for (const w of [1366, 375]) {

@@ -1,5 +1,15 @@
 # Pliega
 
+[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.1.0/Pliega-US-Letter-CC0.zip)
+
+Create and fold 62 paper templates in your browser. The default is US English, inches, and US Letter. Switch between inches, centimeters, and millimeters without rescaling the design. Values in share links use millimeters. The printed size depends on printing at 100% without page fitting. SVG and DXF use millimeters. The code is MIT licensed and the original template designs and floral demo are CC0. Your own artwork retains its existing rights.
+
+Only the built-in pattern and its settings can travel in a link. Local images are not sent to the server or included in downloads. Changing language reloads the editor and clears local images. To make a private PNG preview, run `npm ci`, `npm run build`, then `node local-preview.mjs paper.jpg preview.png explosiva` with Chrome installed. The preview command uses an offline browser context and reads the build locally. Keep personal files outside the repository. Review the rendered content before sharing.
+
+Run `node units.mjs` with the preview server running to check physical units, paper sizes, language switching, and sample links. To generate the English download, run `node us-catalog.mjs ../letter-templates` with a new output directory.
+
+## Español
+
 [Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 62 plantillas en SVG, PDF y DXF](plantillas/)
 
 [Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.0.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
