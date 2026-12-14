@@ -11,7 +11,30 @@ try {
     if (m.type() === "error") failures.push(m.text());
   });
   p.on("request", (r) => {
-    if (r.method() !== "GET") uploads.push(r.method());
+    const url = new URL(r.url());
+    if (!/^https?:$/.test(url.protocol)) return;
+    const body = r.postDataBuffer() || Buffer.alloc(0);
+    const probe = r.url() + " " + body.toString("utf8");
+    if (
+      /local-private|data:image|iVBORw0KGgo|multipart\/form-data/i.test(
+        probe,
+      ) ||
+      body.includes(Buffer.from([137, 80, 78, 71]))
+    )
+      failures.push("Imagen o nombre presente en una petición");
+    // Cloudflare also sends performance beacons when no paper is loaded.
+    if (
+      r.method() === "POST" &&
+      url.origin === new URL(p.url()).origin &&
+      url.pathname === "/cdn-cgi/rum" &&
+      body.length < 4096
+    ) {
+      if (!body.length) return;
+      try {
+        if (JSON.parse(body.toString()).pageloadId) return;
+      } catch {}
+    }
+    if (r.method() !== "GET") uploads.push(r.method() + " " + url.pathname);
   });
   await p.goto(
     (process.argv[2] || "http://localhost:4173/") + "?modelo=explosiva",
