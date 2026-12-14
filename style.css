@@ -541,3 +541,82 @@ article {
     display: none;
   }
 }
+.paper-tools {
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #dce1ed;
+  margin-top: 12px;
+  padding: 10px 13px;
+  color: #425274;
+}
+.paper-tools .row {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px 14px;
+}
+.paper-tools button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+#uploadArt {
+  color: #344fcf;
+  background: #f1f4ff;
+  border-color: #cfd8ff;
+}
+#artHint {
+  flex: 1;
+  min-width: 120px;
+}
+.paper-tools label {
+  font-size: 13px;
+  gap: 8px;
+  margin: 6px 0;
+}
+.adjust label {
+  flex: 1 1 190px;
+}
+.adjust input {
+  flex: 1;
+  padding: 0;
+  accent-color: #405cf4;
+}
+.adjust span {
+  width: 46px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.editArt input {
+  width: auto;
+  accent-color: #405cf4;
+}
+.editArt label {
+  margin-right: auto;
+}
+#artSettings small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+#view.decorated {
+  touch-action: none;
+  cursor: grab;
+}
+#view.decorated:active {
+  cursor: grabbing;
+}
+#view.decorated svg {
+  user-select: none;
+}
+#view.decorated #cut,
+#view.decorated #fold {
+  filter: drop-shadow(0 0 0.45px white);
+}
+@media (max-width: 500px) {
+  .paper-tools .row {
+    gap: 4px;
+  }
+  .paper-tools button {
+    font-size: 12px;
+    padding: 7px;
+  }
+}

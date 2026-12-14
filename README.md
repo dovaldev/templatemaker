@@ -6,6 +6,12 @@
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad, el papel y la pieza seleccionada. No necesitas una cuenta.
 
+## Probar un papel decorativo
+
+En Plano 2D pulsa **Subir papel** y elige una imagen JPG, PNG o WebP de hasta 30 MB. Arrastra la imagen o usa las flechas para desplazarla en milímetros. Mayús multiplica el paso por diez. Ajusta tamaño y giro. Desactiva Repetir para colocar un motivo único. En Montaje 3D verás el mismo patrón durante el plegado. El reverso muestra el motivo reflejado. Las piezas individuales conservan su posición dentro del plano completo.
+
+El navegador genera una muestra de hasta 2048 píxeles por lado sobre fondo blanco. No envía la imagen al servidor ni la guarda al recargar. Los enlaces y los archivos descargados siguen conteniendo solo la plantilla. La licencia de los diseños no cambia los derechos de la imagen aportada. Con el servidor de vista previa activo, ejecuta `node paper-preview.mjs` para probar el recorrido en Chrome.
+
 ## Montaje 3D y espesor
 
 Abre la [caja que explota en 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&vista=3d) y pulsa Desmontar o Montar. Puedes pausar, recorrer el movimiento con el deslizador, girar con el ratón, el dedo o las flechas, separar piezas y cambiar el zoom. La etiqueta de regalo es plana. En la vista 3D, Compartir también conserva grosor y reserva.

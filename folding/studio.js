@@ -9,6 +9,8 @@ export function studio() {
     apart = el("apart"),
     result = el("fit");
   let model,
+    texture,
+    uv,
     az = 0,
     tilt = 0,
     zoom = 1,
@@ -27,6 +29,8 @@ export function studio() {
       az + 0.59 * t,
       Math.PI / 2 - t * 0.94 + tilt,
       zoom,
+      texture,
+      uv,
     );
     slider.value = t * 100;
     el("percent").textContent = Math.round(t * 100) + " %";
@@ -97,7 +101,7 @@ export function studio() {
     draw();
   };
   new ResizeObserver(draw).observe(canvas);
-  function update(k, values, g, selected) {
+  function update(k, values, g, selected, paper) {
     const valid =
       g && el("stock").validity.valid && el("tolerance").validity.valid;
     canvas.hidden = !valid;
@@ -121,6 +125,14 @@ export function studio() {
     stock = el("stock").valueAsNumber;
     const all = model3d(k, values, g);
     model = selected < 0 ? all : model3d(k, values, g, selected);
+    texture = paper;
+    uv = texture
+      ? model
+          .draw(0)
+          .map((f) =>
+            [...f.points, ...f.holes.flat()].map((p) => texture.uv(p)),
+          )
+      : null;
     el("motion").hidden = k === "etiqueta";
     el("separation").hidden = selected >= 0 || all.plans.length === 1;
     if (el("separation").hidden) apart.checked = false;

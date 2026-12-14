@@ -95,6 +95,54 @@
           </div>
           <button id="share"><i data-lucide="link-2"></i> Compartir</button>
         </div>
+        <div class="paper-tools">
+          <div class="row">
+            <input
+              hidden
+              id="artFile"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+            />
+            <button id="uploadArt">＋ Subir papel</button
+            ><small id="artHint" role="status"
+              >JPG, PNG o WebP · Solo vista previa</small
+            >
+          </div>
+          <div id="artSettings" hidden>
+            <div class="row adjust">
+              <label
+                >Tamaño
+                <input
+                  type="range"
+                  min="5"
+                  max="400"
+                  value="100"
+                  id="artScale"
+                /><span id="scaleLabel">100 %</span></label
+              >
+              <label
+                >Giro
+                <input
+                  type="range"
+                  min="-180"
+                  max="180"
+                  value="0"
+                  id="artAngle"
+                /><span id="angleLabel">0°</span></label
+              >
+            </div>
+            <div class="row editArt">
+              <label
+                ><input id="tileArt" type="checkbox" checked />Repetir</label
+              ><button id="centerArt">Restablecer</button
+              ><button id="removeArt">Quitar</button>
+            </div>
+            <small
+              >La imagen se queda en este navegador. No se incluye al compartir
+              ni descargar.</small
+            >
+          </div>
+        </div>
         <div id="view"></div>
         <div id="studio" hidden>
           <div class="stage">

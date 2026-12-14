@@ -12,7 +12,7 @@ const palette = [
   [242, 189, 67],
   [90, 181, 221],
 ];
-export function paint(canvas, faces, stock, az, el, zoom) {
+export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
   const ctx = canvas.getContext("2d");
   const ratio = Math.min(2, 1350 / canvas.clientWidth);
   const w = Math.round(canvas.clientWidth * ratio),
@@ -32,6 +32,12 @@ export function paint(canvas, faces, stock, az, el, zoom) {
       Math.sin(el),
     );
   const down = right.clone().cross(front);
+  // Match SVG's downward Y axis when the decorated sheet is fully open.
+  if (texture) {
+    right.y *= -1;
+    down.y *= -1;
+    front.y *= -1;
+  }
   const view = (p) => V(right.dot(p), down.dot(p), front.dot(p));
   let l = Infinity,
     r = -Infinity,
@@ -52,7 +58,22 @@ export function paint(canvas, faces, stock, az, el, zoom) {
     h / 2 - ((u + b) * scale) / 2,
   );
   const screen = (p) => view(p).multiplyScalar(scale).add(center);
-  function triangle(a, b, c, color) {
+  function sample(u, v, shade) {
+    const { pixels, width, height, repeat } = texture;
+    let x = Math.floor(u),
+      y = Math.floor(v);
+    if (repeat) {
+      x = ((x % width) + width) % width;
+      y = ((y % height) + height) % height;
+    }
+    const i =
+      x < 0 || x >= width || y < 0 || y >= height ? -1 : 4 * (y * width + x);
+    const r = i < 0 ? 255 : pixels[i],
+      g = i < 0 ? 255 : pixels[i + 1],
+      b = i < 0 ? 255 : pixels[i + 2];
+    return 0xff000000 | (r * shade) | ((g * shade) << 8) | ((b * shade) << 16);
+  }
+  function triangle(a, b, c, color, A, B, C, shade) {
     const dx = b.x - a.x,
       dy = b.y - a.y,
       ex = c.x - a.x,
@@ -71,7 +92,13 @@ export function paint(canvas, faces, stock, az, el, zoom) {
         const i = y * w + x,
           z = a.z + s * (b.z - a.z) + t * (c.z - a.z);
         if (z >= depth[i] - 1e-4) {
-          pixels[i] = color;
+          pixels[i] = A
+            ? sample(
+                A[0] + s * (B[0] - A[0]) + t * (C[0] - A[0]),
+                A[1] + s * (B[1] - A[1]) + t * (C[1] - A[1]),
+                shade,
+              )
+            : color;
           depth[i] = z;
         }
       }
@@ -92,7 +119,11 @@ export function paint(canvas, faces, stock, az, el, zoom) {
     }
   }
   const light = V(-0.35, -0.52, 0.8).normalize();
-  for (const { points, holes, style, part, outline } of faces) {
+  for (const [
+    index,
+    { points, holes, style, part, outline },
+  ] of faces.entries()) {
+    const coords = uv?.[index];
     const normal = V();
     for (let j = 1; j < points.length - 1; j++)
       normal.add(
@@ -122,7 +153,7 @@ export function paint(canvas, faces, stock, az, el, zoom) {
         : points.length === 3
           ? [0, 1, 2]
           : [0, 1, 2, 0, 2, 3];
-    const base = palette[part % palette.length];
+    const base = texture ? [227, 220, 210] : palette[part % palette.length];
     const color = (f) =>
       base.reduce(
         (c, n, i) => c | (Math.min(255, Math.round(n * f)) << (8 * i)),
@@ -140,8 +171,21 @@ export function paint(canvas, faces, stock, az, el, zoom) {
       const a = indices[j],
         b = indices[j + 1],
         c = indices[j + 2];
-      triangle(top[a], top[b], top[c], fill);
-      triangle(bottom[a], bottom[b], bottom[c], fill);
+      const shade = Math.min(
+        1,
+        0.77 + 0.25 * normal.dot(light) + 0.13 * normal.dot(front),
+      );
+      for (const side of [top, bottom])
+        triangle(
+          side[a],
+          side[b],
+          side[c],
+          fill,
+          coords?.[a],
+          coords?.[b],
+          coords?.[c],
+          shade,
+        );
     }
     for (const [j, path] of rings.entries())
       for (let i = 0; i < path.length; i++) {

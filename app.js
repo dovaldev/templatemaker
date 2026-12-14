@@ -1,3 +1,4 @@
+import { paperEditor } from "./paper.js";
 import { art } from "./art.js";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
@@ -211,6 +212,10 @@ for (const [id, key] of [
   if (!input.validity.valid) input.value = input.defaultValue;
   input.oninput = render;
 }
+const artwork = paperEditor(() => {
+  active = false;
+  render();
+});
 $("#flat").onclick = () => {
   active = false;
   render();
@@ -231,7 +236,13 @@ async function showStudio() {
     const lib = await import("./folding/studio.js");
     if (token !== revision) return;
     studio ??= lib.studio();
-    studio.update(k, values, g, drawing === g ? -1 : Number($("#part").value));
+    studio.update(
+      k,
+      values,
+      g,
+      drawing === g ? -1 : Number($("#part").value),
+      artwork.texture(),
+    );
   } catch (err) {
     console.error(err);
     $("#fit").textContent =
@@ -267,6 +278,7 @@ function render() {
   }
   $("#reverse").hidden = !g?.reverse?.length;
   preview();
+  artwork.mount(k, g, drawing, active);
   showStudio();
   page = drawing && sheet(drawing, $("#paper").value);
   $("#notice").textContent = !g
