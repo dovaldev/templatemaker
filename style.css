@@ -662,3 +662,34 @@ article {
   padding: 10px 7px;
   font-size: 14px;
 }
+.creditBox {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid #dce1ed;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#creditLine {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+  user-select: all;
+  color: #364667;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+#creditLine::before,
+.stockUnit::before {
+  display: none;
+}
+#copyCredit {
+  color: #344fcf;
+  background: #f1f4ff;
+  border-color: #cfd8ff;
+  padding: 8px 11px;
+  font-size: 13px;
+}

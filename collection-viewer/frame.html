@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src SCRIPT_URL; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.35 system-ui,
+          sans-serif;
+        color: #462e25;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(210px, 32%) 1fr;
+        gap: 18px;
+      }
+      select,
+      button {
+        font: inherit;
+        font-weight: 600;
+        background: white;
+        color: inherit;
+        border: 1px solid #d6bdad;
+        border-radius: 11px;
+        cursor: pointer;
+        padding: 9px;
+      }
+      select {
+        width: 100%;
+        margin: 7px 0 14px;
+        text-overflow: ellipsis;
+      }
+      label,
+      strong {
+        font-weight: 650;
+      }
+      #samples {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        padding: 4px;
+        overflow: auto;
+        max-height: 254px;
+        margin: 6px 0 12px;
+      }
+      #samples button {
+        padding: 0;
+        display: block;
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 1;
+        border: 1px solid #dbcdbd;
+        min-width: 0;
+      }
+      #samples canvas {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      #samples button[aria-pressed="true"] {
+        outline: 3px solid #8e4939;
+        outline-offset: 1px;
+      }
+      #samples button[aria-pressed="true"]:after {
+        content: "✓";
+        position: absolute;
+        bottom: 3px;
+        right: 3px;
+        background: #693f32;
+        color: #fff;
+        width: 21px;
+        border-radius: 50%;
+        line-height: 21px;
+      }
+      :focus-visible {
+        outline: 2px solid #0b675c;
+        outline-offset: 1px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: space-between;
+      }
+      input {
+        accent-color: #744532;
+        min-width: 0;
+        flex: 1;
+      }
+      .controls .row {
+        margin-top: 8px;
+      }
+      .controls button {
+        font-size: 13px;
+        flex: 1;
+      }
+      #stage {
+        min-width: 0;
+      }
+      #scene {
+        width: 100%;
+        height: 397px;
+        touch-action: none;
+        cursor: grab;
+        display: block;
+        filter: drop-shadow(0 10px 6px #40211525);
+      }
+      #scene:active {
+        cursor: grabbing;
+      }
+      .surface {
+        background:
+          radial-gradient(#d7bda780 0.8px, transparent 1px) center/14px 14px,
+          #fff;
+        border: 1px solid #ecdccd;
+        border-radius: 16px;
+        position: relative;
+      }
+      #toggle {
+        color: white;
+        background: #664030;
+        border-color: #664030;
+        min-width: 86px;
+      }
+      #motion {
+        margin: 12px 0 0;
+        gap: 12px;
+      }
+      #mode {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      #scale {
+        width: 64px;
+      }
+      #status {
+        font-size: 12px;
+      }
+      @media (max-width: 620px) {
+        main {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        #samples {
+          display: flex;
+          overflow-x: auto;
+          max-height: 90px;
+          padding: 5px;
+          margin: 4px 0;
+        }
+        #samples button {
+          flex: 0 0 64px;
+          height: 64px;
+        }
+        #scene {
+          height: 292px;
+        }
+        select {
+          margin: 4px 0 9px;
+        }
+        .controls button {
+          padding: 7px;
+        }
+        #motion {
+          gap: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img id="sheet" alt="" hidden src="data:image/webp;base64,SHEET_DATA" />
+    <main>
+      <div class="controls">
+        <label for="model">Template</label>
+        <select id="model"></select>
+        <div class="row">
+          <strong>Paper</strong><span id="status" role="status">Loading…</span>
+        </div>
+        <div id="samples" role="group" aria-label="Paper swatches"></div>
+        <label class="row"
+          >Pattern size<input
+            id="scale"
+            type="range"
+            min="10"
+            max="160"
+            value="18"
+            step="1"
+          /><span id="size">18%</span></label
+        >
+        <div class="row">
+          <button id="rotate">Rotate paper</button
+          ><button id="reset">Reset view</button>
+        </div>
+      </div>
+      <div id="stage">
+        <div class="surface">
+          <canvas
+            id="scene"
+            tabindex="0"
+            aria-label="3D model. Drag or use arrow keys to rotate."
+          ></canvas
+          ><button id="mode" aria-pressed="false">Move paper</button>
+        </div>
+        <div class="row" id="motion">
+          <button id="toggle">Unfold</button
+          ><input
+            id="folding"
+            aria-label="Fold progress"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+          /><span id="percent">100%</span>
+        </div>
+      </div>
+    </main>
+    <script src="SCRIPT_URL?v=BUILD_ID"></script>
+  </body>
+</html>

@@ -533,3 +533,19 @@ if (q.get("sample") === "meadow") artwork.sample(q);
 choose(keys.includes(q.get("modelo")) ? q.get("modelo") : keys[0], q);
 createIcons({ icons: { Scan, RotateCcw, Download, Link2, CodeXml } });
 $("#expand").disabled = false;
+let creditTimeout;
+$("#copyCredit").onclick = async () => {
+  const credit = $("#creditLine").textContent.trim().replace(/\s+/g, " ");
+  try {
+    await navigator.clipboard.writeText(credit);
+    $("#copyCredit").textContent = tr("Crédito copiado", "Credit copied");
+    clearTimeout(creditTimeout);
+    creditTimeout = setTimeout(
+      () =>
+        ($("#copyCredit").textContent = tr("Copiar crédito", "Copy credit")),
+      1800,
+    );
+  } catch {
+    prompt(tr("Copia este crédito", "Copy this credit"), credit);
+  }
+};

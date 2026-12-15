@@ -41,7 +41,6 @@
   "Reverse": "Inverso",
   "Assembly instructions": "Montaje",
   "Free templates · CC0": "Plantillas libres · CC0",
-  "You can copy, modify, sell, and share the templates and downloads without attribution under CC0, where permitted by law.": "Puedes copiar, adaptar, vender y compartir los diseños y las descargas sin atribución exigida por CC0, según permita la ley.",
   "MIT code": "Código MIT",
   "Credits": "Créditos",
   "Browse files": "Ver archivos",
@@ -55,5 +54,8 @@
   "Zoom out": "Alejar",
   "Center view": "Centrar vista",
   "Assembly progress": "Progreso de montaje",
-  "Try floral paper": "Probar papel floral"
+  "Try floral paper": "Probar papel floral",
+  "You can copy, customize, sell, and share these templates under CC0. Credit is optional and always appreciated.": "Puedes copiar, adaptar, vender y compartir estas plantillas bajo CC0. Si las usas, te agradecemos que nos cites. Es opcional.",
+  "Template by Pliega (DovalDev) · https://templatemaker.dovaldev.com/": "Plantilla de Pliega (DovalDev) · https://templatemaker.dovaldev.com/",
+  "Copy credit": "Copiar crédito"
 }
