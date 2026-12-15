@@ -2,7 +2,8 @@ import { errors, templates, fields as englishFields } from "./english.js";
 import spanish from "./spanish.json";
 import { es, display, millimeters, tr } from "./locale.js";
 import { paperEditor } from "./paper.js";
-import { art } from "./art.js";
+import "@fontsource-variable/fraunces/wght.css";
+import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/manrope/index.css";
 import "./style.css";
 import { createIcons, Scan, RotateCcw, Download, Link2, CodeXml } from "lucide";
@@ -39,7 +40,8 @@ if (es) {
   link.setAttribute("aria-label", "English");
 }
 const categories = {
-  "Papelería y eventos": "botella faja mesa album bolsillo esquinas diario vitrina",
+  "Papelería y eventos":
+    "botella faja mesa album bolsillo esquinas diario vitrina",
   "Cajas y envases":
     "caja tapa tarjetas curva cajon baja almohada paneles trapecio funda libro",
   "Regalos y fiesta":
@@ -79,43 +81,11 @@ const aliases = {
   redonda: "sombreros",
   cubo: "dado",
 };
-const colors = [
-  "#ec8743",
-  "#5575dc",
-  "#e66b79",
-  "#309780",
-  "#9970d2",
-  "#cb8619",
-];
-function thumb(key, i) {
-  const g = make(key, models[key][1]);
-  const color = colors[i % colors.length];
-  const line = g.cut
-    .map(
-      (e) =>
-        "M" +
-        e
-          .flat()
-          .map((n) => +n.toFixed(2))
-          .join(" "),
-    )
-    .join("");
-  return `<svg aria-hidden="true" viewBox="${g.x - 4} ${g.y - 4} ${g.width + 8} ${g.height + 8}">${g.faces
-    .map(
-      (f) =>
-        '<polygon fill="' +
-        color +
-        '" opacity=".35" points="' +
-        f
-          .flat()
-          .map((n) => +n.toFixed(2))
-          .join(" ") +
-        '"/>',
-    )
-    .join(
-      "",
-    )}<path fill="none" stroke="${color}" stroke-width="${Math.max(g.width, g.height) * 0.024}" stroke-linecap="round" d="${line}"/></svg>`;
-}
+const previews = import.meta.glob("./previews/*.webp", {
+  eager: true,
+  query: "?url&no-inline",
+  import: "default",
+});
 const $ = (s) => document.querySelector(s),
   q = new URLSearchParams(location.search);
 let k, values, g, page, requestedPart, drawing;
@@ -137,19 +107,21 @@ const focus = [
   "sobre",
   "elipse",
   "huevo",
-  "botella",
-  "faja",
-  "mesa",
+  "casita",
   "album",
-  "bolsillo",
-  "esquinas",
+  "corazon",
+  "libro",
+  "bolsa",
+  "estrella3d",
 ];
 const original = Object.keys(models);
 const keys = [...focus, ...original.filter((k) => !focus.includes(k))];
+const linked = keys.indexOf(q.get("modelo"));
+if (linked >= 6) keys.unshift(...keys.splice(linked, 1));
 keys.forEach((key, i) => {
   let el = document.createElement("button");
   el.innerHTML =
-    (original.indexOf(key) < 12 ? art(original.indexOf(key)) : thumb(key, i)) +
+    `<img width="120" height="88" alt="" src="${previews["./previews/" + key + ".webp"]}" ${i >= 12 ? 'loading="lazy" fetchpriority="low"' : ""}>` +
     "<div>" +
     tr(models[key][0], templates[key][0]) +
     "</div>";

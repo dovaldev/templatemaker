@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 240">
+<defs>
+ <filter id="shadow" x="-35%" y="-40%" width="180%" height="190%"><feDropShadow dx="1" dy="5" stdDeviation="4" flood-opacity=".23" flood-color="#673f32"/></filter>
+ <pattern id="picnic" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#fff5e3"/><path stroke="#dd7980" stroke-opacity=".43" stroke-width="9" d="M4.5 0v18M0 4.5h18"/></pattern>
+ <pattern id="dot" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#568579"/><circle cx="6" cy="6" r="1.5" fill="#d2dfc0"/></pattern>
+ <path id="petal" d="M0 0Q-12-29 0-30T0 0" fill="#fffbeb"/>
+ <g id="flower">
+ <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(36)"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(108)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(180)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(252)"/><use xlink:href="#petal" transform="rotate(288)"/><use xlink:href="#petal" transform="rotate(324)"/>
+ <circle r="8" fill="#dfa340"/><circle r="4" fill="#b06931"/></g>
+ <g id="fern"><path d="M0 0Q12-55-15-111" stroke="#43695c" stroke-width="2" fill="none"/>
+ <path fill="#749179" d="M-14-106Q-39-115-28-141Q-6-127-14-106M-8-86Q-35-83-47-107Q-13-105-8-86M0-57Q-30-56-39-82Q-13-82 0-57M3-29Q-31-32-37-54Q-7-51 3-29"/>
+ <path fill="#456f61" d="M-8-87Q-11-113 11-126Q15-102-8-87M0-57Q-1-88 25-97Q24-71 0-57M4-30Q6-60 34-65Q30-43 4-30"/></g>
+ <pattern id="blossom" patternUnits="userSpaceOnUse" width="48" height="48"><rect width="48" height="48" fill="#eaa19c"/><use xlink:href="#flower" transform="translate(24 22) scale(.49)"/><path d="M3 9Q14 5 15 16Q4 17 3 9M31 33Q42 31 44 42Q34 43 31 33" fill="#607968"/></pattern>
+ <path id="heart" d="M0 16C-4 12-29-4-16-16Q-7-22 0-11Q11-25 19-14C28-2 6 13 0 16"/>
+</defs>
+<path d="M8 152C68 186 112 74 53 89S67 217 162 188M343 37Q404 15 462 48T530 42" fill="none" stroke="#bd8367" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
+<g filter="url(#shadow)">
+<g transform="translate(264 122) rotate(15)"><path fill="url(#picnic)" d="M-65-84h181V74H-65Z"/><path d="M-58-77h167V67H-58Z" stroke="#ab5255" stroke-dasharray="4 4" fill="none"/></g>
+<g transform="translate(185 128) rotate(-17)"><path d="M-76-82H66V78H-76Z" fill="url(#blossom)"/><path fill="#ead091" opacity=".85" d="M-57-92h74l-2 6 3 4-4 4 3 5-74 1 4-6-4-5 4-4Z"/></g>
+<use xlink:href="#fern" transform="translate(159 170) rotate(-32)"/>
+<use xlink:href="#fern" transform="translate(353 165) rotate(43) scale(.94)"/>
+</g>
+<g transform="translate(241 136) rotate(-6)" filter="url(#shadow)">
+<path d="M-104-42 0-112 104-42V78H-104Z" fill="#325c54"/>
+<path d="M-94-80H94V54H-94Z" fill="#fff8e9"/>
+<path d="M-87-73H87V44H-87Z" fill="none" stroke="#d6af87" stroke-dasharray="4 3"/>
+<use xlink:href="#fern" transform="translate(-45 15) scale(.55)"/>
+<use xlink:href="#fern" transform="translate(-47 8) rotate(44) scale(.48)"/>
+<use xlink:href="#flower" transform="translate(-45 -45) scale(.72)" filter="url(#shadow)"/>
+<g fill="none" stroke="#bd9979" stroke-width="2" stroke-linecap="round"><path d="M-7-34H62M-8-24H52M-7-14H32"/></g>
+<path d="M-104-42 0 18 104-42V78H-104Z" fill="url(#dot)"/>
+<path d="M-104 78 0 5 104 78Z" fill="#88a99a" stroke="#396758" stroke-width="1.5"/>
+<path d="M-94 75 0 11 94 75" fill="none" stroke="#fef0d2" stroke-dasharray="5 4"/>
+<g transform="translate(0 13)" filter="url(#shadow)"><circle r="22" fill="#b94859"/><circle r="18" stroke="#f9968e" fill="none"/><use xlink:href="#heart" transform="scale(.56)" fill="#ffcfaf"/></g></g>
+<g filter="url(#shadow)">
+<g transform="translate(395 163) rotate(17)"><path d="M-29-28 -13-47H12L29-28V50H-29Z" fill="#ddb479"/><circle cy="-34" r="6" fill="#936444"/><circle cy="-34" r="3" fill="#fff5df"/><path d="M0-34C-42-68-2-94 2-38C2-89 55-68 0-34" stroke="#a57a4d" stroke-width="3" fill="none"/><use xlink:href="#flower" transform="translate(0 10) scale(.76)"/></g>
+<use xlink:href="#flower" transform="translate(117 162) scale(1.14)"/><use xlink:href="#flower" transform="translate(87 193) scale(.69)"/>
+<g transform="translate(475 119) rotate(26)"><path fill="#b17e3e" d="M-3 4 -14-85Q-3-78 3-4L21 48 11 50Z"/><path fill="#dcad5b" d="M-18 50 4-5 15-85Q23-75 7 6L-11 53Z"/><g stroke="#c28c42" stroke-width="6" fill="none"><ellipse cx="-18" cy="63" rx="14" ry="19"/><ellipse cx="17" cy="63" rx="14" ry="19"/></g><circle cy="3" r="6" fill="#875637"/><circle cy="2" r="3" fill="#ffeac3"/></g>
+</g></svg>

@@ -8,6 +8,7 @@ const files = {
   earcut: "LICENSE",
   lucide: "LICENSE",
   "@fontsource-variable/manrope": "LICENSE",
+  "@fontsource-variable/fraunces": "LICENSE",
   "@pdf-lib/standard-fonts": "LICENSE.md",
   "@pdf-lib/upng": "LICENSE",
   "pdf-lib": "LICENSE.md",
