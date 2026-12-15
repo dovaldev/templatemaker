@@ -99,21 +99,31 @@ function move(x, y) {
 function selectPaper(button, index, count) {
   for (const b of $("samples").children)
     b.setAttribute("aria-pressed", b === button);
-  const pixels = button.firstChild
-    .getContext("2d")
-    .getImageData(0, 0, 144, 144).data;
-  paper = { width: 144, height: 144, pixels };
+  const size = sheet.naturalHeight;
+  const buffer = document.createElement("canvas");
+  buffer.width = buffer.height = size;
+  const ctx = buffer.getContext("2d");
+  ctx.drawImage(sheet, index * size, 0, size, size, 0, 0, size, size);
+  paper = {
+    width: size,
+    height: size,
+    pixels: ctx.getImageData(0, 0, size, size).data,
+  };
+  buffer.width = 0;
   $("status").textContent = index + 1 + " of " + count;
   map();
 }
 async function start() {
   await sheet.decode();
-  const count = sheet.naturalWidth / 144;
+  const size = sheet.naturalHeight;
+  const count = sheet.naturalWidth / size;
   if (
     !Number.isInteger(count) ||
     count < 1 ||
     count > 18 ||
-    sheet.naturalHeight !== 144
+    size < 144 ||
+    size > 768 ||
+    sheet.naturalWidth > 16383
   )
     throw Error();
   const keys = Object.keys(models).sort((a, b) =>
@@ -128,7 +138,7 @@ async function start() {
     tile.width = tile.height = 144;
     tile
       .getContext("2d")
-      .drawImage(sheet, i * 144, 0, 144, 144, 0, 0, 144, 144);
+      .drawImage(sheet, i * size, 0, size, size, 0, 0, 144, 144);
     button.setAttribute("aria-label", "Paper " + (i + 1));
     button.append(tile);
     button.onclick = () => selectPaper(button, i, count);

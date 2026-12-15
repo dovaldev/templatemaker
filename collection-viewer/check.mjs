@@ -51,12 +51,12 @@ try {
     const dir = "dist-collection/scrapbujo-pliega/";
     const img = await page.evaluate(() => {
       const c = document.createElement("canvas");
-      c.width = 432;
-      c.height = 144;
+      c.width = 2304;
+      c.height = 768;
       const ctx = c.getContext("2d");
       for (const [i, color] of ["red", "blue", "green"].entries()) {
         ctx.fillStyle = color;
-        ctx.fillRect(144 * i, 0, 144, 144);
+        ctx.fillRect(768 * i, 0, 768, 768);
       }
       return c.toDataURL("image/webp").split(",")[1];
     });
