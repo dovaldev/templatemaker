@@ -40,7 +40,7 @@ export const stationery = {
     ["Lado", "Pestaña"],
   ],
 };
-export function makeStationery(k, [w, h, d]) {
+export function makeStationery(k, [w, h, d], { relief = 0 } = {}) {
   const p = piece();
   if (k === "botella") {
     requireFit(
@@ -71,7 +71,12 @@ export function makeStationery(k, [w, h, d]) {
       "El solape debe ser menor que la mitad del perímetro.",
     );
     p.rect(0, 0, circumference, h);
-    p.flap([circumference, 0], [circumference, h], d, Math.min(d, h) * 0.15);
+    p.flap(
+      [circumference, 0],
+      [circumference, h],
+      d,
+      Math.min(h * 0.42, Math.min(d, h) * 0.15 + relief),
+    );
   } else if (k === "mesa") {
     requireFit(
       d < 2 * h,
@@ -84,7 +89,7 @@ export function makeStationery(k, [w, h, d]) {
       [w, d + 2 * h],
       [0, d + 2 * h],
       Math.min(d * 0.45, 10),
-      Math.min(w, h) * 0.12,
+      Math.min(w * 0.42, Math.min(w, h) * 0.12 + relief),
     );
   } else if (k === "album") {
     for (let i = 0; i < d; i++) p.rect(i * w, 0, w, h);
@@ -107,21 +112,23 @@ export function makeStationery(k, [w, h, d]) {
       [w, h],
       [0, h],
     ]);
+    const tab = Math.min(d + relief, (d + Math.min(w, h) * 0.5) * 0.5);
     // Mitred corners keep the glued flaps apart on the back of the pocket.
-    p.flap([0, h], [0, 0], d, d);
-    p.flap([w, 0], [w, h], d, d);
-    p.flap([w, h], [0, h], d, d);
+    p.flap([0, h], [0, 0], tab, tab);
+    p.flap([w, 0], [w, h], tab, tab);
+    p.flap([w, h], [0, h], tab, tab);
   } else if (k === "esquinas") {
     requireFit(h < w * 0.45, "Reduce la pestaña a menos del 45 % del lado.");
     return seq(4, () => {
-      const f = piece();
+      const f = piece(),
+        tab = Math.min(h + relief, w * 0.46);
       f.face([
         [0, 0],
         [w, 0],
         [0, w],
       ]);
-      f.flap([0, 0], [w, 0], h, h);
-      f.flap([0, w], [0, 0], h, h);
+      f.flap([0, 0], [w, 0], tab, tab);
+      f.flap([0, w], [0, 0], tab, tab);
       return f.end();
     });
   } else return;

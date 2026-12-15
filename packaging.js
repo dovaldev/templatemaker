@@ -7,8 +7,8 @@ export function flat(points) {
   p.face(points);
   return p.end();
 }
-export function wall(base, h, tabs = true) {
-  const p = piece();
+export function wall(base, h, tabs = true, relief = 0) {
+  const p = piece(relief);
   p.face(base);
   base.forEach((a, i) => {
     const b = base[(i + 1) % base.length];
@@ -20,13 +20,13 @@ export function wall(base, h, tabs = true) {
         h * 0.2,
         h * 0.2 * Math.tan(tau / Math.max(5, base.length)),
       );
-      p.flap(d, b, depth, h * 0.23);
+      p.flap(d, b, depth, Math.min(h * 0.4, h * 0.23 + relief));
     }
   });
   return p.end();
 }
-function carton(k, [w, d, h, t]) {
-  const p = piece(),
+function carton(k, [w, d, h, t], relief) {
+  const p = piece(relief),
     bag = k === "bolsa",
     milk = k === "leche",
     gable = k === "asa",
@@ -142,12 +142,12 @@ function carton(k, [w, d, h, t]) {
   } else p.tab([x, -top - rim], [x, h], Math.min(7, w * 0.3, body * 0.2));
   return p.end();
 }
-function pillow([w, h, t, notch]) {
+function pillow([w, h, t, notch], relief) {
   requireFit(
     t * 2 < h && t < w * 0.55,
     "Reduce el arco por debajo de la mitad del largo y del 55 % del ancho.",
   );
-  const p = piece();
+  const p = piece(relief);
   for (const x of [0, w]) {
     requireFit(
       notch < Math.min(w * 0.5, t * 2),
@@ -169,8 +169,8 @@ function pillow([w, h, t, notch]) {
   p.tab([2 * w, 0], [2 * w, h], w * 0.25);
   return p.end();
 }
-function tray(k, [w, d, h, a, b]) {
-  const p = piece();
+function tray(k, [w, d, h, a, b], relief) {
+  const p = piece(relief);
   p.rect(0, 0, w, d);
   if (k === "expositor") {
     requireFit(a < h, "El frontal debe ser más bajo que la trasera.");
@@ -236,22 +236,22 @@ function tray(k, [w, d, h, a, b]) {
   }
   return p.end();
 }
-export function equipment(k, v) {
+export function equipment(k, v, { relief = 0 } = {}) {
   const [w, d, h, a, b, c] = v;
   if (["bolsa", "tarjetas", "curva", "leche", "asa"].includes(k))
-    return [carton(k, v)];
-  if (k === "almohada") return [pillow(v)];
+    return [carton(k, v, relief)];
+  if (k === "almohada") return [pillow(v, relief)];
   if (["expositor", "encajable", "trapecio", "correo", "baja"].includes(k))
-    return [tray(k, v)];
+    return [tray(k, v, relief)];
   if (k === "paneles") {
     const sides = [w, d, w, d].map((u) => {
-      const p = piece();
+      const p = piece(relief);
       p.rect(0, 0, u, h);
       p.tab([u, 0], [u, h], Math.min(w, d) * 0.28);
       return p.end();
     });
     const cap = () => {
-      const p = piece();
+      const p = piece(relief);
       p.rect(0, 0, w, d);
       const base = box(0, 0, w, d);
       base.forEach((v, i) => p.tab(v, base[(i + 1) % 4], h * 0.35));
@@ -261,12 +261,12 @@ export function equipment(k, v) {
   }
   if (k === "separador") {
     requireFit(
-      c <= Math.min(w, d) * 0.22 && c <= h * 0.2,
+      c <= Math.min(w, d) * 0.22 && c <= h * (relief ? 0.3 : 0.2),
       "Reduce el grosor de las ranuras.",
     );
     const make = (count, width, reverse) => {
-      const p = piece(),
-        t = Math.min(c, width * 0.22, h * 0.2);
+      const p = piece(relief),
+        t = c;
       const path = [
         [0, h],
         [0, 0],
@@ -298,7 +298,7 @@ export function equipment(k, v) {
     );
     const x = (w - W) / 2,
       y = (d - D) / 2;
-    const p = piece();
+    const p = piece(relief);
     p.rect(0, 0, w, d);
     if (k === "marco") {
       p.hole(box(x, y, W, D));
@@ -332,7 +332,7 @@ export function equipment(k, v) {
     for (const [i, u] of box(0, 0, w, d).entries())
       p.flap(u, box(0, 0, w, d)[(i + 1) % 4], h);
     // A second cross forms a floor with split walls at the thumb cutouts.
-    const f = piece(),
+    const f = piece(relief),
       y1 = (D - finger) / 2,
       y2 = D - y1;
     f.face([
@@ -354,12 +354,12 @@ export function equipment(k, v) {
     return [p.end(), f.end()];
   }
   if (k === "cesta") {
-    const handle = piece();
+    const handle = piece(relief);
     handle.rect(0, 0, w + 2 * a, Math.min(d / 3, 14));
-    return [wall(box(0, 0, w, d), h), handle.end()];
+    return [wall(box(0, 0, w, d), h, true, relief), handle.end()];
   }
   if (k === "etiqueta") {
-    const p = piece(),
+    const p = piece(relief),
       r = Math.min(w, d) * 0.2;
     requireFit(
       h <= r * 0.8,
@@ -380,7 +380,7 @@ export function equipment(k, v) {
   }
   if (k === "farol") {
     requireFit(h * 2 < Math.min(w, d), "Reduce el margen de la ventana.");
-    const p = strip([w, w, w, w], d);
+    const p = strip([w, w, w, w], d, true, relief);
     for (let i = 0; i < 4; i++) p.hole(box(i * w + h, h, w - 2 * h, d - 2 * h));
     return [p.end()];
   }

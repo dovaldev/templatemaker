@@ -318,22 +318,22 @@ export function dimension(name) {
   return [10, 1000, false, true];
 }
 Object.assign(extra, crafts, projects);
-export function generate(k, v) {
+export function generate(k, v, profile) {
   if (k === "popup")
     requireFit(v[2] * 2.25 < v[1], "Reduce la profundidad del escalón.");
   if (k === "multicapa")
     requireFit(v[2] <= v[1], "La tapa no debe superar la altura.");
   if (k === "cuaderno")
     requireFit(v[2] < v[0] * 0.5, "Reduce el fondo del lomo.");
-  if (k === "maleta")
+  if (k === "maleta" && !profile)
     requireFit(v[3] < v[2] * 0.08, "Reduce la holgura de la maleta.");
   const pieces =
-    project(k, v) ||
-    craft(k, v) ||
-    makeStationery(k, v) ||
+    project(k, v, profile) ||
+    craft(k, v, profile) ||
+    makeStationery(k, v, profile) ||
     solids(k, v[0]) ||
-    shapes(k, v) ||
-    equipment(k, v);
+    shapes(k, v, profile) ||
+    equipment(k, v, profile);
   const g = layout(pieces);
   requireFit(
     Math.max(g.width, g.height) < 5000,

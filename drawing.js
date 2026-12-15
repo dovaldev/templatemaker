@@ -92,7 +92,7 @@ export function layout(parts) {
   )[0].g;
   return { ...result, parts };
 }
-export function piece() {
+export function piece(relief = 0) {
   const edges = new Map(),
     fold = [],
     faces = [],
@@ -127,7 +127,7 @@ export function piece() {
   }
   const tab = (a, b, t = 6) => {
     const h = Math.min(t, dist(a, b) * 0.24);
-    return flap(a, b, h, h);
+    return flap(a, b, h, Math.min(dist(a, b) * 0.4, h + relief));
   };
   function end() {
     const cut = [...edges.values(), ...holes];
@@ -144,8 +144,8 @@ export function piece() {
     end,
   };
 }
-export function strip(widths, h, glue = true) {
-  const p = piece();
+export function strip(widths, h, glue = true, relief = 0) {
+  const p = piece(relief);
   let x = 0;
   for (const w of widths) {
     p.rect(x, 0, w, h);

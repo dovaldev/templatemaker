@@ -42,7 +42,10 @@ function assembly(k, [w, d, h, a, b, c], i, p, list) {
     );
   if (k === "tapa" && i) return pose(V(-b, -b - p.faces[0][0][1], h));
   if (k === "explosiva" && i) return pose(V(0, 0, d));
-  if (k === "cajon" && i) return pose(V(-p.faces[0][0][1], -1, -1), Y, X);
+  if (k === "cajon" && i) {
+    const gap = (p.faces[0][1][0] - d) / 2;
+    return pose(V(-p.faces[0][0][1], -gap, -gap), Y, X);
+  }
   if (k === "separador")
     return i < a - 1
       ? pose(V((i + 1) * w, 0, h), Y, negZ)

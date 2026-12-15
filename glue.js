@@ -82,7 +82,7 @@ function install(p, source, tab, poly) {
   p.faces.push(poly);
   p.glue.push(tab);
 }
-function candidate(k, e, r, parts, base, closed) {
+function candidate(k, e, r, parts, base, closed, relief) {
   const p = parts[e.part],
     f = base[e.i],
     ref = descriptor(f, e.j);
@@ -127,7 +127,11 @@ function candidate(k, e, r, parts, base, closed) {
   for (const factor of [1, 0.75, 0.5, 0.32, 0.2]) {
     const depth = start * factor,
       offset = r.depth ? len * 0.095 : Math.max(len * 0.13, depth * 0.78),
-      bevel = r.depth ? Math.min(depth * 1.12, len * 0.12) : depth * taper;
+      bevel = Math.min(
+        len * 0.47 - offset,
+        (r.depth ? Math.min(depth * 1.12, len * 0.12) : depth * taper) +
+          Math.min(relief, depth * 0.5),
+      );
     const pt = (s, d) =>
       xy(sub(a, e.shift).addScaledVector(axis, s).addScaledVector(rad, -d));
     const poly = [
@@ -168,7 +172,7 @@ function candidate(k, e, r, parts, base, closed) {
 }
 // Match two different cut edges by their position after folding. Internal
 // scores cannot be matched because they are absent from the cutting paths.
-export function withTabs(k, values, g) {
+export function withTabs(k, values, g, { relief = 0 } = {}) {
   if (!seamsToGlue.has(k)) return g;
   const parts = g.parts || [g],
     m = model3d(k, values, g),
@@ -207,8 +211,8 @@ export function withTabs(k, values, g) {
     const [a, b] = pair;
     if (!wanted(k, a, b)) continue;
     const options = [
-      candidate(k, a, b, parts, flat, closed),
-      candidate(k, b, a, parts, flat, closed),
+      candidate(k, a, b, parts, flat, closed, relief),
+      candidate(k, b, a, parts, flat, closed, relief),
     ].filter(Boolean);
     const pick = options.sort((a, b) => {
       if (
@@ -274,6 +278,7 @@ export function withTabs(k, values, g) {
         parts,
         flat,
         closed,
+        relief,
       );
     if (!pick) noRoom();
     install(pick.p, pick.source, pick.tab, pick.poly);

@@ -1,6 +1,6 @@
 # Pliega
 
-[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/Pliega-US-Letter-CC0.zip)
+[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.6.0/Pliega-US-Letter-CC0.zip)
 
 In the 3D view, open **Paper Craft Studio**. Load up to 12 local papers, select a panel or the whole model, then choose a swatch. Use the side selector to decorate the two sides independently. Curved panels are grouped by surface. Mix papers, undo changes or add a repeating color and text pattern. Studio changes are preview-only and are cleared on reload.
 
@@ -10,17 +10,25 @@ Only the built-in pattern and its settings can travel in a link. Local images ar
 
 Run `node units.mjs` with the preview server running to check physical units, paper sizes, language switching, and sample links. To generate the English download, run `node us-catalog.mjs ../letter-templates` with a new output directory.
 
+### Auto-fit to paper
+
+With auto-fit on, box inputs describe the nominal interior between the main faces. For example, the 68 × 96 × 18 mm book box uses 69.2 × 97.2 × 19.2 mm between folds for 1.2 mm stock. The separate layout readout, 3D assembly and PDF, SVG and DXF files use the same adjusted dimensions. Disable auto-fit for direct fold-to-fold measurements. Shared links save this setting, the original inputs, thickness and allowance.
+
+The bundled examples use 0.30 mm paper and 0.10 mm allowance. Opposing walls add one sheet thickness to the score span. An open tray adds half a thickness above its floor. Tab shoulders are relieved within their available length. Lids and drawer sleeves allow two layers, the cutting allowance and 0.05 mm of running clearance, respecting larger user minima. Curved lid clearance is sampled on the actual outline. Divider slots allow the stock plus allowance and 0.02 mm, with a 0.1 mm minimum. These are geometric estimates. Local overlaps, elastic folds and curved surfaces can reduce usable space. Flat designs without mating surfaces keep their nominal size.
+
+Run `node qa/material.mjs | python3 qa/check.py` with Shapely 2 to check the plans at five thicknesses. Append `--auto` to `node qa/measurements.mjs` to exercise custom measurements.
+
 ### Glue tabs and assembly checks
 
 At the default measurements, 29 designs now have 534 additional glue tabs in their cut files and animated previews. To see the flat pattern, [open the cube](https://templatemaker.dovaldev.com/?modelo=cubo&vista=3d) and choose **Unfold**. Glue the tabs to the matching faces. Leave moving parts free and follow the individual instructions for slots, ribbon or stitching.
 
-Run `node qa/tab-audit.mjs` for the [joining method of each design](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/tab-audit.csv). The new tab count excludes existing tabs. Run `node collision-audit.mjs 0.3` to repeat the slider check at 0.3 mm. The [full report](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/assembly-audit.csv) lists every tested thickness, the last allowed position, transverse crossings, temporary parallel overlaps and surface contacts. Stopped assemblies did not reach closure. These are sampled simulations. Test a print at actual size before cutting a batch.
+Run `node qa/tab-audit.mjs` for the [joining method of each design](https://github.com/dovaldev/templatemaker/releases/download/v3.6.0/tab-audit.csv). The new tab count excludes existing tabs. Run `node collision-audit.mjs 0.3 --auto` to repeat the slider check at 0.3 mm. The [full report](https://github.com/dovaldev/templatemaker/releases/download/v3.6.0/assembly-audit.csv) lists every tested thickness, the last allowed position, transverse crossings, temporary parallel overlaps and surface contacts. Stopped assemblies did not reach closure. These are sampled simulations. Test a print at actual size before cutting a batch.
 
 ## Español
 
 [Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 79 plantillas en SVG, PDF y DXF](plantillas/)
 
-[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
+[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.6.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad, el papel y la pieza seleccionada. No necesitas una cuenta.
 
@@ -36,7 +44,7 @@ Abre la [caja que explota en 3D](https://templatemaker.dovaldev.com/?modelo=expl
 
 [Three.js](https://github.com/mrdoob/three.js) proporciona las transformaciones y rotaciones en el espacio. [Earcut](https://github.com/mapbox/earcut) triangula las caras y los orificios. El visor dibuja los dos lados y los cantos en un canvas con un búfer de profundidad propio. Funciona sin WebGL. El código de montaje y las pruebas están en este repositorio. El solucionador de Soma puede regenerar las posiciones mediante `node folding/solve.mjs > folding/solution.json`.
 
-El grosor inicial de 0,30 mm y la reserva de 0,10 mm son ejemplos. Para estimar el espesor, mide diez hojas juntas y divide por diez. La reserva es una tolerancia adicional elegida por el usuario. Las cotas del plano se miden entre pliegues. Cambiar el espesor modifica el visor y la estimación, sin alterar los archivos de corte. Para corregirlos, ajusta las medidas de diseño.
+El grosor inicial de 0,30 mm y la reserva de 0,10 mm son ejemplos. Para estimar el espesor, mide diez hojas juntas y divide por diez. La reserva es una tolerancia adicional elegida por el usuario. Con el ajuste automático activo, introduce medidas interiores nominales para las cajas. El plano, la simulación y las descargas se recalculan con el grosor. La holgura introducida es un mínimo por lado. Desactiva el ajuste para indicar distancias entre pliegues directamente.
 
 - Para tapas se compara la separación mínima lateral de los perfiles montados con el espesor de dos medias paredes y una capa extra por la unión interior. En el cajón se usa el juego de la funda por lado con la misma reserva de material.
 - El separador compara cada cruce de ranuras y descuenta una hoja del ancho. El inserto compara la profundidad del fondo con la altura disponible. El visor da un margen numérico en estos 14 modelos. En los demás, indica qué medidas o uniones se han comprobado.
@@ -64,7 +72,7 @@ Para publicar una copia del sitio conserva la carpeta licenses y creditos.html j
 
 1. Elige un modelo, introduce las dimensiones del objeto en mm, cm o pulgadas y revisa el tamaño desplegado en mm.
 2. Imprime el PDF al 100 %. Se reservan 7 mm de margen por lado. Si no cabe, cambia de papel o elige Libre para obtener una página personalizada. El SVG lleva 1 mm de margen. En DXF usa milímetros y asigna las capas cut y fold a corte y hendido respectivamente. La capa reverse del Soma y del miniálbum marca pliegues inversos, en naranja en PDF. La numeración de montaje aparece en PDF y en la vista previa para que el plotter no corte los números.
-3. Recorta las líneas continuas y pliega las discontinuas siguiendo la guía del modelo. Haz una prueba en papel antes de usar cartulina. Las medidas son nominales y no compensan automáticamente el grosor ni el ancho del corte. Las curvas se aproximan mediante segmentos cortos. La esfera se monta por gajos y es facetada. Algunas figuras requieren cinta o pegamento.
+3. Recorta las líneas continuas y pliega las discontinuas siguiendo la guía del modelo. Haz una prueba en papel antes de usar cartulina. El ajuste es aproximado en superficies curvas y solapes. El ancho de corte depende de tu herramienta. Las curvas se aproximan mediante segmentos cortos. La esfera se monta por gajos y es facetada. Algunas figuras requieren cinta o pegamento.
 4. Para diseños grandes puedes elegir Mosaico A4. Recorta cada marco gris y une los bordes en el orden de fila y columna sin solaparlos. El límite es de 120 hojas. Los modelos con varias piezas también admiten páginas independientes si cada pieza cabe en el papel elegido.
 
 ## Desarrollo y alojamiento
@@ -85,6 +93,6 @@ Para repetir la prueba geométrica independiente, instala [Shapely](https://gith
 
 ## 3D assembly checks
 
-Run `npm test` for component and regression tests. Run `node collision-audit.mjs 0.3` for all slider positions at 0.3 mm, or append model IDs to limit the run. The default dimensions, 0.1 mm allowance and selected stock are used. A stopped preview is a failed fit at that thickness. The stop position is a conservative assembly stage, not a measured point of first contact.
+Run `npm test` for component and regression tests. Run `node collision-audit.mjs 0.3 --auto` for all slider positions at 0.3 mm, or append model IDs to limit the run. The default dimensions, 0.1 mm allowance and selected stock are used. A stopped preview is a failed fit at that thickness. The stop position is a conservative assembly stage, not a measured point of first contact.
 
 The audit triangulates panels around cutouts and tests triangular prisms. It reports transverse crossings, parallel layer contacts and other skin contacts separately. The last category includes creases and butt joints. Intermediate layer contacts can occur while flaps are being stacked. Neither category alone proves a panel has passed through another. The audit fails on a transverse crossing at a sampled position or an unresolved parallel overlap at the last displayed position. It does not certify continuous motion, adhesive thickness, paper compression, bend radii or physical print tolerances. Print one test copy at actual size.

@@ -404,7 +404,7 @@ function pop(w, d, s) {
   );
   return [card, step, finish(cut, [w / 2, s + 0.4, s], X, Z, {}, [0, s, 0])];
 }
-function merry(d, h, r) {
+function merry(d, h, r, gap = 1.5) {
   const R = d / 2,
     rad = R * Math.cos(Math.PI / 8),
     rim = regular(8, R, Math.PI / 8);
@@ -413,7 +413,7 @@ function merry(d, h, r) {
     const p = piece();
     p.face(rim);
     hole(p, 0, 0, Math.min(1.7, d * 0.04));
-    parts.push(finish(p, [0, 0, i * 1.5], X, Y, {}, [0, 0, i * h * 0.3]));
+    parts.push(finish(p, [0, 0, i * gap], X, Y, {}, [0, 0, i * h * 0.3]));
   }
   const a = d * 0.075;
   for (const [x, y] of [
@@ -427,7 +427,7 @@ function merry(d, h, r) {
     parts.push(
       finish(
         post,
-        [(x * d) / 3 - a / 2, (y * d) / 3 - a / 2, 1.5],
+        [(x * d) / 3 - a / 2, (y * d) / 3 - a / 2, gap],
         X,
         Z,
         { 1: -right, 2: -right, 3: -right },
@@ -445,7 +445,7 @@ function merry(d, h, r) {
     p.face([v, mid, u]);
     angles[i + 1] = Math.PI - Math.atan2(r, rad);
   });
-  parts.push(finish(p, [0, 0, h + 1.5], X, Y, angles, [0, 0, h]));
+  parts.push(finish(p, [0, 0, h + gap], X, Y, angles, [0, 0, h]));
   return parts;
 }
 function fortress(w, d, h) {
@@ -489,7 +489,7 @@ function fortress(w, d, h) {
   });
   return result;
 }
-function journal(w, h, d) {
+function journal(w, h, d, gap = 0.5) {
   const [cover] = craft("diario", [w, h, d]);
   cover.rig = { at: [0, 0, 0], x: X, y: Y };
   const result = [cover];
@@ -500,7 +500,7 @@ function journal(w, h, d) {
     // Center crease lies along +Y. Fold the left leaf toward the right.
     const a = Math.atan2(d * 0.105, w * 0.9);
     result.push(
-      finish(p, [x, 0.05 * h, 0.5], [Math.sin(a), 0, Math.cos(a)], Y, {
+      finish(p, [x, 0.05 * h, gap], [Math.sin(a), 0, Math.cos(a)], Y, {
         1: Math.PI - 2 * a,
       }),
     );
@@ -510,10 +510,12 @@ function journal(w, h, d) {
     p.rect(0, 0, w * 0.38, h * 0.74);
     result.push(finish(p, [x, h * 0.13, w * 0.53], Z, Y));
   }
-  result.push(sleeve(d + 2, h * 0.14, w + 2, [-1, 0.43 * h, -1]));
+  result.push(
+    sleeve(d + 4 * gap, h * 0.14, w + 4 * gap, [-2 * gap, 0.43 * h, -2 * gap]),
+  );
   return result;
 }
-export function project(k, v) {
+export function project(k, v, profile) {
   switch (k) {
     case "bolso":
     case "mochila":
@@ -531,11 +533,11 @@ export function project(k, v) {
     case "popup":
       return pop(...v);
     case "carrusel":
-      return merry(...v);
+      return merry(...v, profile?.gap);
     case "fortaleza":
       return fortress(...v);
     case "cuaderno":
-      return journal(...v);
+      return journal(...v, profile?.gap);
     default:
       return null;
   }

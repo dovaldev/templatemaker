@@ -1,3 +1,4 @@
+import { forStock } from "./material.js";
 import { make, models } from "./geometry.js";
 import { model3d } from "./folding/engine.js";
 import { inspect } from "./folding/fit.js";
@@ -7,12 +8,18 @@ import { contacts } from "./folding/contact.js";
 // the same function of t. Touching skins include scores and glued interfaces.
 const stock = Number(process.argv[2] ?? 0.3);
 if (!(stock >= 0.01 && stock <= 5)) throw Error("Expected stock in mm");
+const auto = process.argv.includes("--auto");
+const selected = process.argv.slice(3).filter((k) => k !== "--auto");
 let tested = 0,
   stopped = 0,
   failures = 0;
 for (const [k, [, v]] of Object.entries(models)) {
-  if (process.argv.length > 3 && !process.argv.slice(3).includes(k)) continue;
-  const m = model3d(k, v, make(k, v));
+  if (selected.length && !selected.includes(k)) continue;
+  const m = model3d(
+    k,
+    v,
+    auto ? forStock(k, v, { stock, tolerance: 0.1 }) : make(k, v),
+  );
   const report = inspect(m, stock, 0.1);
   const max = Math.round(report.limit * 100);
   const cross = new Set(),

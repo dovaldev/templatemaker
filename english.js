@@ -64,7 +64,7 @@ export const templates = {
   ],
   cajon: [
     "Matchbox",
-    "Make the tray first. Wrap the sleeve around it and glue only the sleeve seam. Each dimension has 2 mm of total clearance.",
+    "Make the tray first. Wrap the sleeve around it and glue only the sleeve seam. Leave the drawer free to slide.",
   ],
   bolsa: [
     "Paper bag",

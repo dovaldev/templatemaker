@@ -1,3 +1,4 @@
+import { forStock } from "../material.js";
 import { models, make, labels } from "../geometry.js";
 import { dimension } from "../catalog.js";
 import assert from "node:assert/strict";
@@ -48,7 +49,9 @@ for (const [k, [, v]] of Object.entries(models)) {
     );
   for (const values of cases) {
     try {
-      const g = make(k, values);
+      const g = process.argv.includes("--auto")
+        ? forStock(k, values, { stock: 0.3, tolerance: 0.1 })
+        : make(k, values);
       console.log(
         JSON.stringify({ k, values, faces: g.faces, cut: g.cut, fold: g.fold }),
       );

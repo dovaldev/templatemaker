@@ -6,6 +6,7 @@ import { prepare } from "./rigid.js";
 import { special, covered } from "./surfaces.js";
 import { Quaternion } from "three";
 export function model3d(k, values, g, selected = -1) {
+  values = g.adjustment?.values ?? values;
   const parts = g.parts || [g];
   let at = 0;
   const plans = parts.map((p, i) => {
@@ -144,6 +145,8 @@ export function model3d(k, values, g, selected = -1) {
       ? 0.45
       : ({
           casita: 0.48,
+          cajon: g.adjustment ? 0.86 : 0.94,
+          poligonal: g.adjustment ? 0.86 : 0.94,
           prisma: 0.56,
           hexagono: 0.56,
           curva: 0.5,
@@ -181,6 +184,8 @@ export function model3d(k, values, g, selected = -1) {
               wrap ||
               (["caja", "tarjetas"].includes(k) && id === 12) ||
               (k === "hexagono" && id === 6) ||
+              (k === "cajon" && f.part === 1 && f === group.at(-1)) ||
+              (k === "poligonal" && id === values[2]) ||
               (k === "prisma" && id === 3) ||
               (k === "curva" && id >= 153) ||
               (["asa", "leche"].includes(k) && id >= 26);
@@ -198,6 +203,13 @@ export function model3d(k, values, g, selected = -1) {
               gauge = stock * Math.max(0, (fold - 0.94) / 0.06);
           }
           if (book && id === 3) delta = delta.clone().applyAxisAngle(X, -book);
+          // Slide the polygon seam along its supporting wall, keeping the hinge on it.
+          if (g.adjustment && k === "poligonal" && id === values[2]) {
+            const [a, b] = group[id - 1].points;
+            delta = sub(a, b)
+              .normalize()
+              .divideScalar(Math.sin((2 * Math.PI) / values[2]));
+          }
           if (delta.lengthSq())
             for (const p of [...f.points, ...f.holes.flat()])
               p.addScaledVector(delta, gauge);

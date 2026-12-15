@@ -74,6 +74,9 @@ try {
   await click("apart");
   assert.ok(assembled !== (await image()));
   await page.fill("#stock", "1.2");
+  await page.waitForSelector("#fit:not(.warn)");
+  assert.equal(await page.inputValue("#progress"), "100");
+  await page.uncheck("#autoFit");
   await page.waitForSelector("#fit.warn");
   await page.reload();
   await page.waitForSelector("#fit.warn");

@@ -78,9 +78,9 @@
     <div id="gallery"></div>
     <div class="row download">
       <a
-        href="https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/Pliega-US-Letter-CC0.zip"
+        href="https://github.com/dovaldev/templatemaker/releases/download/v3.6.0/Pliega-US-Letter-CC0.zip"
         id="zip"
-        >Download US Letter templates ↓ </a
+        >Download US Letter templates · 0.3 mm ↓ </a
       ><small>PDF · SVG · DXF</small>
     </div>
     <section id="editor">
@@ -104,6 +104,36 @@
           </select>
         </div>
         <div id="fields"></div>
+        <div class="stock" id="material">
+          <label class="autoLabel"
+            ><input type="checkbox" id="autoFit" checked />Auto-fit to
+            paper</label
+          >
+          <div class="row">
+            <label
+              >Thickness <span class="stockUnit"></span
+              ><input
+                id="stock"
+                max="5"
+                min="0.01"
+                required=""
+                step="any"
+                type="number"
+                value="0.30" /></label
+            ><label
+              >Allowance <span class="stockUnit"></span
+              ><input
+                id="tolerance"
+                max="5"
+                min="0"
+                required=""
+                step="any"
+                type="number"
+                value="0.10"
+            /></label>
+          </div>
+          <div id="adjusted" role="status"></div>
+        </div>
         <label
           >PDF paper size
           <select id="paper">
@@ -265,39 +295,14 @@
             <button id="clearPalette">Clear studio papers</button>
           </details>
           <div class="stock">
-            <div class="row">
-              <label
-                >Thickness <span class="stockUnit"></span
-                ><input
-                  id="stock"
-                  max="5"
-                  min="0.01"
-                  required=""
-                  step="any"
-                  type="number"
-                  value="0.30" /></label
-              ><label
-                >Allowance <span class="stockUnit"></span
-                ><input
-                  id="tolerance"
-                  max="5"
-                  min="0"
-                  required=""
-                  step="any"
-                  type="number"
-                  value="0.10"
-              /></label>
-            </div>
             <div id="fit" role="status">Loading preview…</div>
             <details>
               <summary>How to check the fit</summary>
-              Measure a stack of 10 sheets and divide by 10. Allowance is extra
-              room for cutting and gluing. The fit estimate uses the assembled
-              model and distances between folds. Thickness affects the preview
-              and warnings. Adjust the layout dimensions to change the cut
-              files. Curves and overlaps are approximate. The preview does not
-              model every collision, bend radius, or compression. Test at actual
-              size with your chosen paper.
+              Measure 10 sheets together and divide by 10. Auto-fit adjusts the
+              cutting files and the preview. Enter inside dimensions for boxes.
+              Clearance is a minimum per side. The allowance leaves room for
+              cutting and gluing. Local seams, curved shapes and bend radii are
+              approximate. Test one print at actual size.
             </details>
           </div>
         </div>

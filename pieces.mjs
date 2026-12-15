@@ -12,7 +12,7 @@ try {
     permissions: ["clipboard-read", "clipboard-write"],
   });
   p.setDefaultTimeout(10000);
-  await p.goto(home);
+  await p.goto(home + "/?ajuste=manual");
   await p.click("#expand");
   const errors = [];
   p.on("pageerror", (err) => errors.push(err.message));
@@ -43,7 +43,9 @@ try {
       await new Promise((resolve) => setTimeout(resolve, 130));
     }
   }
-  await p.goto(home + "/?modelo=tapa&pieza=2&m0=120&m1=110&m2=50&m3=30&m4=1");
+  await p.goto(
+    home + "/?ajuste=manual&modelo=tapa&pieza=2&m0=120&m1=110&m2=50&m3=30&m4=1",
+  );
   await p.waitForSelector("#view svg");
   assert.equal(await p.inputValue("#part"), "1");
   assert.ok(await p.isEnabled("#pdf"));

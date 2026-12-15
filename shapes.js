@@ -22,12 +22,12 @@ function fit(points, w, d) {
   ]);
 }
 // Each wall is measured along the actual sampled contour, including concave edges.
-function wrap(points, h, smooth = false, breaks = []) {
+function wrapBand(relief, points, h, smooth = false, breaks = []) {
   const lengths = points.map((a, i) =>
     dist(a, points[(i + 1) % points.length]),
   );
   const length = lengths.reduce((a, b) => a + b, 0);
-  const p = piece(),
+  const p = piece(relief),
     spacing = smooth ? Math.min(5, length / 16) : 10;
   let x = 0,
     last = 0;
@@ -87,7 +87,8 @@ function wrap(points, h, smooth = false, breaks = []) {
       if (smooth && run < w * 1.6) depth = 0;
       else if (!smooth) depth = Math.min(depth, run * slope * 0.94);
     }
-    if (depth > 0.5) p.flap([b, h], [a, h], depth, inset);
+    if (depth > 0.5)
+      p.flap([b, h], [a, h], depth, Math.min(w * 0.42, inset + relief));
   }
   p.tab(
     [length, 0],
@@ -96,7 +97,8 @@ function wrap(points, h, smooth = false, breaks = []) {
   );
   return [flat(points), p.end()];
 }
-function shaped(k, v) {
+function shaped(k, v, relief) {
+  const wrap = (...args) => wrapBand(relief, ...args);
   const [w, d, h, l, c, n] = v;
   if (k === "redonda" || k === "poligonalTapa" || k === "estrellaCaja") {
     const [D, H, L, C, N] = v;
@@ -283,7 +285,7 @@ function sloped(k, [w, d, h, a, b, c]) {
     );
   return [flat([...u, ...v.reverse()])];
 }
-export function shapes(k, v) {
+export function shapes(k, v, { relief = 0 } = {}) {
   const [w, d, h, a, b, c] = v;
   if (
     [
@@ -298,12 +300,12 @@ export function shapes(k, v) {
       "poligonalTapa",
     ].includes(k)
   )
-    return shaped(k, v);
+    return shaped(k, v, relief);
   if (["tronco", "inglete", "conoSesgado"].includes(k)) return sloped(k, v);
   if (k === "explosiva")
     return [
       wall(regular(b, w / 2), d, false),
-      wall(regular(b, w / 2 + a), h, true),
+      wall(regular(b, w / 2 + a), h, true, relief),
     ];
   if (k === "gema")
     return [fan(h, w / 2, d / 2, false), fan(h, w / 2, d / 2, false)];
@@ -334,7 +336,7 @@ export function shapes(k, v) {
     const n = h,
       r = w / 2,
       e = w * Math.sin(Math.PI / n);
-    const p = strip(Array(n).fill(e), d);
+    const p = strip(Array(n).fill(e), d, true, relief);
     for (const s of [-1, 1]) {
       const y = s === -1 ? 0 : d;
       const mid = Math.floor(n / 2);

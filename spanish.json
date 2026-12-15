@@ -9,7 +9,7 @@
   "Pick a shape, set the dimensions, and preview your paper in 3D. Download free templates for personal or commercial use.": "Elige una forma, ajusta las medidas y descarga tu plantilla. Libre para uso personal y comercial.",
   "All categories": "Todas las categorías",
   "Show all ↓": "Ver todas ↓",
-  "Download US Letter templates ↓": "Descargar plantillas A4 ↓",
+  "Download US Letter templates · 0.3 mm ↓": "Descargar plantillas A4 · 0,3 mm ↓",
   "Measurements": "Medidas",
   "PDF paper size": "Papel para PDF",
   "US Letter": "Carta",
@@ -37,7 +37,6 @@
   "Allowance": "Reserva",
   "Loading preview…": "Cargando el montaje…",
   "How to check the fit": "Cómo comprobar el encaje",
-  "Measure a stack of 10 sheets and divide by 10. Allowance is extra room for cutting and gluing. The fit estimate uses the assembled model and distances between folds. Thickness affects the preview and warnings. Adjust the layout dimensions to change the cut files. Curves and overlaps are approximate. The preview does not model every collision, bend radius, or compression. Test at actual size with your chosen paper.": "Mide una pila de 10 hojas y divide el espesor por 10. La reserva es el espacio adicional que quieres dejar para corte y pegado. El cálculo usa el conjunto montado y las medidas entre pliegues. El grosor cambia la simulación y los avisos. Para modificar el archivo, ajusta las medidas del plano. Las curvas y los solapes son aproximados. No se simulan todas las colisiones, el radio del pliegue ni la compresión. Haz una prueba al 100 % con el material real.",
   "Download": "Descarga",
   "Cut": "Corte",
   "Crease": "Pliegue",
@@ -71,5 +70,7 @@
   "Apply color": "Aplicar color",
   "Pattern size": "Tamaño del estampado",
   "3D only. Personal designs stay in this tab and out of shared links and downloads.": "Solo en 3D. Tus diseños se quedan en esta pestaña y se excluyen de enlaces y descargas.",
-  "Clear studio papers": "Borrar papeles del estudio"
+  "Clear studio papers": "Borrar papeles del estudio",
+  "Measure 10 sheets together and divide by 10. Auto-fit adjusts the cutting files and the preview. Enter inside dimensions for boxes. Clearance is a minimum per side. The allowance leaves room for cutting and gluing. Local seams, curved shapes and bend radii are approximate. Test one print at actual size.": "Mide 10 hojas juntas y divide entre 10. El ajuste automático modifica el plano de corte y la vista previa. En las cajas, indica medidas interiores. La holgura es un mínimo por lado. La reserva deja espacio para cortar y pegar. Las uniones, las curvas y los radios de plegado son aproximados. Prueba una impresión a tamaño real.",
+  "Auto-fit to paper": "Ajuste automático"
 }

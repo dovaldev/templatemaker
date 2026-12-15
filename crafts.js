@@ -32,7 +32,7 @@ export const crafts = {
     ["Ancho", "Fondo", "Alto"],
   ],
 };
-export function craft(k, [w, d, h, r]) {
+export function craft(k, [w, d, h, r], { relief = 0 } = {}) {
   if (!Object.hasOwn(crafts, k)) return null;
   const p = piece();
   if (k === "diario") {
@@ -92,7 +92,9 @@ export function craft(k, [w, d, h, r]) {
       }
     }
   }
-  for (const [a, b] of tabs) p.flap(a, b, depth, depth);
-  if (ridge) p.flap(...ridge, depth, depth * 1.25);
+  for (const [a, b] of tabs)
+    p.flap(a, b, depth, depth + Math.min(depth * 0.6, relief));
+  if (ridge)
+    p.flap(...ridge, depth, depth * 1.25 + Math.min(depth * 0.6, relief));
   return [p.end()];
 }

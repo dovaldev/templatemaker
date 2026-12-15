@@ -155,7 +155,8 @@ export function studio() {
     el("motion").hidden = k === "etiqueta";
     el("separation").hidden = selected >= 0 || all.plans.length === 1;
     if (el("separation").hidden) apart.checked = false;
-    const report = inspect(all, stock, material.tolerance, unit);
+    const report =
+      material.report ?? inspect(all, stock, material.tolerance, unit);
     const atEnd = t >= limit;
     limit = selected < 0 ? report.limit : 1;
     slider.max = String(Math.round(limit * 100));

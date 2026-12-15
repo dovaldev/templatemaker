@@ -1,3 +1,6 @@
+import { forStock } from "./material.js";
+import { model3d } from "./folding/engine.js";
+import { inspect } from "./folding/fit.js";
 import { errors, templates, fields as englishFields } from "./english.js";
 import spanish from "./spanish.json";
 import { es, display, millimeters, tr } from "./locale.js";
@@ -12,7 +15,7 @@ import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
 if (es) {
   document.querySelector("#zip").href =
-    "https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/Pliega-CC0.zip";
+    "https://github.com/dovaldev/templatemaker/releases/download/v3.6.0/Pliega-CC0.zip";
   document.documentElement.lang = "es";
   const walk = document.createTreeWalker(
     document.documentElement,
@@ -226,7 +229,19 @@ function fields() {
       render();
     };
     if (mm && Number.isFinite(values[i])) input.title = values[i] + " mm";
-    el.append(tr(name, englishFields[name]), input);
+    const slot = autoFit.checked && name === "Ranura";
+    input.readOnly = slot;
+    if (slot)
+      input.title = tr(
+        "Se calcula a partir del grosor y la reserva.",
+        "Calculated from thickness and allowance.",
+      );
+    el.append(
+      autoFit.checked && name === "Holgura"
+        ? tr("Holgura mínima", "Min. clearance")
+        : tr(name, englishFields[name]),
+      input,
+    );
     $("#fields").append(el);
   });
   render();
@@ -236,6 +251,97 @@ let studio,
   revision = 0;
 // Keep the physical dimensions independent of rounded display values.
 const material = {};
+const autoFit = $("#autoFit");
+autoFit.checked = q.get("ajuste") !== "manual";
+autoFit.onchange = fields;
+function describeFit(g) {
+  const info = $("#adjusted");
+  info.classList.remove("warn");
+  if (!autoFit.checked) {
+    info.textContent = tr(
+      "Modo manual. El grosor solo afecta a la vista 3D.",
+      "Manual mode. Thickness only affects the 3D preview.",
+    );
+    return;
+  }
+  if (!g) {
+    info.textContent = "";
+    return;
+  }
+  const { flat, values: cut, gap } = g.adjustment;
+  if (flat) {
+    info.textContent = tr(
+      "Este diseño no necesita compensación.",
+      "This design needs no stock adjustment.",
+    );
+    return;
+  }
+  const mm = (x) => display(x, unit()) + " " + unit();
+  const names = labels(k);
+  const box = [
+    "caja",
+    "tapa",
+    "cajon",
+    "bandeja",
+    "libro",
+    "baja",
+    "tarjetas",
+    "paneles",
+    "maleta",
+    "mochila",
+    "cubo",
+    "castillo",
+    "vitrina",
+  ].includes(k);
+  const changes = cut.flatMap((x, i) =>
+    x === values[i] || ["Holgura", "Ranura"].includes(names[i])
+      ? []
+      : [tr(names[i], englishFields[names[i]]) + " " + mm(x)],
+  );
+  const lines = [];
+  if (box)
+    lines.push(
+      tr("Introduce medidas interiores.", "Enter inside dimensions above."),
+    );
+  if (box && changes.length === 3)
+    lines.push(
+      tr("Pliegues · ", "Fold spacing · ") +
+        cut
+          .slice(0, 3)
+          .map((x) => display(x, unit()))
+          .join(" × ") +
+        " " +
+        unit(),
+    );
+  else if (changes.length)
+    lines.push(
+      tr("Medidas de trazado · ", "Layout dimensions · ") + changes.join(" · "),
+    );
+  else
+    lines.push(
+      tr("Pestañas ajustadas al grosor.", "Tabs adjusted for thickness."),
+    );
+  if (gap != null)
+    lines.push(tr("Holgura mínima · ", "Minimum gap · ") + mm(gap));
+  if (k === "separador") lines.push(tr("Ranura · ", "Slot · ") + mm(cut[5]));
+  const report = inspect(
+    model3d(k, cut, g),
+    material.stock,
+    material.tolerance,
+    unit(),
+  );
+  if (report.limit < 1 || report.warning) {
+    info.classList.add("warn");
+    lines.push(
+      tr(
+        "Revisa el encaje en 3D antes de cortar.",
+        "Check the 3D fit before cutting.",
+      ),
+    );
+  }
+  info.textContent = lines.join("\n");
+  return report;
+}
 function showMaterial() {
   for (const [id, key, min, initial] of [
     ["stock", "grosor", 0.01, 0.3],
@@ -343,12 +449,28 @@ function englishError(message, key, values) {
 function render() {
   let error = "";
   try {
-    g = make(k, values);
+    g = autoFit.checked ? forStock(k, values, material) : make(k, values);
   } catch (e) {
     if (!(e instanceof RangeError)) throw e;
     g = null;
     error = es ? e.message : englishError(e.message, k, values);
   }
+  if (
+    autoFit.checked &&
+    (!$("#stock").validity.valid || !$("#tolerance").validity.valid)
+  ) {
+    g = null;
+    error = tr(
+      "Grosor de 0,01 a 5 mm y reserva de 0 a 5 mm.",
+      "Use 0.01–5 mm thickness and 0–5 mm allowance.",
+    );
+  }
+  if (k === "separador" && autoFit.checked)
+    $("#fields input[readonly]").value = g
+      ? display(g.adjustment.values[5], unit())
+      : "";
+
+  material.report = describeFit(g);
   const valid = !!g;
   const parts = g?.parts || [];
   const select = $("#part");
@@ -416,6 +538,7 @@ function saveLink(select) {
     papel: $("#paper").value,
     unidad: $("#unit").value,
   });
+  p.set("ajuste", autoFit.checked ? "auto" : "manual");
   if (es) p.set("lang", "es");
   if (artwork.isSample()) artwork.write(p);
   if (drawing !== g) p.set("pieza", String(Number(select.value) + 1));

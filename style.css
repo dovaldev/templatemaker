@@ -1150,3 +1150,40 @@ aside h2 {
   outline: 3px solid #6c3445;
   outline-offset: 4px;
 }
+
+#material {
+  padding: 12px;
+  background: #f6faf6;
+  border-color: #cddfd6;
+}
+#material .autoLabel {
+  color: #265e50;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+#autoFit {
+  accent-color: #296451;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+#material .row {
+  align-items: flex-start;
+}
+#material .row label {
+  min-width: 0;
+  gap: 3px;
+}
+#material .row input {
+  width: 100%;
+  min-width: 0;
+}
+#adjusted {
+  white-space: pre-line;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#fields input[readonly] {
+  background: #f6faf6;
+  color: #296451;
+}

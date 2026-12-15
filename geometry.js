@@ -60,7 +60,7 @@ export const models = {
   cajon: [
     "Caja de cerillas",
     [85, 50, 24],
-    "Monta la bandeja y pega la banda alrededor sin fijarla al cajón. La funda tiene 2 mm de holgura total por dimensión.",
+    "Monta la bandeja y pega la banda alrededor sin fijarla al cajón. Deja libre el cajón para que se deslice.",
   ],
   ...extra,
 };
@@ -73,11 +73,15 @@ export function labels(k) {
   return ["Ancho", "Fondo", "Alto"].slice(0, models[k][1].length);
 }
 const seq = (n) => Array.from({ length: n }, (_, i) => i);
-export function make(k, v) {
-  return withTabs(k, v, net(k, v));
+export function make(k, v, profile) {
+  return withTabs(k, v, net(k, v, profile), profile);
 }
-function net(k, v) {
+function net(k, v, profile) {
   if (k === "tapa" && v.length === 3) v = [...v, v[2] * 0.65, 1];
+  validate(k, v);
+  return build(k, v, profile);
+}
+export function validate(k, v) {
   if (!Object.hasOwn(models, k) || v.length !== models[k][1].length)
     throw new RangeError("Revisa las medidas.");
   labels(k).forEach((name, i) => {
@@ -99,7 +103,9 @@ function net(k, v) {
           ".",
       );
   });
-  if (extra[k]) return generate(k, v);
+}
+function build(k, v, profile) {
+  if (extra[k]) return generate(k, v, profile);
   const [w, d, h] = v;
   const edges = new Map(),
     fold = [],
@@ -129,11 +135,12 @@ function net(k, v) {
     let l = Math.hypot(u - x, v - y),
       a = (u - x) / l,
       b = (v - y) / l,
-      t = Math.min(depth, l * 0.25);
+      t = Math.min(depth, l * 0.25),
+      bevel = Math.min(l * 0.4, t + (profile?.relief || 0));
     face([
       [x, y],
-      [x + a * t + b * t, y + b * t - a * t],
-      [u - a * t + b * t, v - b * t - a * t],
+      [x + a * bevel + b * t, y + b * bevel - a * t],
+      [u - a * bevel + b * t, v - b * bevel - a * t],
       [u, v],
     ]);
   }
@@ -171,7 +178,9 @@ function net(k, v) {
   if (["bandeja", "tapa", "cajon"].includes(k)) {
     tray(w, d, h);
     if (k === "tapa") tray(w + 2 * v[4], d + 2 * v[4], v[3], d + h + v[3] + 8);
-    if (k === "cajon") band([d + 2, h + 2, d + 2, h + 2], w, d + h + 8);
+    const play = 2 * (profile?.gap ?? 1);
+    if (k === "cajon")
+      band([d + play, h + play, d + play, h + play], w, d + h + 8);
   } else if (["caja", "funda"].includes(k))
     band([w, d, w, d], h, 0, k === "caja");
   else if (k === "cilindro") band([Math.PI * w], d);

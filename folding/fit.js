@@ -116,7 +116,9 @@ export function inspect(model, stock, tolerance, unit = "mm") {
   } else if (
     ["adviento", "maleta", "multicapa", "cuaderno", "carrusel"].includes(k)
   ) {
-    const gap = k === "cuaderno" ? 0.5 : k === "carrusel" ? 1.5 : a;
+    const gap =
+      model.g.adjustment?.gap ??
+      (k === "cuaderno" ? 0.5 : k === "carrusel" ? 1.5 : a);
     check(
       tr("Separación entre piezas", "Gap between parts"),
       gap,
@@ -160,7 +162,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
   } else if (k === "cajon") {
     check(
       tr("Juego por lado de la funda", "Sleeve gap per side"),
-      1,
+      model.g.adjustment?.gap ?? 1,
       2,
       tr(
         "Usa papel más fino en la costura de la funda.",
@@ -235,6 +237,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       "caja",
       "tarjetas",
       "bandeja",
+      "libro",
       "baja",
       "funda",
       "correo",
@@ -245,7 +248,14 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       "leche",
     ].includes(k)
   ) {
-    const inner = [w, d, h].map((n) => n - stock);
+    const inner = [w, d, h].map(
+      (n, i) =>
+        n -
+        stock *
+          (i === 2 && ["bandeja", "bolsa", "asa", "leche"].includes(k)
+            ? 0.5
+            : 1),
+    );
     notes.push(
       tr(
         "Entre caras interiores, aprox. ",
@@ -301,6 +311,16 @@ export function inspect(model, stock, tolerance, unit = "mm") {
               ),
       );
   }
+  if (k === "maleta" && model.g.adjustment)
+    check(
+      tr("Solape vertical de la tapa", "Vertical lid overlap"),
+      h * 0.45 - a,
+      1,
+      tr(
+        "Aumenta la altura o reduce el grosor.",
+        "Increase the height or use thinner stock.",
+      ),
+    );
   const final = model.draw(1, 0, stock);
   const conflicts = contacts(final, stock).filter((c) => c.kind !== "skin");
   const blocked = conflicts.length > 0 || (margin !== null && margin < 1e-7);

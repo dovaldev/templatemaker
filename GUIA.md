@@ -1,6 +1,6 @@
 # Guía de las plantillas de Pliega
 
-Los diseños y las instrucciones de montaje originales se ofrecen bajo CC0 1.0, en la medida permitida por ley. Recorta por la línea continua y pliega por la discontinua. Imprime al 100 % y prueba el ajuste con papel antes de cortar cartulina. Las piezas numeradas se unen por parejas en cada sólido.
+Los planos están ajustados a papel de 0,30 mm y reserva de 0,10 mm. Las medidas de las cajas son interiores nominales y las holguras son mínimos por lado. Usa el editor para otros grosores. Los diseños y las instrucciones de montaje originales se ofrecen bajo CC0 1.0, en la medida permitida por ley. Recorta por la línea continua y pliega por la discontinua. Imprime al 100 % y prueba el ajuste con papel antes de cortar cartulina. Las piezas numeradas se unen por parejas en cada sólido.
 
 ## Caja de regalo
 
@@ -96,7 +96,7 @@ Archivo `cajon` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=c
 
 Ancho 85 mm · Fondo 50 mm · Alto 24 mm
 
-Monta la bandeja y pega la banda alrededor sin fijarla al cajón. La funda tiene 2 mm de holgura total por dimensión.
+Monta la bandeja y pega la banda alrededor sin fijarla al cajón. Deja libre el cajón para que se deslice.
 
 ## Bolsa de papel
 
@@ -198,7 +198,7 @@ Marca las curvas sin cortar, pega el lateral y presiona los arcos hacia el inter
 
 Archivo `separador` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=separador)
 
-Ancho celda 32 mm · Fondo celda 25 mm · Alto 20 mm · Columnas 3 · Filas 4 · Ranura 1 mm
+Ancho celda 32 mm · Fondo celda 25 mm · Alto 20 mm · Columnas 3 · Filas 4 · Ranura 0.42 mm
 
 Orienta las ranuras de una serie hacia arriba y las de la otra hacia abajo. Encaja las tiras a media altura. Ajusta el ancho de ranura al espesor del material.
 

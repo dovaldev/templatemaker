@@ -1,0 +1,103 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { make, models, labels } from "./geometry.js";
+import { forStock } from "./material.js";
+import { model3d } from "./folding/engine.js";
+import { contacts } from "./folding/contact.js";
+import { inspect } from "./folding/fit.js";
+import { svg, dxf, sheet } from "./files.js";
+import { added } from "./qa/joins.js";
+const near = (x, y) => assert.ok(Math.abs(x - y) < 1e-6, `${x} ≠ ${y}`);
+const stockSet = [0.1, 0.3, 0.6, 1.2, 5];
+for (const [k, [, defaults]] of Object.entries(models))
+  test("Compensación de material · " + k, () => {
+    const input = Object.freeze(defaults.slice());
+    let first;
+    for (const stock of stockSet) {
+      const g = forStock(k, input, { stock, tolerance: 0.1 }),
+        m = model3d(k, input, g);
+      const report = inspect(m, stock, 0.1);
+      if (stock <= 1.2)
+        assert.equal(report.limit, 1, k + stock + report.detail);
+      if (report.limit < 1) assert.ok(report.warning);
+      if (report.joint)
+        assert.equal(report.joint.open, report.joint.expected, k);
+      if (labels(k).includes("Holgura") || k === "cajon")
+        assert.ok(g.adjustment.gap >= 2 * stock + 0.1, k);
+      const fs = m.draw(report.limit, 0, stock);
+      assert.ok(
+        fs.every((f) =>
+          f.points.every((p) => Number.isFinite(p.x + p.y + p.z)),
+        ),
+      );
+      assert.deepEqual(
+        contacts(fs, stock).filter((c) => c.kind !== "skin"),
+        [],
+        stock + " mm",
+      );
+      assert.equal(
+        (g.parts || [g]).reduce((sum, p) => sum + (p.glue?.length || 0), 0),
+        added[k] || 0,
+      );
+      assert.ok(sheet(g, "Libre"));
+      if (stock <= 0.6)
+        for (const size of ["A4", "Carta"]) assert.ok(sheet(g, size));
+      const vector = svg(g);
+      assert.doesNotMatch(vector + dxf(g), /NaN|Infinity|undefined/);
+      if (g.adjustment.flat) assert.equal(vector, svg(make(k, input)));
+      else if (first) assert.notEqual(first, vector);
+      first ??= vector;
+    }
+    assert.equal(
+      svg(forStock(k, input, { stock: 0.1, tolerance: 0.1 })),
+      first,
+    );
+  });
+test("Medidas interiores entre caras montadas y dimensiones útiles del cajón", () => {
+  for (const t of stockSet)
+    for (const k of ["libro", "tapa", "cajon", "bandeja", "caja"]) {
+      const v = models[k][1],
+        g = forStock(k, v, { stock: t, tolerance: 0.1 }),
+        fs = model3d(k, v, g).draw(1, 0, t);
+      const [base, right, back, left, front, top] =
+        k === "caja"
+          ? [4, 3, 6, 9, 0, 5]
+          : k === "libro"
+            ? [0, 2, 3, 4, 1, 5]
+            : [0, 6, 2, 3, 1, 9];
+      const distance = (i, j, axis) =>
+        Math.abs(fs[i].points[0][axis] - fs[j].points[0][axis]);
+      near(distance(right, left, "x") - t, v[0]);
+      near(distance(back, front, "y") - t, v[1]);
+      if (k === "bandeja" || k === "cajon")
+        near(Math.max(...fs[right].points.map((p) => p.z)) - t / 2, v[2]);
+      else near(distance(top, base, "z") - t, v[2]);
+      if (k === "cajon") {
+        near(distance(10, back, "y"), g.adjustment.gap);
+        near(distance(9, base, "z"), g.adjustment.gap);
+      }
+    }
+});
+test("La reserva cambia la funda y las ranuras sin alterar la base ni los recuentos", () => {
+  for (const t of stockSet) {
+    const fit = (k, r) => forStock(k, models[k][1], { stock: t, tolerance: r });
+    const a = fit("cajon", 0),
+      b = fit("cajon", 0.4);
+    assert.deepEqual(a.parts[0].faces[0], b.parts[0].faces[0]);
+    near(b.parts[1].width - a.parts[1].width, 3.2);
+    const s = fit("separador", 0.1);
+    near(s.adjustment.values[5], t + 0.12);
+    assert.deepEqual(s.adjustment.values.slice(3, 5), [3, 4]);
+  }
+});
+test("Las medidas incorrectas no se vuelven válidas al sumar el grosor", () => {
+  for (const stock of [0, 5.01, NaN])
+    assert.throws(
+      () => forStock("cubo", [30], { stock, tolerance: 0 }),
+      RangeError,
+    );
+  assert.throws(
+    () => forStock("cubo", [9.9], { stock: 1, tolerance: 0 }),
+    RangeError,
+  );
+});
