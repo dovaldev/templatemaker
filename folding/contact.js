@@ -48,7 +48,7 @@ function interval(t, n) {
 }
 // Separating axes for two triangular prisms, extruded symmetrically in mm.
 // Track strict midsurface penetration independently of a skin-only contact.
-function overlap(a, b, stock) {
+function overlap(a, b, stockA, stockB) {
   let through = true;
   function axis(n) {
     if (n.lengthSq() < 1e-16) return true;
@@ -59,7 +59,9 @@ function overlap(a, b, stock) {
     if (depth <= eps) through = false;
     return (
       depth +
-        stock * 0.5 * (Math.abs(a.normal.dot(n)) + Math.abs(b.normal.dot(n))) >
+        0.5 *
+          (stockA * Math.abs(a.normal.dot(n)) +
+            stockB * Math.abs(b.normal.dot(n))) >
       eps
     );
   }
@@ -113,7 +115,7 @@ export function contacts(faces, stock) {
       let kind;
       scan: for (const t of a.tris)
         for (const q of b.tris) {
-          const hit = overlap(t, q, stock);
+          const hit = overlap(t, q, a.f.gauge ?? stock, b.f.gauge ?? stock);
           if (hit === "cross") {
             kind = hit;
             break scan;

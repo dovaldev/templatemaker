@@ -181,3 +181,49 @@ test("Alternativas de menor espesor con las mismas cotas", () => {
     assert.ok(inspect(thick, 5, 0.1).margin < 0);
   }
 });
+for (const k of ["soma", "cuaderno"])
+  test("Exterior de 5 mm y papel interior · " + k, () => {
+    const v = Object.freeze(models[k][1].slice());
+    const opts = { stock: 5, tolerance: 0.1, innerStock: 0.3 };
+    const g = forStock(k, v, opts),
+      m = model3d(k, v, g);
+    assert.deepEqual(
+      m.values,
+      forStock(k, v, { stock: 5, tolerance: 0.1 }).adjustment.values,
+    );
+    assert.equal(inspect(m, 5, 0.1).limit, 1);
+    for (let i = 0; i <= 100; i++)
+      assert.deepEqual(
+        contacts(m.draw(i / 100, 0, 5), 5).filter((c) => c.kind !== "skin"),
+        [],
+        k + " " + i,
+      );
+    const fs = m.draw(1, 0, 5);
+    if (k === "cuaderno") {
+      near(Math.abs(fs[2].points[0].x - fs[1].points[0].x) - 5, v[2]);
+      for (const type of ["A4", "Carta", "Libre"])
+        assert.equal(sheet(g, type).length, 6);
+    } else near(m.values[0] - 5, 7);
+    const touch = contacts(
+      fs.map((f) => ({ ...f, gauge: (f.gauge ?? 5) + 0.015 })),
+      5.015,
+    ).filter((c) => c.kind === "layers");
+    assert.equal(fs.filter((f) => f.glue).length, added[k]);
+    fs.forEach((f, i) => {
+      const thin = f.glue || (k === "cuaderno" && f.part !== 0);
+      near(f.gauge ?? 5, thin ? 0.3 : 5);
+      if (f.glue)
+        assert.ok(
+          touch.some(
+            ({ a, b }) => (a === i && !fs[b].glue) || (b === i && !fs[a].glue),
+          ),
+          k + " tab " + i,
+        );
+    });
+    for (const piece of [g, ...g.parts]) {
+      assert.ok(svg(piece).includes(piece.stockLabel));
+      assert.ok(dxf(piece).includes(piece.stockLabel));
+    }
+    for (const innerStock of [0, 5.1, NaN])
+      assert.throws(() => forStock(k, v, { ...opts, innerStock }), RangeError);
+  });

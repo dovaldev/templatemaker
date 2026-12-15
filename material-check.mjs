@@ -79,6 +79,34 @@ try {
   ]) {
     await page.locator('[data-key="' + key + '"]').evaluate((el) => el.click());
     const blocked = ["soma", "cuaderno"].includes(key);
+    if (blocked) {
+      await page.check("#mixed");
+      await page.waitForSelector("#fit:not(.warn)");
+      assert.deepEqual(await dims(), models[key][1]);
+      assert.equal(await page.inputValue("#progress"), "100");
+      assert.equal(
+        await download("svg"),
+        svg(
+          forStock(key, models[key][1], {
+            stock: 5,
+            tolerance: 0.1,
+            innerStock: 0.3,
+          }),
+        ),
+      );
+      await page.fill("#innerStock", "0.25");
+      await page.selectOption("#unit", "cm");
+      assert.equal(await page.inputValue("#innerStock"), "0.025");
+      await page.reload();
+      await page.waitForSelector("#scene[width]");
+      assert.ok(await page.isChecked("#mixed"));
+      await page.selectOption("#unit", "mm");
+      assert.equal(await page.inputValue("#innerStock"), "0.25");
+      await page.fill("#innerStock", "5.1");
+      assert.ok(await page.isDisabled("#pdf"));
+      await page.fill("#innerStock", "0.3");
+      await page.uncheck("#mixed");
+    }
     await page.waitForSelector(blocked ? "#fit.warn" : "#fit:not(.warn)");
     assert.equal(await page.isVisible("#adjusted.warn"), blocked, key);
     assert.equal(

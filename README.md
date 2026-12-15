@@ -1,6 +1,6 @@
 # Pliega
 
-[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.6.1/Pliega-US-Letter-CC0.zip)
+[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.7.0/Pliega-US-Letter-CC0.zip)
 
 In the 3D view, open **Paper Craft Studio**. Load up to 12 local papers, select a panel or the whole model, then choose a swatch. Use the side selector to decorate the two sides independently. Curved panels are grouped by surface. Mix papers, undo changes or add a repeating color and text pattern. Studio changes are preview-only and are cleared on reload.
 
@@ -22,13 +22,13 @@ Run `node qa/material.mjs | python3 qa/check.py` with Shapely 2 to check the pla
 
 At the default measurements, 29 designs now have 534 additional glue tabs in their cut files and animated previews. To see the flat pattern, [open the cube](https://templatemaker.dovaldev.com/?modelo=cubo&vista=3d) and choose **Unfold**. Glue the tabs to the matching faces. Leave moving parts free and follow the individual instructions for slots, ribbon or stitching.
 
-Run `node qa/tab-audit.mjs` for the [joining method of each design](https://github.com/dovaldev/templatemaker/releases/download/v3.6.1/tab-audit.csv). The new tab count excludes existing tabs. Run `node collision-audit.mjs 0.3 --auto` to repeat the slider check at 0.3 mm. The [full report](https://github.com/dovaldev/templatemaker/releases/download/v3.6.1/assembly-audit.csv) lists every tested thickness, the last allowed position, transverse crossings, temporary parallel overlaps and surface contacts. Stopped assemblies did not reach closure. These are sampled simulations. Test a print at actual size before cutting a batch.
+Run `node qa/tab-audit.mjs` for the [joining method of each design](https://github.com/dovaldev/templatemaker/releases/download/v3.7.0/tab-audit.csv). The new tab count excludes existing tabs. Run `node collision-audit.mjs 0.3 --auto` to repeat the slider check at 0.3 mm. The [full report](https://github.com/dovaldev/templatemaker/releases/download/v3.7.0/assembly-audit.csv) lists every tested thickness, the last allowed position, transverse crossings, temporary parallel overlaps and surface contacts. Stopped assemblies did not reach closure. These are sampled simulations. Test a print at actual size before cutting a batch.
 
 ## Español
 
 [Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 79 plantillas en SVG, PDF y DXF](plantillas/)
 
-[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.6.1/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
+[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.7.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad, el papel y la pieza seleccionada. No necesitas una cuenta.
 
@@ -101,4 +101,9 @@ The audit triangulates panels around cutouts and tests triangular prisms. It rep
 
 With auto-fit on, the house uses deeper tabs where the windows allow it. The suitcase gets a longer lid skirt, and the carousel uses wider posts when needed. The 3D star, oblique solid, octahedron, icosahedron, carousel and Soma cube use extra space at tab ends to clear adjacent folds. The downloadable bundles still use 0.30 mm stock. Use the editor to generate other thicknesses.
 
-At 5 mm, two default designs still require thinner material. The Soma blocks have 7 mm between opposite walls for two 5 mm tabs. A 14 mm journal spine cannot contain even the four 5 mm leaves, before adding the pockets. At the same nominal sizes and 0.1 mm allowance, the simulator completes the Soma cube at 3 mm and the journal at 1.5 mm. Check how your board bends before cutting a full set.
+With 5 mm selected, auto-fit enables **Use thinner paper** on two designs. The second thickness defaults to 0.30 mm. Turn it off to test uniform board and see the closure warning for the default sizes.
+
+- [Soma cube](https://templatemaker.dovaldev.com/?modelo=soma&unidad=mm&grosor=5&mixto=1&interior=0.3&vista=3d) keeps the 12 mm module and the 7 mm space between opposing 5 mm faces. Use laminated stock with a flexible backing. Leave the backing alone at tabs and their hinges, or thin them to the specified gauge. Test a single block first. Rigid board may also need beveled edges at folds.
+- [Journal](https://templatemaker.dovaldev.com/?modelo=cuaderno&unidad=mm&grosor=5&mixto=1&interior=0.3&vista=3d) keeps 14 mm free between covers. Use 5 mm for piece 1 and 0.30 mm for pieces 2–6, including the band. The 19 mm score spacing includes the two half-thicknesses. Standard paper sizes print pieces separately. With tiled output, transfer the outlines to the indicated materials.
+
+Run `node collision-audit.mjs 5 --auto --mixed` and `node qa/material.mjs --mixed | python3 qa/check.py` to reproduce the mixed checks. Omit `--mixed` for uniform stock.

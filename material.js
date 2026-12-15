@@ -136,13 +136,27 @@ function compensate(k, v, t) {
 export function forStock(
   k,
   requested,
-  { stock: t, tolerance: r } = { stock: 0.3, tolerance: 0.1 },
+  { stock: t, tolerance: r, innerStock } = { stock: 0.3, tolerance: 0.1 },
 ) {
   validate(k, requested);
   if (!(t >= 0.01 && t <= 5 && r >= 0 && r <= 5))
     throw new RangeError(
       tr("Revisa el grosor y la reserva.", "Check thickness and allowance."),
     );
+  if (
+    innerStock !== undefined &&
+    (!["cuaderno", "soma"].includes(k) ||
+      !Number.isFinite(innerStock) ||
+      innerStock < 0.01 ||
+      innerStock > t)
+  )
+    throw new RangeError(
+      tr(
+        "El grosor interior debe estar entre 0,01 mm y el exterior.",
+        "Inner thickness must be between 0.01 mm and the outer thickness.",
+      ),
+    );
+  const inner = innerStock ?? t;
   const v = requested.slice();
   compensate(k, v, t);
   const gapIndex = labels(k).indexOf("Holgura");
@@ -150,7 +164,8 @@ export function forStock(
   const target = Math.max(2 * t + r + 0.05, requested[gapIndex] ?? 0);
   const profile = {
     stock: t,
-    relief: (t + r) / 2,
+    ...(innerStock !== undefined ? { innerStock } : {}),
+    relief: ((k === "soma" ? (t + inner) / 2 : inner) + r) / 2,
     flat: flat.has(k),
     values: v,
   };
@@ -176,7 +191,7 @@ export function forStock(
   if (k === "maleta")
     profile.skirt = Math.max(v[2] * 0.45, target + t + r + 0.25);
   if (k === "cajon") profile.gap = target;
-  if (k === "cuaderno") profile.gap = Math.max(0.5, t + r + 0.05);
+  if (k === "cuaderno") profile.gap = Math.max(0.5, (t + inner) / 2 + r + 0.05);
   if (k === "carrusel") profile.gap = Math.max(1.5, t + r + 0.05);
   // On a polygon or a curved lid the radial expansion is not the shortest
   // distance between the walls. Measure the actual outlines before export.
@@ -196,6 +211,22 @@ export function forStock(
         }
         profile.gap = side;
       }
+    }
+    if (innerStock !== undefined) {
+      const cover = "Cover 1 / Cubierta 1 " + t + " mm";
+      const pages = "Parts 2-6 / Piezas 2-6 " + inner + " mm";
+      g.stockLabel =
+        k === "soma"
+          ? "Faces / Caras " +
+            t +
+            " mm - Thin tabs / Rebajar solapas " +
+            inner +
+            " mm"
+          : cover + " - " + pages;
+      g.parts.forEach((p, i) => {
+        p.stockLabel = k === "soma" ? g.stockLabel : i ? pages : cover;
+      });
+      g.splitStock = k === "cuaderno";
     }
     g.adjustment = profile;
     return g;

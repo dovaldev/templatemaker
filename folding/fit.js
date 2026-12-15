@@ -82,15 +82,16 @@ export function inspect(model, stock, tolerance, unit = "mm") {
   let margin = null,
     warning = false,
     notes = [];
-  function check(label, gap, layers, action) {
-    const usable = gap - stock * layers - tolerance;
+  const inner = model.g.adjustment?.innerStock ?? stock;
+  function check(label, gap, layers, action, gauge = stock) {
+    const usable = gap - gauge * layers - tolerance;
     margin = margin === null ? usable : Math.min(margin, usable);
     notes.push(
       label +
         tr(" de ", " of ") +
         mm(gap) +
         " − " +
-        mm(stock * layers) +
+        mm(gauge * layers) +
         tr(" de papel − ", " of paper − ") +
         mm(tolerance) +
         tr(" de reserva = ", " allowance = ") +
@@ -116,6 +117,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
         "Usa material más fino para conservar el lomo.",
         "Use thinner stock to keep the spine size.",
       ),
+      inner,
     );
   }
   if (model.g.adjustment && k === "soma") {
@@ -130,6 +132,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
         "Usa material más fino para conservar la arista.",
         "Use thinner stock to keep the edge length.",
       ),
+      inner,
     );
   }
   if (k === "casita") {
@@ -158,6 +161,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
         "Usa papel más fino o aumenta la separación.",
         "Use thinner stock or increase the gap.",
       ),
+      (stock + inner) / 2,
     );
   } else if (["explosiva", "tapa", ...covered].includes(k)) {
     const cover = covered.includes(k) ? 2 : 1;

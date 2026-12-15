@@ -15,7 +15,7 @@ import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
 if (es) {
   document.querySelector("#zip").href =
-    "https://github.com/dovaldev/templatemaker/releases/download/v3.6.1/Pliega-CC0.zip";
+    "https://github.com/dovaldev/templatemaker/releases/download/v3.7.0/Pliega-CC0.zip";
   document.documentElement.lang = "es";
   const walk = document.createTreeWalker(
     document.documentElement,
@@ -254,6 +254,12 @@ const material = {};
 const autoFit = $("#autoFit");
 autoFit.checked = q.get("ajuste") !== "manual";
 autoFit.onchange = fields;
+const mixed = $("#mixed");
+let mixedChoice = q.has("mixto") ? q.get("mixto") === "1" : undefined;
+mixed.onchange = () => {
+  mixedChoice = mixed.checked;
+  render();
+};
 function describeFit(g) {
   const info = $("#adjusted");
   info.classList.remove("warn");
@@ -321,6 +327,21 @@ function describeFit(g) {
     lines.push(
       tr("Pestañas ajustadas al grosor.", "Tabs adjusted for thickness."),
     );
+  if (g.adjustment.innerStock) {
+    const outer = mm(material.stock),
+      inner = mm(g.adjustment.innerStock);
+    lines.unshift(
+      k === "soma"
+        ? tr(
+            `Caras de ${outer}. Rebaja solo las solapas hasta ${inner}, incluido el pliegue. Prueba primero una pieza.`,
+            `Use ${outer} faces. Thin each glue tab and its hinge to ${inner}. Test one block first.`,
+          )
+        : tr(
+            `Cubierta de ${outer} (1). Usa ${inner} para hojas, bolsillos, solapas y faja (2–6).`,
+            `Cover (1) on ${outer} board. Use ${inner} for pages, pockets, tabs and band (2–6).`,
+          ),
+    );
+  }
   if (gap != null)
     lines.push(tr("Holgura mínima · ", "Minimum gap · ") + mm(gap));
   if (k === "separador") lines.push(tr("Ranura · ", "Slot · ") + mm(cut[5]));
@@ -345,6 +366,7 @@ function describeFit(g) {
 function showMaterial() {
   for (const [id, key, min, initial] of [
     ["stock", "grosor", 0.01, 0.3],
+    ["innerStock", "interior", 0.01, 0.3],
     ["tolerance", "reserva", 0, 0.1],
   ]) {
     const input = $("#" + id);
@@ -449,11 +471,30 @@ function englishError(message, key, values) {
 function render() {
   let error = "";
   try {
-    g = autoFit.checked ? forStock(k, values, material) : make(k, values);
+    const eligible = autoFit.checked && ["soma", "cuaderno"].includes(k);
+    $("#mixedControls").hidden = !eligible;
+    mixed.checked = eligible && (mixedChoice ?? material.stock === 5);
+    $("#insideRow").hidden = !mixed.checked;
+    $("#innerStock").disabled = !mixed.checked;
+    g = autoFit.checked
+      ? forStock(k, values, {
+          ...material,
+          innerStock: mixed.checked ? material.innerStock : undefined,
+        })
+      : make(k, values);
   } catch (e) {
     if (!(e instanceof RangeError)) throw e;
     g = null;
-    error = es ? e.message : englishError(e.message, k, values);
+    error =
+      mixed.checked &&
+      !(material.innerStock >= 0.01 && material.innerStock <= material.stock)
+        ? tr(
+            "El grosor interior debe estar entre 0,01 mm y el exterior.",
+            "Inner thickness must be between 0.01 mm and the outer thickness.",
+          )
+        : es
+          ? e.message
+          : englishError(e.message, k, values);
   }
   if (
     autoFit.checked &&
@@ -544,6 +585,11 @@ function saveLink(select) {
   if (drawing !== g) p.set("pieza", String(Number(select.value) + 1));
   values.forEach((v, i) => p.set("m" + i, v));
   if (active) p.set("vista", "3d");
+  if (!$("#mixedControls").hidden) {
+    if (mixedChoice !== undefined || mixed.checked)
+      p.set("mixto", mixed.checked ? "1" : "0");
+    if (mixed.checked) p.set("interior", material.innerStock);
+  }
   if (Number.isFinite(material.stock)) p.set("grosor", material.stock);
   if (Number.isFinite(material.tolerance)) p.set("reserva", material.tolerance);
   const other = new URLSearchParams(p);

@@ -23,7 +23,7 @@ export function svg(g, preview = false) {
   let { x, y, width: w, height: h } = g,
     m = preview ? 8 : 1;
   let points = (p) => p.map(([x, y]) => mm(x) + "," + mm(y)).join(" ");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${mm(w + 2 * m)}mm" height="${mm(h + 2 * m)}mm" viewBox="${mm(x - m)} ${mm(y - m)} ${mm(w + 2 * m)} ${mm(h + 2 * m)}"><metadata>${license}</metadata>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${mm(w + 2 * m)}mm" height="${mm(h + 2 * m)}mm" viewBox="${mm(x - m)} ${mm(y - m)} ${mm(w + 2 * m)} ${mm(h + 2 * m)}"><metadata>${license}</metadata>${g.stockLabel ? "<desc>" + g.stockLabel + "</desc>" : ""}
  ${preview ? g.faces.map((p) => '<polygon fill="#e1e9ff" points="' + points(p) + '"/>').join("") : ""}
  ${groups
    .map(
@@ -50,6 +50,7 @@ export function dxf(g) {
   const data = [
     999,
     license,
+    ...(g.stockLabel ? [999, g.stockLabel] : []),
     0,
     "SECTION",
     2,
@@ -106,6 +107,10 @@ export function dxf(g) {
   return data.concat(0, "ENDSEC", 0, "EOF", "").join("\r\n");
 }
 export function sheet(g, type) {
+  if (g.splitStock && type !== "Mosaico A4") {
+    const sizes = g.parts.map((p) => sheet(p, type));
+    return sizes.every(Boolean) ? sizes : null;
+  }
   let w = g.width + 14,
     h = g.height + 14;
   if (type === "Mosaico A4") {
@@ -145,6 +150,13 @@ export async function pdf(model, size) {
   const draw = (g, [w, h], tile) => {
     const page = doc.addPage([w * u, h * u]);
     doc.setSubject(license);
+    const label = g.stockLabel ?? model.stockLabel;
+    if (label)
+      page.drawText(label, {
+        x: 7 * u,
+        y: (h - 5) * u,
+        size: Math.min(8, ((w - 14) * u) / (label.length * 0.65)),
+      });
     if (tile) {
       const [col, row] = tile;
       page.drawText(

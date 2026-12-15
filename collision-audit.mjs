@@ -9,7 +9,9 @@ import { contacts } from "./folding/contact.js";
 const stock = Number(process.argv[2] ?? 0.3);
 if (!(stock >= 0.01 && stock <= 5)) throw Error("Expected stock in mm");
 const auto = process.argv.includes("--auto");
-const selected = process.argv.slice(3).filter((k) => k !== "--auto");
+const selected = process.argv
+  .slice(3)
+  .filter((k) => k !== "--auto" && k !== "--mixed");
 let tested = 0,
   stopped = 0,
   failures = 0;
@@ -18,7 +20,16 @@ for (const [k, [, v]] of Object.entries(models)) {
   const m = model3d(
     k,
     v,
-    auto ? forStock(k, v, { stock, tolerance: 0.1 }) : make(k, v),
+    auto
+      ? forStock(k, v, {
+          stock,
+          tolerance: 0.1,
+          innerStock:
+            process.argv.includes("--mixed") && ["soma", "cuaderno"].includes(k)
+              ? Math.min(0.3, stock)
+              : undefined,
+        })
+      : make(k, v),
   );
   const report = inspect(m, stock, 0.1);
   const max = Math.round(report.limit * 100);

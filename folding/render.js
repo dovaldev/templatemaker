@@ -130,7 +130,7 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv, mixer) {
   const light = V(-0.35, -0.52, 0.8).normalize();
   for (const [
     index,
-    { points, holes, style, part, outline },
+    { points, holes, style, part, outline, gauge },
   ] of faces.entries()) {
     let coords = uv?.[index];
     const normal = V();
@@ -185,7 +185,7 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv, mixer) {
           (1 - style * 0.045),
       ),
       edge = color(0.46);
-    const delta = mul(normal, stock / 2);
+    const delta = mul(normal, (gauge ?? stock) / 2);
     const top = all.map((p) => screen(sum(p, delta))),
       bottom = all.map((p) => screen(sub(p, delta)));
     for (let j = 0; j < indices.length; j += 3) {

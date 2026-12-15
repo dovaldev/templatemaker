@@ -23,6 +23,7 @@ export function model3d(k, values, g, selected = -1) {
   });
   let offsets;
   function draw(t, explode = 0, stock = 0, includeTabs = false) {
+    const inner = stock ? (g.adjustment?.innerStock ?? stock) : 0;
     const popup = k === "popup" && selected < 0 && !explode;
     const spin = k === "carrusel" && selected < 0;
     const phase = popup
@@ -59,7 +60,7 @@ export function model3d(k, values, g, selected = -1) {
         .sub(center.applyQuaternion(q));
       if (stock && k === "mochila" && i === 1) offset.y += (0.5 - stock) * fold;
       if (stock && k === "cuaderno" && (i === 3 || i === 4))
-        offset.x += (2 * stock - 0.6) * (i === 3 ? 1 : -1) * fold;
+        offset.x += ((stock + 3 * inner) / 2 - 0.6) * (i === 3 ? 1 : -1) * fold;
       if (stock && k === "popup" && i === 2) offset.y += (stock - 0.4) * fold;
       if (stock && k === "maleta" && i >= 3) offset.z += (stock - 0.35) * fold;
       if (stock && k === "adviento") {
@@ -216,7 +217,14 @@ export function model3d(k, values, g, selected = -1) {
         }
     }
     if (includeTabs && !groups[0]?.some((f) => f.glue)) {
-      for (const f of foldedTabs(groups.flat(), parts, t, stock, selected, k))
+      for (const f of foldedTabs(
+        groups.flat(),
+        parts,
+        t,
+        k === "soma" ? (stock + inner) / 2 : inner,
+        selected,
+        k,
+      ))
         groups[f.part].push(f);
     }
     if (multi) register(groups, k, travel, stock, wrap);
@@ -232,6 +240,9 @@ export function model3d(k, values, g, selected = -1) {
       });
     }
     const fs = groups.flat();
+    if (inner !== stock)
+      for (const f of fs)
+        if (f.glue || (k === "cuaderno" && f.part !== 0)) f.gauge = inner;
     return includeTabs
       ? [...fs.filter((f) => !f.glue), ...fs.filter((f) => f.glue)]
       : fs;

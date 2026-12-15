@@ -66,6 +66,9 @@ export function register(groups, k, t, stock, wrap) {
 export function hingeTime(k, j, t) {
   let phase;
   switch (k) {
+    // Start adjacent hinges at slightly different rates to clear flat corners.
+    case "soma":
+      return t + Math.min(t, Math.max(0, 0.2 - t)) * (j % 5) * 0.04;
     case "funda":
     case "farol":
     case "trapecio":
