@@ -21,7 +21,13 @@ try {
       pliega + "?modelo=elipse&lang=" + lang + "&sample=meadow&x=3",
       { waitUntil: "domcontentloaded" },
     );
+    await page.waitForSelector("#expand:enabled");
     await page.click("#copyCredit");
+    await page
+      .getByText(lang === "es" ? "Crédito copiado" : "Credit copied", {
+        exact: true,
+      })
+      .waitFor();
     const text = await page.evaluate(() => navigator.clipboard.readText());
     assert.equal(
       text,
