@@ -7,6 +7,10 @@ export function allowance(k, faces, wrap) {
   const shifts = faces.map(() => V());
   if (["sobre", "bolsillo", "album", "multicapa", "soma"].includes(k))
     return shifts;
+  if (k === "marco") {
+    if (shifts.length === 10) shifts[9].z = -1;
+    return shifts;
+  }
   if (k === "casita") {
     for (const i of [2, 3, 5, 6]) {
       const [a, b, c] = faces[i].points;

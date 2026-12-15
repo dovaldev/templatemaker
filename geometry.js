@@ -1,10 +1,11 @@
+import { withTabs } from "./glue.js";
 import { bounds as extent } from "./drawing.js";
 import { extra, generate, dimension } from "./catalog.js";
 export const models = {
   caja: [
     "Caja de regalo",
     [55, 35, 65],
-    "Pega la pestaña lateral por dentro. Dobla primero las solapas pequeñas y cierra las grandes con cinta.",
+    "Pega la pestaña lateral por dentro. Dobla primero las solapas pequeñas y pega las grandes sobre ellas en la base. Deja libre la tapa.",
   ],
   tapa: [
     "Caja con tapa",
@@ -44,7 +45,7 @@ export const models = {
   cono: [
     "Cono",
     [85, 105],
-    "Curva el papel y une los dos radios con cinta por el interior.",
+    "Curva el papel y pega la pestaña curvada sobre el otro borde recto.",
   ],
   cilindro: [
     "Cilindro",
@@ -73,6 +74,9 @@ export function labels(k) {
 }
 const seq = (n) => Array.from({ length: n }, (_, i) => i);
 export function make(k, v) {
+  return withTabs(k, v, net(k, v));
+}
+function net(k, v) {
   if (k === "tapa" && v.length === 3) v = [...v, v[2] * 0.65, 1];
   if (!Object.hasOwn(models, k) || v.length !== models[k][1].length)
     throw new RangeError("Revisa las medidas.");

@@ -124,7 +124,14 @@ export function sheet(g, type) {
   if (w > h) [a, b] = [b, a];
   if (!g.separate && w <= a && h <= b) return [a, b];
   if (g.parts?.[0]?.rig && g.parts.length > 1) {
-    const packed = packedSheets(g.parts, a, b);
+    // Group three numbered drawers above their sleeves on landscape sheets.
+    let parts = g.parts;
+    if (g.drawerPairs) {
+      parts = [];
+      for (let i = 0; i < g.parts.length; i += 6)
+        for (const j of [0, 2, 4, 1, 3, 5]) parts.push(g.parts[i + j]);
+    }
+    const packed = packedSheets(parts, a, b);
     if (packed) return packed;
   }
   if (g.parts?.every((p) => sheet(p, type)))

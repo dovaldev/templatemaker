@@ -18,7 +18,7 @@ export function register(groups, k, t, stock, wrap) {
         gema: [1, 0],
         marco: [1, 0],
         inserto: [1, 0],
-        paneles: [1, 2, 3, 4, 0, 5],
+        paneles: [0, 5, 1, 2, 3, 4],
         maleta: [1, 2, 0, 3, 4],
         mochila: [1, 0, 2, 3],
         cuaderno: [0, 1, 2, 3, 4, 5],
@@ -31,7 +31,7 @@ export function register(groups, k, t, stock, wrap) {
           k === "estrella3d"
             ? -i
             : k === "oblicuo"
-              ? [1, 2, 3, 4, 0, 5][i]
+              ? [0, 5, 1, 2, 3, 4][i]
               : wrap
                 ? [0, 1, 3, 2][i]
                 : (priority?.[i] ?? i),
@@ -39,7 +39,7 @@ export function register(groups, k, t, stock, wrap) {
     })
     .sort((a, b) => a.rank - b.rank);
   let z = 0;
-  const factor = 1 - ramp(t, 0.72, 1);
+  const factor = 1 - ramp(t, 0.72, k === "esfera" ? 0.86 : 1);
   for (const l of levels) {
     l.shift = z - l.low;
     z += l.high - l.low + Math.max(3, stock + 1) * ramp(t, 0, 0.1);
@@ -47,6 +47,13 @@ export function register(groups, k, t, stock, wrap) {
   const center = levels.reduce((s, l) => s + l.shift, 0) / levels.length;
   for (const l of levels) {
     const delta = V(0, 0, (l.shift - center) * factor);
+    if (k === "esfera") {
+      const a = (2 * Math.PI * l.rank) / groups.length;
+      const spread =
+        (l.high - l.low) * ramp(t, 0.56, 0.72) * (1 - ramp(t, 0.86, 1));
+      delta.x = Math.sin(a) * spread;
+      delta.y = -Math.cos(a) * spread;
+    }
     if (k === "oblicuo" && t > 0.6) {
       const edge = groups[2][0].points[3].clone().sub(groups[2][0].points[0]);
       if (Math.abs(edge.z) > 1e-6)

@@ -1,3 +1,4 @@
+import { foldedTabs } from "./tabs.js";
 import { allowance } from "./layers.js";
 import { register } from "./sequence.js";
 import { X, v, sub, sum, avg, pose, mapFace } from "./math.js";
@@ -10,11 +11,17 @@ export function model3d(k, values, g, selected = -1) {
   const plans = parts.map((p, i) => {
     const start = v(g.faces[at][0]).sub(v(p.faces[0][0]));
     at += p.faces.length;
+    if (p.glue?.length)
+      p = {
+        ...p,
+        extension: p.faces.at(-1),
+        faces: p.faces.slice(0, -p.glue.length),
+      };
     const plan = special(k, values, i, p, parts) || prepare(k, values, i, p);
     return { ...plan, p, start, i };
   });
   let offsets;
-  function draw(t, explode = 0, stock = 0) {
+  function draw(t, explode = 0, stock = 0, includeTabs = false) {
     const popup = k === "popup" && selected < 0 && !explode;
     const spin = k === "carrusel" && selected < 0;
     const phase = popup
@@ -50,6 +57,8 @@ export function model3d(k, values, g, selected = -1) {
         .lerp(finish, fold)
         .sub(center.applyQuaternion(q));
       if (stock && k === "mochila" && i === 1) offset.y += (0.5 - stock) * fold;
+      if (stock && k === "cuaderno" && (i === 3 || i === 4))
+        offset.x += (2 * stock - 0.6) * (i === 3 ? 1 : -1) * fold;
       if (stock && k === "popup" && i === 2) offset.y += (stock - 0.4) * fold;
       if (stock && k === "maleta" && i >= 3) offset.z += (stock - 0.35) * fold;
       if (stock && k === "adviento") {
@@ -93,7 +102,7 @@ export function model3d(k, values, g, selected = -1) {
         const distance = Math.min(1, lift * (1 + (i % 12) / 14));
         offset.y -= values[1] * 1.12 * (distance - lift);
       }
-      return draw(fold, stock).map((f, j) => {
+      return draw(fold, stock, includeTabs).map((f, j) => {
         const layer =
           k === "album"
             ? j
@@ -157,6 +166,7 @@ export function model3d(k, values, g, selected = -1) {
         );
       for (const group of groups)
         for (const f of group) {
+          if (f.glue) continue;
           const id = index++;
           let delta = offsets[id];
           if (k === "casita" && [3, 6, 15].includes(id)) {
@@ -193,6 +203,10 @@ export function model3d(k, values, g, selected = -1) {
               p.addScaledVector(delta, gauge);
         }
     }
+    if (includeTabs && !groups[0]?.some((f) => f.glue)) {
+      for (const f of foldedTabs(groups.flat(), parts, t, stock, selected, k))
+        groups[f.part].push(f);
+    }
     if (multi) register(groups, k, travel, stock, wrap);
     if (!staged && explode > 0 && selected < 0 && groups.length > 1) {
       const centers = groups.map((group) =>
@@ -205,7 +219,19 @@ export function model3d(k, values, g, selected = -1) {
           for (const p of [...f.points, ...f.holes.flat()]) p.add(delta);
       });
     }
-    return groups.flat();
+    const fs = groups.flat();
+    return includeTabs
+      ? [...fs.filter((f) => !f.glue), ...fs.filter((f) => f.glue)]
+      : fs;
   }
-  return { plans, draw, k, values, g };
+  function assembly(t, explode = 0, stock = 0) {
+    return draw(t, explode, stock, true);
+  }
+  return {
+    plans,
+    draw: parts.some((p) => p.glue?.length) ? assembly : draw,
+    k,
+    values,
+    g,
+  };
 }

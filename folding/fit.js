@@ -321,6 +321,21 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       : model.plans.length > 1
         ? 0.36
         : 0.5;
+    if (conflicts.some(({ a, b }) => final[a].glue || final[b].glue)) {
+      // Thick tabs can collide well before the usual insertion stage.
+      // Stop at the last clear slider position, including along the reverse path.
+      let lastClear = 0;
+      for (let i = 1; i <= Math.round(limit * 100); i++) {
+        const frame = model.draw(i / 100, 0, stock);
+        const hits = contacts(frame, stock);
+        if (hits.every((c) => c.kind === "skin")) lastClear = i;
+        if (hits.some((c) => c.kind === "cross")) {
+          limit = lastClear / 100;
+          break;
+        }
+      }
+      limit = Math.min(limit, lastClear / 100);
+    }
     if (conflicts.length) {
       const { a, b } = conflicts[0],
         x = final[a].part + 1,
@@ -350,6 +365,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
 
 // Exclude glue tabs. Open containers have one free edge per side.
 export function closure(k, values, faces) {
+  faces = faces.filter((f) => !f.glue);
   const group = (i) => faces.filter((f) => f.part === i);
   const surface = (fs, expected = 0) => ({ ...seams(fs), expected });
   // Count open boundaries per part. Matching edges on two separate parts

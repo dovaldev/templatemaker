@@ -64,10 +64,21 @@ function overlap(a, b, stock) {
     );
   }
   if (!axis(a.normal) || !axis(b.normal)) return;
+  const parallel = Math.abs(a.normal.dot(b.normal)) > 1 - 1e-10;
+  let area = true;
   for (const t of [a, b])
-    for (let i = 0; i < 3; i++)
-      if (!axis(V().crossVectors(t.normal, t.edges[i]))) return;
-  if (Math.abs(a.normal.dot(b.normal)) > 1 - 1e-10) return "layers";
+    for (let i = 0; i < 3; i++) {
+      const n = V().crossVectors(t.normal, t.edges[i]);
+      if (!axis(n)) return;
+      if (parallel) {
+        const [l, h] = interval(a, n),
+          [r, s] = interval(b, n);
+        if (Math.min(h - r, s - l) <= eps) area = false;
+      }
+    }
+  // Two almost coplanar facets meeting only at a score or mesh edge
+  // can touch through the thickness without sharing any projected area.
+  if (parallel && area) return "layers";
   for (const e of a.edges)
     for (const d of b.edges) if (!axis(V().crossVectors(e, d))) return;
   return through ? "cross" : "skin";

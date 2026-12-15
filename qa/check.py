@@ -11,8 +11,15 @@ def check(g):
     faces = [Polygon(p) for p in g["faces"]]
     if not all(p.is_valid and p.area > 1e-8 for p in faces):
         raise ValueError("Invalid face")
-    if sum(f.area for f in faces) - unary_union(faces).area > 1e-5:
-        raise ValueError("Overlapping panels")
+    # Check actual pairs. Dissolving a whole net can drop a thin panel
+    # when a tab root lies on a long sloping edge at floating precision.
+    row, col = STRtree(faces).query(faces)
+    overlap = 0.0
+    for a, b in zip(row, col):
+        if a < b:
+            overlap += faces[a].intersection(faces[b]).area
+            if overlap > 1e-5:
+                raise ValueError(f"Overlapping panels {a}, {b}")
 
     def segments(group):
         return [LineString([(round(x, 6), round(y, 6)) for x, y in edge])
@@ -41,6 +48,6 @@ for row in sys.stdin:
         raise
     total += 1
     seen.add(case["k"])
-if len(seen) != 62:
+if len(seen) != 79:
     raise ValueError("Incomplete catalogue")
 print(total, "validated cases across", len(seen), "models")

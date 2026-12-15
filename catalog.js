@@ -10,7 +10,7 @@ const add = (k, title, fields, defaults, guide) =>
   (extra[k] = [title, defaults, guide, fields.split("|")]);
 const wh = "Ancho|Fondo|Alto",
   cover = "|Alto tapa|Holgura",
-  tape = "Une las aristas con cinta por dentro.";
+  tabs = "Pega las pestañas por dentro de las caras contiguas.";
 const rim =
   "Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa.";
 add(
@@ -74,14 +74,14 @@ add(
   "Bandeja encajable",
   wh + "|Apertura °",
   [85, 55, 25, 9],
-  "Levanta las cuatro paredes inclinadas y une los cantos con cinta. Usa la misma inclinación para apilar varias bandejas.",
+  "Levanta las cuatro paredes inclinadas y pega las pestañas de las esquinas por dentro. Usa la misma inclinación para apilar varias bandejas.",
 );
 add(
   "trapecio",
   "Caja trapezoidal",
   wh + "|Ancho superior|Fondo superior",
   [50, 35, 32, 68, 48],
-  "Une con cinta los cantos inclinados, pliega la tapa ancha sobre la boca e introduce la lengüeta.",
+  "Pega las pestañas interiores de los cantos inclinados, pliega la tapa ancha sobre la boca e introduce la lengüeta.",
 );
 add(
   "paneles",
@@ -109,14 +109,14 @@ add(
   "Bandeja acomodadora",
   wh + "|Ancho hueco|Fondo hueco|Profundidad|Muesca",
   [110, 75, 18, 69, 44, 12, 16],
-  "Dobla los cuatro costados hacia abajo. Levanta los laterales del fondo suelto y fíjalos bajo la ventana con cinta. Alinea los huecos con las dos muescas para poder sacar el objeto.",
+  "Dobla los costados hacia abajo y el hueco hacia arriba. Pega las cuatro esquinas de cada pieza. Dobla las dos pestañas largas hacia fuera y pégalas bajo la ventana. Alinea los huecos con las dos muescas para poder sacar el objeto.",
 );
 add(
   "marco",
   "Marco de fotos",
   wh + "|Borde",
   [110, 80, 12, 15],
-  "Vacía la ventana y pliega los cantos. Coloca la foto en la trasera suelta y fíjala con las pestañas, dejando un lado accesible.",
+  "Vacía la ventana y pega las cuatro pestañas de las esquinas por dentro. Pliega los bordes biselados. Coloca la foto en la trasera suelta y fíjala con las pestañas, dejando un lado accesible.",
 );
 add(
   "cesta",
@@ -152,7 +152,9 @@ for (const [id, name, v] of [
     wh + cover + (id === "huevo" ? "|Asimetría %" : ""),
     v,
     rim +
-      (id === "corazon" ? " Empieza en la hendidura y dobla en la punta." : ""),
+      (id === "corazon"
+        ? " Alinea los pliegues con la hendidura y la punta."
+        : ""),
   );
 add(
   "rombo",
@@ -195,14 +197,14 @@ add(
   "Caja piramidal",
   wh,
   [58, 45, 54],
-  "Cierra el abanico con cinta. Abate el rectángulo como base y encaja la lengüeta en la cara opuesta para poder abrirlo.",
+  "Cierra el abanico con la pestaña lateral. Abate el rectángulo como base y encaja la lengüeta en la cara opuesta para poder abrirlo.",
 );
 add(
   "piramideN",
   "Pirámide poligonal",
   "Diámetro|Alto|Lados",
   [66, 48, 7],
-  "Reúne las caras por el vértice, cierra el abanico y abate la base. " + tape,
+  "Reúne las caras por el vértice, cierra el abanico y abate la base. " + tabs,
 );
 add(
   "gema",
@@ -210,49 +212,49 @@ add(
   "Diámetro|Alto|Lados",
   [62, 74, 6],
   "Forma dos pirámides idénticas y une sus bocas, alineando los vértices. " +
-    tape,
+    tabs,
 );
 add(
   "tronco",
   "Cono truncado",
   "Diámetro inferior|Diámetro superior|Alto",
   [74, 36, 76],
-  "Enrolla el sector y une sus extremos rectos con cinta. Para una punta cerrada elige Cono.",
+  "Enrolla el sector y pega la pestaña curva sobre el otro borde recto. Para una punta cerrada elige Cono.",
 );
 add(
   "inglete",
   "Tubo a inglete",
   "Diámetro|Largo|Corte inicial °|Corte final °|Giro °",
   [48, 78, 32, 18, 65],
-  "Curva la tira y junta los extremos rectos. El giro desplaza la segunda inclinación alrededor del eje.",
+  "Curva la tira y pega la pestaña sobre el otro extremo recto. El giro desplaza la segunda inclinación alrededor del eje.",
 );
 add(
   "conoSesgado",
   "Cono a inglete",
   "Diámetro inferior|Diámetro superior|Alto|Corte inicial °|Corte final °|Giro °",
   [70, 32, 66, 12, -16, 45],
-  "Une las generatrices rectas con cinta. Los diámetros se miden antes de inclinar los dos planos.",
+  "Curva la pestaña y pégala sobre el otro borde recto. Los diámetros se miden antes de inclinar los dos planos.",
 );
 add(
   "esfera",
   "Esfera por gajos",
   "Diámetro|Gajos|Tramos",
   [65, 8, 12],
-  "Dobla ligeramente por las latitudes y pega los gajos consecutivos con cinta interior de polo a polo. Es una aproximación facetada.",
+  "Dobla ligeramente por las latitudes y pega las pestañas bajo el gajo siguiente, desde el ecuador hacia los polos. Es una aproximación facetada.",
 );
 add(
   "estrella3d",
   "Estrella con relieve",
   "Diámetro exterior|Diámetro interior|Relieve total|Puntas",
   [95, 44, 35, 5],
-  "Pliega cada punta por la cresta. Une las aristas cortas hasta formar dos estrellas y junta sus perímetros con cinta.",
+  "Pliega cada punta por la cresta. Pega las pestañas cortas hasta formar dos estrellas y une sus perímetros con las pestañas restantes.",
 );
 add(
   "oblicuo",
   "Paralelepípedo",
   "Arista A|Arista B|Arista C|Ángulo AB °|Ángulo AC °|Ángulo BC °",
   [42, 31, 55, 75, 78, 85],
-  "Cada pareja forma caras opuestas AB, AC y BC. Reúne en un vértice los tres ángulos indicados y cierra las caras restantes con cinta.",
+  "Cada pareja forma caras opuestas AB, AC y BC. Reúne en un vértice los tres ángulos indicados y pega las pestañas bajo las caras restantes.",
 );
 for (const [id, name, w] of [
   ["cubo", "Cubo", 40],
@@ -270,7 +272,7 @@ for (const [id, name, w] of [
     (id === "soma"
       ? "Monta los siete policubos y combínalos en un cubo 3 × 3 × 3. Invierte los pliegues naranjas. "
       : "Pliega todas las caras hacia dentro. ") +
-      "Une con cinta cada par de bordes con el mismo número dentro de su pieza.",
+      "Une cada par de bordes del mismo número con su pestaña por dentro de la pieza.",
   );
 }
 Object.assign(extra, stationery);

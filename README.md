@@ -1,6 +1,6 @@
 # Pliega
 
-[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.4.0/Pliega-US-Letter-CC0.zip)
+[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/Pliega-US-Letter-CC0.zip)
 
 In the 3D view, open **Paper Craft Studio**. Load up to 12 local papers, select a panel or the whole model, then choose a swatch. Use the side selector to decorate the two sides independently. Curved panels are grouped by surface. Mix papers, undo changes or add a repeating color and text pattern. Studio changes are preview-only and are cleared on reload.
 
@@ -10,11 +10,17 @@ Only the built-in pattern and its settings can travel in a link. Local images ar
 
 Run `node units.mjs` with the preview server running to check physical units, paper sizes, language switching, and sample links. To generate the English download, run `node us-catalog.mjs ../letter-templates` with a new output directory.
 
+### Glue tabs and assembly checks
+
+At the default measurements, 29 designs now have 534 additional glue tabs in their cut files and animated previews. To see the flat pattern, [open the cube](https://templatemaker.dovaldev.com/?modelo=cubo&vista=3d) and choose **Unfold**. Glue the tabs to the matching faces. Leave moving parts free and follow the individual instructions for slots, ribbon or stitching.
+
+Run `node qa/tab-audit.mjs` for the [joining method of each design](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/tab-audit.csv). The new tab count excludes existing tabs. Run `node collision-audit.mjs 0.3` to repeat the slider check at 0.3 mm. The [full report](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/assembly-audit.csv) lists every tested thickness, the last allowed position, transverse crossings, temporary parallel overlaps and surface contacts. Stopped assemblies did not reach closure. These are sampled simulations. Test a print at actual size before cutting a batch.
+
 ## Español
 
 [Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 79 plantillas en SVG, PDF y DXF](plantillas/)
 
-[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.4.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
+[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.5.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad, el papel y la pieza seleccionada. No necesitas una cuenta.
 

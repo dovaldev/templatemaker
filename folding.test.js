@@ -105,9 +105,9 @@ test("El correo no rebasa los cantos", () => {
 test("Soma cerrado por pieza y esfera con coordenadas en el límite del redondeo", () => {
   const soma = model("soma").draw(1);
   for (let i = 0; i < 7; i++)
-    assert.equal(seams(soma.filter((f) => f.part === i)).open, 0);
+    assert.equal(seams(soma.filter((f) => !f.glue && f.part === i)).open, 0);
   const sphere = model("esfera", [164.577, 25, 20]);
-  assert.equal(seams(sphere.draw(1)).open, 0);
+  assert.equal(seams(sphere.draw(1).filter((f) => !f.glue)).open, 0);
   const box = model("cubo").draw(1);
   box[0].points[0].x += 0.001;
   assert.ok(closure("cubo", [], box).open > 0);

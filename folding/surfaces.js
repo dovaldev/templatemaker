@@ -138,7 +138,7 @@ function roundTube(k, [w, h], p) {
   const len = Math.PI * w;
   return {
     target: pose(V(0, -w / 2, h), X, down),
-    draw(t, stock = 0) {
+    draw(t, stock = 0, tabs = false) {
       const at = (x, y) => {
         const a = (x * t * turn) / len;
         return t
@@ -147,9 +147,12 @@ function roundTube(k, [w, h], p) {
       };
       if (k === "inglete") {
         const f = p.faces[0];
-        return seq(240, (i) =>
+        const body = seq(240, (i) =>
           quad(...[i, i + 1, 480 - i, 481 - i].map((j) => at(...f[j]))),
         );
+        return tabs
+          ? body.concat(rollTab(p, ([x, y]) => at(x, y), stock * t))
+          : body;
       }
       return [
         ...steps(128, (a, b) =>
@@ -178,6 +181,36 @@ function roundTube(k, [w, h], p) {
     },
   };
 }
+// Develop the extension on the same curved surface as the sheet. Two
+// opposite points must move with the slant radius, even near a cone tip.
+function rollTab(p, at, gauge) {
+  if (!p.extension) return [];
+  const tab = p.glue[0],
+    [a, b, c, d] = p.extension.map(v);
+  function point(side, f) {
+    const root = a.clone().lerp(d, side),
+      tip = b.clone().lerp(c, side);
+    const pos = (u, w) =>
+      at(a.clone().lerp(d, u).lerp(b.clone().lerp(c, u), w).toArray());
+    const q = at(root.lerp(tip, f).toArray());
+    const n = sub(pos(side + 0.0001, f), q)
+      .cross(sub(pos(side, f + 0.0001), q))
+      .normalize();
+    return q.addScaledVector(n, tab.sign * gauge);
+  }
+  return steps(10, (l, r) =>
+    steps(12, (u, w) => ({
+      ...panel(
+        [point(l, u), point(l, w), point(r, w), point(r, u)],
+        [],
+        2,
+        false,
+      ),
+      tab,
+      glue: true,
+    })),
+  ).flat();
+}
 // Roll a sector by reducing the opening of its supporting cone. Slant
 // distances and arc lengths are preserved throughout the motion.
 function cone(k, [w, d, h], p) {
@@ -190,7 +223,7 @@ function cone(k, [w, d, h], p) {
   const target = pose();
   return {
     target,
-    draw(t) {
+    draw(t, stock = 0, tabs = false) {
       const opening = Math.cos(t * Math.acos(ratio));
       const at = ([x, y]) => {
         if (!t) return V(x, y);
@@ -218,11 +251,12 @@ function cone(k, [w, d, h], p) {
             );
       };
       const pts = points.map(at);
-      return seq(360, (i) =>
+      const body = seq(360, (i) =>
         pointed
           ? panel([pts[0], pts[i + 1], pts[i + 2]], [], 0, false)
           : quad(pts[i], pts[i + 1], pts[720 - i], pts[721 - i]),
       );
+      return tabs ? body.concat(rollTab(p, at, stock * t)) : body;
     },
   };
 }

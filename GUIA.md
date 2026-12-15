@@ -8,7 +8,7 @@ Archivo `caja` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=ca
 
 Ancho 55 mm · Fondo 35 mm · Alto 65 mm
 
-Pega la pestaña lateral por dentro. Dobla primero las solapas pequeñas y cierra las grandes con cinta.
+Pega la pestaña lateral por dentro. Dobla primero las solapas pequeñas y pega las grandes sobre ellas en la base. Deja libre la tapa.
 
 ## Caja con tapa
 
@@ -72,7 +72,7 @@ Archivo `cono` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=co
 
 Diámetro 85 mm · Alto 105 mm
 
-Curva el papel y une los dos radios con cinta por el interior.
+Curva el papel y pega la pestaña curvada sobre el otro borde recto.
 
 ## Cilindro
 
@@ -168,7 +168,7 @@ Archivo `encajable` · [Editar medidas](https://templatemaker.dovaldev.com/?mode
 
 Ancho 85 mm · Fondo 55 mm · Alto 25 mm · Apertura ° 9
 
-Levanta las cuatro paredes inclinadas y une los cantos con cinta. Usa la misma inclinación para apilar varias bandejas.
+Levanta las cuatro paredes inclinadas y pega las pestañas de las esquinas por dentro. Usa la misma inclinación para apilar varias bandejas.
 
 ## Caja trapezoidal
 
@@ -176,7 +176,7 @@ Archivo `trapecio` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Ancho 50 mm · Fondo 35 mm · Alto 32 mm · Ancho superior 68 mm · Fondo superior 48 mm
 
-Une con cinta los cantos inclinados, pliega la tapa ancha sobre la boca e introduce la lengüeta.
+Pega las pestañas interiores de los cantos inclinados, pliega la tapa ancha sobre la boca e introduce la lengüeta.
 
 ## Caja de seis hojas
 
@@ -208,7 +208,7 @@ Archivo `inserto` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo
 
 Ancho 110 mm · Fondo 75 mm · Alto 18 mm · Ancho hueco 69 mm · Fondo hueco 44 mm · Profundidad 12 mm · Muesca 16 mm
 
-Dobla los cuatro costados hacia abajo. Levanta los laterales del fondo suelto y fíjalos bajo la ventana con cinta. Alinea los huecos con las dos muescas para poder sacar el objeto.
+Dobla los costados hacia abajo y el hueco hacia arriba. Pega las cuatro esquinas de cada pieza. Dobla las dos pestañas largas hacia fuera y pégalas bajo la ventana. Alinea los huecos con las dos muescas para poder sacar el objeto.
 
 ## Marco de fotos
 
@@ -216,7 +216,7 @@ Archivo `marco` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=m
 
 Ancho 110 mm · Fondo 80 mm · Alto 12 mm · Borde 15 mm
 
-Vacía la ventana y pliega los cantos. Coloca la foto en la trasera suelta y fíjala con las pestañas, dejando un lado accesible.
+Vacía la ventana y pega las cuatro pestañas de las esquinas por dentro. Pliega los bordes biselados. Coloca la foto en la trasera suelta y fíjala con las pestañas, dejando un lado accesible.
 
 ## Cesta con tira
 
@@ -264,7 +264,7 @@ Archivo `corazon` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo
 
 Ancho 62 mm · Fondo 54 mm · Alto 23 mm · Alto tapa 12 mm · Holgura 1.5 mm
 
-Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa. Empieza en la hendidura y dobla en la punta.
+Cierra cada banda por la pestaña corta y pega sus dientes bajo la base correspondiente. La pareja de mayor perímetro forma la tapa. Alinea los pliegues con la hendidura y la punta.
 
 ## Caja con forma de huevo
 
@@ -336,7 +336,7 @@ Archivo `piramideRect` · [Editar medidas](https://templatemaker.dovaldev.com/?m
 
 Ancho 58 mm · Fondo 45 mm · Alto 54 mm
 
-Cierra el abanico con cinta. Abate el rectángulo como base y encaja la lengüeta en la cara opuesta para poder abrirlo.
+Cierra el abanico con la pestaña lateral. Abate el rectángulo como base y encaja la lengüeta en la cara opuesta para poder abrirlo.
 
 ## Pirámide poligonal
 
@@ -344,7 +344,7 @@ Archivo `piramideN` · [Editar medidas](https://templatemaker.dovaldev.com/?mode
 
 Diámetro 66 mm · Alto 48 mm · Lados 7
 
-Reúne las caras por el vértice, cierra el abanico y abate la base. Une las aristas con cinta por dentro.
+Reúne las caras por el vértice, cierra el abanico y abate la base. Pega las pestañas por dentro de las caras contiguas.
 
 ## Gema
 
@@ -352,7 +352,7 @@ Archivo `gema` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=ge
 
 Diámetro 62 mm · Alto 74 mm · Lados 6
 
-Forma dos pirámides idénticas y une sus bocas, alineando los vértices. Une las aristas con cinta por dentro.
+Forma dos pirámides idénticas y une sus bocas, alineando los vértices. Pega las pestañas por dentro de las caras contiguas.
 
 ## Cono truncado
 
@@ -360,7 +360,7 @@ Archivo `tronco` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=
 
 Diámetro inferior 74 mm · Diámetro superior 36 mm · Alto 76 mm
 
-Enrolla el sector y une sus extremos rectos con cinta. Para una punta cerrada elige Cono.
+Enrolla el sector y pega la pestaña curva sobre el otro borde recto. Para una punta cerrada elige Cono.
 
 ## Tubo a inglete
 
@@ -368,7 +368,7 @@ Archivo `inglete` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo
 
 Diámetro 48 mm · Largo 78 mm · Corte inicial ° 32 · Corte final ° 18 · Giro ° 65
 
-Curva la tira y junta los extremos rectos. El giro desplaza la segunda inclinación alrededor del eje.
+Curva la tira y pega la pestaña sobre el otro extremo recto. El giro desplaza la segunda inclinación alrededor del eje.
 
 ## Cono a inglete
 
@@ -376,7 +376,7 @@ Archivo `conoSesgado` · [Editar medidas](https://templatemaker.dovaldev.com/?mo
 
 Diámetro inferior 70 mm · Diámetro superior 32 mm · Alto 66 mm · Corte inicial ° 12 · Corte final ° -16 · Giro ° 45
 
-Une las generatrices rectas con cinta. Los diámetros se miden antes de inclinar los dos planos.
+Curva la pestaña y pégala sobre el otro borde recto. Los diámetros se miden antes de inclinar los dos planos.
 
 ## Esfera por gajos
 
@@ -384,7 +384,7 @@ Archivo `esfera` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=
 
 Diámetro 65 mm · Gajos 8 · Tramos 12
 
-Dobla ligeramente por las latitudes y pega los gajos consecutivos con cinta interior de polo a polo. Es una aproximación facetada.
+Dobla ligeramente por las latitudes y pega las pestañas bajo el gajo siguiente, desde el ecuador hacia los polos. Es una aproximación facetada.
 
 ## Estrella con relieve
 
@@ -392,7 +392,7 @@ Archivo `estrella3d` · [Editar medidas](https://templatemaker.dovaldev.com/?mod
 
 Diámetro exterior 95 mm · Diámetro interior 44 mm · Relieve total 35 mm · Puntas 5
 
-Pliega cada punta por la cresta. Une las aristas cortas hasta formar dos estrellas y junta sus perímetros con cinta.
+Pliega cada punta por la cresta. Pega las pestañas cortas hasta formar dos estrellas y une sus perímetros con las pestañas restantes.
 
 ## Paralelepípedo
 
@@ -400,7 +400,7 @@ Archivo `oblicuo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo
 
 Arista A 42 mm · Arista B 31 mm · Arista C 55 mm · Ángulo AB ° 75 · Ángulo AC ° 78 · Ángulo BC ° 85
 
-Cada pareja forma caras opuestas AB, AC y BC. Reúne en un vértice los tres ángulos indicados y cierra las caras restantes con cinta.
+Cada pareja forma caras opuestas AB, AC y BC. Reúne en un vértice los tres ángulos indicados y pega las pestañas bajo las caras restantes.
 
 ## Cubo
 
@@ -408,7 +408,7 @@ Archivo `cubo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=cu
 
 Arista 40 mm
 
-Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+Pliega todas las caras hacia dentro. Une cada par de bordes del mismo número con su pestaña por dentro de la pieza.
 
 ## Tetraedro
 
@@ -416,7 +416,7 @@ Archivo `tetraedro` · [Editar medidas](https://templatemaker.dovaldev.com/?mode
 
 Arista 65 mm
 
-Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+Pliega todas las caras hacia dentro. Une cada par de bordes del mismo número con su pestaña por dentro de la pieza.
 
 ## Octaedro
 
@@ -424,7 +424,7 @@ Archivo `octaedro` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Arista 44 mm
 
-Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+Pliega todas las caras hacia dentro. Une cada par de bordes del mismo número con su pestaña por dentro de la pieza.
 
 ## Dodecaedro
 
@@ -432,7 +432,7 @@ Archivo `dodecaedro` · [Editar medidas](https://templatemaker.dovaldev.com/?mod
 
 Arista 22 mm
 
-Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+Pliega todas las caras hacia dentro. Une cada par de bordes del mismo número con su pestaña por dentro de la pieza.
 
 ## Icosaedro
 
@@ -440,7 +440,7 @@ Archivo `icosaedro` · [Editar medidas](https://templatemaker.dovaldev.com/?mode
 
 Arista 38 mm
 
-Pliega todas las caras hacia dentro. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+Pliega todas las caras hacia dentro. Une cada par de bordes del mismo número con su pestaña por dentro de la pieza.
 
 ## Cubo Soma
 
@@ -448,7 +448,7 @@ Archivo `soma` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=so
 
 Arista 12 mm
 
-Monta los siete policubos y combínalos en un cubo 3 × 3 × 3. Invierte los pliegues naranjas. Une con cinta cada par de bordes con el mismo número dentro de su pieza.
+Monta los siete policubos y combínalos en un cubo 3 × 3 × 3. Invierte los pliegues naranjas. Une cada par de bordes del mismo número con su pestaña por dentro de la pieza.
 
 ## Colgador de botella
 
@@ -544,7 +544,7 @@ Archivo `mochila` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo
 
 Ancho 52 mm · Fondo 28 mm · Alto 64 mm
 
-Levanta las cuatro paredes y une las esquinas con cinta interior. Abate la tapa y su solapa. Monta el bolsillo con la abertura hacia arriba, fíjalo al frente y pega los extremos de los dos tirantes detrás.
+Levanta las cuatro paredes y pega las pestañas interiores de las esquinas. Abate la tapa y su solapa. Monta el bolsillo con la abertura hacia arriba, fíjalo al frente y dobla hacia fuera las pestañas de los tirantes y pégalas detrás.
 
 ## Bolso de regalo
 
@@ -560,7 +560,7 @@ Archivo `maleta` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=
 
 Ancho 72 mm · Fondo 48 mm · Alto 20 mm · Holgura 1 mm
 
-Monta las dos bandejas con cinta interior. Encaja la mayor sobre la menor. Pega el asa al frontal y sujeta las dos correas al dorso. Pliega las correas sobre la tapa y fija sus extremos con puntos adhesivos.
+Pega las pestañas de las esquinas por dentro de ambas bandejas. Encaja la mayor sobre la menor. Abre las dos pestañas del asa y pégalas al frontal y sujeta las dos correas al dorso. Pliega las correas sobre la tapa y fija sus extremos con puntos adhesivos.
 
 ## Caja sorpresa de tres niveles
 
@@ -568,7 +568,7 @@ Archivo `multicapa` · [Editar medidas](https://templatemaker.dovaldev.com/?mode
 
 Lado 54 mm · Alto 48 mm · Alto tapa 15 mm · Holgura 1 mm
 
-Centra las tres cruces de mayor a menor y pega únicamente sus bases. Deja los lados libres. Une las esquinas de la tapa con cinta. Levanta los paneles desde dentro hacia fuera y coloca la tapa. Al quitarla, los niveles se abren.
+Centra las tres cruces de mayor a menor y pega únicamente sus bases. Deja los lados libres. Pega las pestañas interiores de la tapa. Levanta los paneles desde dentro hacia fuera y coloca la tapa. Al quitarla, los niveles se abren.
 
 ## Caja de pétalos
 
@@ -584,7 +584,7 @@ Archivo `mariposa` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Ancho 54 mm · Fondo 42 mm · Alto 30 mm
 
-Recorta las alas y perfora los ojales. Levanta y une las esquinas con cinta. Dobla las dos medias tapas hacia el centro y las alas hacia arriba por las líneas naranjas. Ata los ojales con un lazo.
+Recorta las alas y perfora los ojales. Levanta las paredes y pega las pestañas de las esquinas por dentro. Dobla las dos medias tapas hacia el centro y las alas hacia arriba por las líneas naranjas. Ata los ojales con un lazo.
 
 ## Calendario de Adviento
 
@@ -592,7 +592,7 @@ Archivo `adviento` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Ancho 28 mm · Fondo 34 mm · Alto 25 mm · Holgura 1 mm
 
-Cada pareja incluye un cajón y una funda. Numera los frentes del 1 al 24. Une las esquinas de cada cajón. Cierra cada funda con cinta exterior. Forma seis columnas de cuatro fundas con las aberturas al frente. Pega las fundas entre sí e introduce los cajones.
+Cada pareja incluye un cajón y una funda. Numera los frentes del 1 al 24. Pega las cuatro pestañas de cada cajón. Cierra cada funda con su pestaña interior. Forma seis columnas de cuatro fundas con las aberturas al frente. Pega las fundas entre sí e introduce los cajones.
 
 ## Envoltorio de caramelo
 
@@ -600,7 +600,7 @@ Archivo `caramelo` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Lado 23 mm · Largo 74 mm · Frontal 26 mm
 
-Cierra el tubo hexagonal con cinta interior. Pliega los seis segmentos de cada extremo hacia el centro, abre las puntas por las líneas naranjas y ata cada cuello con cinta. Para dulces ya envueltos.
+Pega la pestaña lateral dentro del tubo hexagonal. Pliega los seis segmentos de cada extremo hacia el centro, abre las puntas por las líneas naranjas y ata cada cuello con cinta. Para dulces ya envueltos.
 
 ## Tarjeta pop-up
 
@@ -616,7 +616,7 @@ Archivo `carrusel` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Diámetro 94 mm · Alto 62 mm · Tejado 27 mm
 
-Une los dos discos inferiores por el centro con un encuadernador de latón holgado. Cierra los cuatro postes cuadrados y fíjalos en los cuatro puntos cardinales del disco móvil, a un tercio del diámetro desde el centro. Coloca el techo, levanta sus ocho triángulos y une sus aristas. Gira a mano.
+Une los dos discos inferiores por el centro con un encuadernador de latón holgado. Pega la costura lateral de cada poste y abre hacia fuera las pestañas de ambos extremos. Pega las inferiores en los cuatro puntos cardinales del disco móvil, a un tercio del diámetro desde el centro. Pega el techo a las pestañas superiores, levanta los ocho triángulos y pega las pestañas por dentro. Gira a mano.
 
 ## Castillo con murallas
 
@@ -632,4 +632,4 @@ Archivo `cuaderno` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Ancho 76 mm · Alto 102 mm · Fondo 14 mm
 
-Dobla la cubierta por el lomo. Pliega los dos cuadernillos y cóselos por el centro a la cubierta con hilo. Pega los bolsillos por tres lados en las caras interiores. Rodea el diario con la banda y cierra su unión con cinta.
+Dobla la cubierta por el lomo. Pliega los dos cuadernillos y cóselos por el centro a la cubierta con hilo. Dobla las tres pestañas de cada bolsillo hacia atrás y pégalas en el interior de las tapas. Deja libre la abertura. Rodea el diario con la banda y pega su pestaña interior.

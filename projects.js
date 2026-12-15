@@ -15,8 +15,8 @@ define(
   "Backpack",
   [52, 28, 64],
   WHD,
-  "Levanta las cuatro paredes y une las esquinas con cinta interior. Abate la tapa y su solapa. Monta el bolsillo con la abertura hacia arriba, fíjalo al frente y pega los extremos de los dos tirantes detrás.",
-  "Raise the four walls and tape the corners inside. Fold the top and the short flap over the front. Assemble the open pocket, tape it to the front and attach both strap ends to the back.",
+  "Levanta las cuatro paredes y pega las pestañas interiores de las esquinas. Abate la tapa y su solapa. Monta el bolsillo con la abertura hacia arriba, fíjalo al frente y dobla hacia fuera las pestañas de los tirantes y pégalas detrás.",
+  "Raise the four walls and glue the corner tabs inside. Fold the top and the short flap over the front. Assemble the open pocket, glue it to the front and fold the strap tabs outward to glue them to the back.",
 );
 define(
   "bolso",
@@ -25,7 +25,7 @@ define(
   [64, 32, 49, 21],
   [...WHD, "Subida asa"],
   "Recorta las dos asas y los ojales centrales. Levanta los laterales, une las esquinas por dentro y pasa una cinta por los dos ojales para cerrar.",
-  "Cut out the handles and the two small eyelets. Raise the sides, tape the corners inside and thread ribbon through the eyelets to close.",
+  "Cut out the handles and the two small eyelets. Raise the sides, glue the corner tabs inside and thread ribbon through the eyelets to close.",
 );
 define(
   "maleta",
@@ -33,8 +33,8 @@ define(
   "Vintage suitcase",
   [72, 48, 20, 1],
   [...WHD, "Holgura"],
-  "Monta las dos bandejas con cinta interior. Encaja la mayor sobre la menor. Pega el asa al frontal y sujeta las dos correas al dorso. Pliega las correas sobre la tapa y fija sus extremos con puntos adhesivos.",
-  "Tape both trays inside. Fit the larger one over the smaller one. Attach the handle to the front. Secure the two straps at the back, fold them across the lid and fasten the ends with adhesive dots.",
+  "Pega las pestañas de las esquinas por dentro de ambas bandejas. Encaja la mayor sobre la menor. Abre las dos pestañas del asa y pégalas al frontal y sujeta las dos correas al dorso. Pliega las correas sobre la tapa y fija sus extremos con puntos adhesivos.",
+  "Glue the corner tabs inside both trays. Fit the larger one over the smaller one. Fold both handle tabs outward and glue them to the front. Secure the two straps at the back, fold them across the lid and fasten the ends with adhesive dots.",
 );
 define(
   "multicapa",
@@ -42,8 +42,8 @@ define(
   "Three-layer explosion box",
   [54, 48, 15, 1],
   ["Lado", "Alto", "Alto tapa", "Holgura"],
-  "Centra las tres cruces de mayor a menor y pega únicamente sus bases. Deja los lados libres. Une las esquinas de la tapa con cinta. Levanta los paneles desde dentro hacia fuera y coloca la tapa. Al quitarla, los niveles se abren.",
-  "Center the three crosses from largest to smallest. Glue only their bases. Tape the lid corners. Raise the loose panels starting with the smallest layer and slip on the lid. Lift it off to release the layers.",
+  "Centra las tres cruces de mayor a menor y pega únicamente sus bases. Deja los lados libres. Pega las pestañas interiores de la tapa. Levanta los paneles desde dentro hacia fuera y coloca la tapa. Al quitarla, los niveles se abren.",
+  "Center the three crosses from largest to smallest. Glue only their bases. Glue the lid corner tabs inside. Raise the loose panels starting with the smallest layer and slip on the lid. Lift it off to release the layers.",
 );
 define(
   "petalos",
@@ -60,8 +60,8 @@ define(
   "Butterfly box",
   [54, 42, 30],
   WHD,
-  "Recorta las alas y perfora los ojales. Levanta y une las esquinas con cinta. Dobla las dos medias tapas hacia el centro y las alas hacia arriba por las líneas naranjas. Ata los ojales con un lazo.",
-  "Cut the wings and punch the eyelets. Tape the walls together inside. Bring the two lid halves to the center, reverse-fold the wings up along the orange lines and tie the eyelets together.",
+  "Recorta las alas y perfora los ojales. Levanta las paredes y pega las pestañas de las esquinas por dentro. Dobla las dos medias tapas hacia el centro y las alas hacia arriba por las líneas naranjas. Ata los ojales con un lazo.",
+  "Cut the wings and punch the eyelets. Glue the wall tabs inside. Bring the two lid halves to the center, reverse-fold the wings up along the orange lines and tie the eyelets together.",
 );
 define(
   "adviento",
@@ -69,8 +69,8 @@ define(
   "Advent calendar",
   [28, 34, 25, 1],
   [...WHD, "Holgura"],
-  "Cada pareja incluye un cajón y una funda. Numera los frentes del 1 al 24. Une las esquinas de cada cajón. Cierra cada funda con cinta exterior. Forma seis columnas de cuatro fundas con las aberturas al frente. Pega las fundas entre sí e introduce los cajones.",
-  "Each pair makes one drawer and its sleeve. Number the fronts 1–24. Tape the drawer corners. Tape the sleeve seams on the outside. Glue the sleeves together in six columns of four, openings facing forward. Slide the drawers in.",
+  "Cada pareja incluye un cajón y una funda. Numera los frentes del 1 al 24. Pega las cuatro pestañas de cada cajón. Cierra cada funda con su pestaña interior. Forma seis columnas de cuatro fundas con las aberturas al frente. Pega las fundas entre sí e introduce los cajones.",
+  "Each pair makes one drawer and its sleeve. Number the fronts 1–24. Glue each drawer’s four corner tabs inside. Glue the seam tab inside each sleeve. Glue the sleeves together in six columns of four, openings facing forward. Slide the drawers in.",
 );
 define(
   "caramelo",
@@ -78,8 +78,8 @@ define(
   "Candy wrapper",
   [23, 74, 26],
   ["Lado", "Largo", "Frontal"],
-  "Cierra el tubo hexagonal con cinta interior. Pliega los seis segmentos de cada extremo hacia el centro, abre las puntas por las líneas naranjas y ata cada cuello con cinta. Para dulces ya envueltos.",
-  "Tape the hexagonal tube inside. Fold the six sections at each end inward. Reverse-fold the tips outward on the orange lines and tie a ribbon around each neck. Use with wrapped candy.",
+  "Pega la pestaña lateral dentro del tubo hexagonal. Pliega los seis segmentos de cada extremo hacia el centro, abre las puntas por las líneas naranjas y ata cada cuello con cinta. Para dulces ya envueltos.",
+  "Glue the side tab inside the hexagonal tube. Fold the six sections at each end inward. Reverse-fold the tips outward on the orange lines and tie a ribbon around each neck. Use with wrapped candy.",
 );
 define(
   "popup",
@@ -96,8 +96,8 @@ define(
   "Paper carousel",
   [94, 62, 27],
   ["Diámetro", "Alto", "Tejado"],
-  "Une los dos discos inferiores por el centro con un encuadernador de latón holgado. Cierra los cuatro postes cuadrados y fíjalos en los cuatro puntos cardinales del disco móvil, a un tercio del diámetro desde el centro. Coloca el techo, levanta sus ocho triángulos y une sus aristas. Gira a mano.",
-  "Join the two bottom disks loosely at the center with a paper fastener. Tape the four square posts closed. Mount them at the four compass points on the rotating disk, one third of the diameter from center. Add the canopy, raise its eight triangles and tape the seams. Turn by hand.",
+  "Une los dos discos inferiores por el centro con un encuadernador de latón holgado. Pega la costura lateral de cada poste y abre hacia fuera las pestañas de ambos extremos. Pega las inferiores en los cuatro puntos cardinales del disco móvil, a un tercio del diámetro desde el centro. Pega el techo a las pestañas superiores, levanta los ocho triángulos y pega las pestañas por dentro. Gira a mano.",
+  "Join the two bottom disks loosely at the center with a paper fastener. Glue each post closed and bend both pairs of end tabs outward. Glue the bottom tabs at the four compass points on the rotating disk, one third of the diameter from center. Glue the canopy to the top tabs, raise its eight triangles and glue the seams inside. Turn by hand.",
 );
 define(
   "fortaleza",
@@ -114,8 +114,8 @@ define(
   "Pocket junk journal",
   [76, 102, 14],
   ["Ancho", "Alto", "Fondo"],
-  "Dobla la cubierta por el lomo. Pliega los dos cuadernillos y cóselos por el centro a la cubierta con hilo. Pega los bolsillos por tres lados en las caras interiores. Rodea el diario con la banda y cierra su unión con cinta.",
-  "Fold the cover at the spine. Fold both signatures in half and sew their centers to the spine. Glue each pocket on three edges inside the covers. Wrap the band around the journal and tape its seam.",
+  "Dobla la cubierta por el lomo. Pliega los dos cuadernillos y cóselos por el centro a la cubierta con hilo. Dobla las tres pestañas de cada bolsillo hacia atrás y pégalas en el interior de las tapas. Deja libre la abertura. Rodea el diario con la banda y pega su pestaña interior.",
+  "Fold the cover at the spine. Fold both signatures in half and sew their centers to the spine. Fold each pocket’s three tabs behind it and glue them inside the covers. Leave the opening free. Wrap the band around the journal and glue its seam tab inside.",
 );
 
 const right = Math.PI / 2;

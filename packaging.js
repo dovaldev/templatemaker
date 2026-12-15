@@ -305,7 +305,8 @@ export function equipment(k, v) {
       const base = box(0, 0, w, d);
       base.forEach((v, i) => {
         const [u, z] = p.flap(v, base[(i + 1) % 4], h);
-        p.flap(u, z, Math.min(a * 0.6, 10), Math.min(a, w, d) * 0.18);
+        const lip = Math.min(a * 0.6, 10, w * 0.4, d * 0.4);
+        p.flap(u, z, lip, lip);
       });
       return [p.end(), flat(base)];
     }

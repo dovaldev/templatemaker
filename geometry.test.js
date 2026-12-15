@@ -5,7 +5,7 @@ import { extra } from "./catalog.js";
 import { pdf, svg, dxf, sheet } from "./files.js";
 import { PDFDocument } from "pdf-lib";
 import { coverage } from "./coverage.js";
-import { dist } from "./drawing.js";
+import { bounds, dist } from "./drawing.js";
 import { soma } from "./solids.js";
 const near = (x, y) => assert.ok(Math.abs(x - y) < 1e-5, x + " != " + y);
 const point = (p) => p.map((x) => Math.round(x * 1e5)).join(",");
@@ -103,20 +103,22 @@ test("Medidas de sólidos, gajos, bandas y corona circular", () => {
     icosaedro: 20,
   })) {
     const g = make(k, [23]);
-    assert.equal(g.faces.length, n);
-    assert.equal(g.fold.length, n - 1);
-    assert.equal(g.marks.length, g.cut.length);
-    for (const edge of [...g.cut, ...g.fold]) near(dist(...edge), 23);
+    const tabs = g.marks.length / 2;
+    assert.equal(g.faces.length, n + tabs);
+    assert.equal(g.fold.length, n - 1 + tabs);
+    assert.equal(g.cut.length, 6 * tabs);
+    for (const f of g.faces.slice(0, n))
+      f.forEach((p, i) => near(dist(p, f[(i + 1) % f.length]), 23));
   }
   const blocks = make("soma", [15]);
   assert.equal(blocks.parts.length, 7);
   assert.equal(soma.flat().length, 27);
-  assert.equal(blocks.faces.length, 122);
-  for (const p of blocks.parts) assert.equal(p.marks.length, p.cut.length);
+  assert.equal(blocks.faces.length, 122 + 129);
+  for (const p of blocks.parts) assert.equal(p.marks.length, 2 * p.glue.length);
   const ball = make("esfera", [100, 6, 6]);
   assert.equal(ball.parts.length, 6);
-  near(ball.parts[0].height, 50 * Math.PI);
-  near(ball.parts[0].width * 6, 100 * Math.PI);
+  near(bounds(ball.parts[0].faces[0]).height, 50 * Math.PI);
+  near(bounds(ball.parts[0].faces[0]).width * 6, 100 * Math.PI);
   for (const k of [
     "corazon",
     "huevo",

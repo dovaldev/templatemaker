@@ -23,7 +23,7 @@ export const templates = {
   ],
   caja: [
     "Gift box",
-    "Glue the side tab inside. Fold the short flaps first, then tape the long flaps shut.",
+    "Glue the side tab inside. Fold the short flaps first, then glue the long base flaps over them. Leave the lid free.",
   ],
   tapa: [
     "Box with lid",
@@ -52,7 +52,7 @@ export const templates = {
   ],
   cono: [
     "Cone",
-    "Curl the paper and tape the straight edges together on the inside.",
+    "Curl the paper and glue the curved tab over the other straight edge.",
   ],
   cilindro: [
     "Cylinder",
@@ -100,11 +100,11 @@ export const templates = {
   ],
   encajable: [
     "Nesting tray",
-    "Raise the angled sides and tape the corners. Use the same angle for trays that nest together.",
+    "Raise the angled sides and glue the corner tabs inside. Use the same angle for trays that nest together.",
   ],
   trapecio: [
     "Tapered box",
-    "Tape the sloping seams together. Fold the lid across the opening and tuck in the tab.",
+    "Glue the tabs inside the sloping seams. Fold the lid across the opening and tuck in the tab.",
   ],
   paneles: [
     "Six-panel box",
@@ -120,11 +120,11 @@ export const templates = {
   ],
   inserto: [
     "Tray insert",
-    "Fold the outside walls down. Fold the inner tray walls up and tape them under the opening. Align the finger notches.",
+    "Fold the outside walls down and the recess walls up. Glue the four corners of each piece. Fold the two long tabs outward and glue them under the rim. Align the finger notches.",
   ],
   marco: [
     "Photo frame",
-    "Cut out the window. Fold the sides and attach the back with the tabs, leaving one side open for the photo.",
+    "Cut out the window. Glue the four corner tabs inside. Fold the mitered edges inward and attach the back, leaving one side open for the photo.",
   ],
   cesta: [
     "Paper basket",
@@ -145,43 +145,43 @@ export const templates = {
   ],
   piramideRect: [
     "Rectangular pyramid",
-    "Bring the triangular faces together at the tip, tape the seam and tuck the base tab inside.",
+    "Bring the triangular faces together at the tip, glue the side tab inside and tuck the base tab inside.",
   ],
   piramideN: [
     "Polygonal pyramid",
-    "Wrap the fan around the tip and fold up the base. Tape the seams inside.",
+    "Wrap the fan around the tip and fold up the base. Glue the tabs under the adjacent faces.",
   ],
   gema: [
     "Gemstone",
-    "Make two matching pyramids. Align the open edges and tape them together from the inside.",
+    "Make two matching pyramids. Align the rims and glue the tabs inside.",
   ],
   tronco: [
     "Truncated cone",
-    "Roll the sector and tape the straight edges together. For a closed tip, use the cone template.",
+    "Roll the sector and glue the curved tab over the other straight edge. For a closed tip, use the cone template.",
   ],
   inglete: [
     "Angled cylinder",
-    "Curve the strip and join the straight ends. Rotation moves the second angled cut around the axis.",
+    "Curve the strip and glue the tab over the other straight edge. Rotation moves the second angled cut around the axis.",
   ],
   conoSesgado: [
     "Angled cone",
-    "Tape the straight edges together. Diameters are measured before tilting the cutting planes.",
+    "Curl the tab and glue it over the opposite straight edge. Diameters are measured before tilting the cutting planes.",
   ],
   esfera: [
     "Paper sphere",
-    "Gently fold along the latitude lines and tape adjacent strips together inside from pole to pole. The surface is faceted.",
+    "Gently fold along the latitude lines and glue the tabs under the next strip, working from the equator toward the poles. The surface is faceted.",
   ],
   estrella3d: [
     "3D star",
-    "Fold each point along its ridge. Join the short edges to make two stars, then tape the outlines together.",
+    "Fold each point along its ridge. Glue the short tabs to form two stars, then join the outlines with the remaining tabs.",
   ],
   oblicuo: [
     "Slanted box",
-    "Pair opposite faces AB, AC and BC. Bring all three angles together at one corner and tape the remaining faces in place.",
+    "Pair opposite faces AB, AC and BC. Bring all three angles together at one corner and glue the tabs under the remaining faces.",
   ],
   soma: [
     "Soma cube",
-    "Fold the seven blocks along the marked lines, reversing the orange folds. Match numbered edges and assemble the blocks into a cube.",
+    "Fold the seven blocks along the marked lines, reversing the orange folds. Glue each tab inside the matching numbered edge of its own block. Assemble the blocks into a cube.",
   ],
   botella: [
     "Bottle tag",
@@ -222,7 +222,7 @@ for (const [id, title] of Object.entries({
   templates[id] = [
     title,
     "Join each strip at the short tab and glue the small tabs under the matching panel. The larger pair makes the lid." +
-      (id === "corazon" ? " Start at the notch and fold at the tip." : ""),
+      (id === "corazon" ? " Align the folds with the notch and tip." : ""),
   ];
 for (const [id, title] of Object.entries({
   cubo: "Cube",
@@ -233,7 +233,7 @@ for (const [id, title] of Object.entries({
 }))
   templates[id] = [
     title,
-    "Score the dashed lines and fold the faces inward. Match the numbered edges and tape them together from the inside.",
+    "Score the dashed lines and fold the faces inward. Match the numbered edges and glue each tab inside its matching face.",
   ];
 export const fields = {
   Ancho: "Width",
