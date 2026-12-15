@@ -6,9 +6,9 @@ if (!preg_match('~^https://[a-zA-Z0-9.-]+(/[a-zA-Z0-9_-]+)+$~D', $base)) exit(1)
 $out = __DIR__ . '/../dist-collection/scrapbujo-pliega';
 $template = file_get_contents("$out/frame.html");
 $version = substr(hash_file('sha256', "$out/viewer.js"), 0, 12);
-if (!mkdir("$out/studio33")) exit(1);
-file_put_contents("$out/studio33/index.html", '');
-copy("$out/viewer.js","$out/studio33/viewer.js");
+if (!mkdir("$out/studio34")) exit(1);
+file_put_contents("$out/studio34/index.html", '');
+copy("$out/viewer.js","$out/studio34/viewer.js");
 foreach (glob($argv[1] . '/*.webp') as $file) {
     $id = basename($file, '.webp');
     $size = getimagesize($file);
@@ -18,9 +18,9 @@ foreach (glob($argv[1] . '/*.webp') as $file) {
         throw new RuntimeException("Invalid sheet $id");
     }
     $html = strtr($template, [
-        'SCRIPT_URL' => "$base/studio33/viewer.js",
+        'SCRIPT_URL' => "$base/studio34/viewer.js",
         'BUILD_ID' => $version,
         'SHEET_DATA' => base64_encode(file_get_contents($file)),
     ]);
-    if (file_put_contents("$out/studio33/$id.html", $html) !== strlen($html)) exit(1);
+    if (file_put_contents("$out/studio34/$id.html", $html) !== strlen($html)) exit(1);
 }

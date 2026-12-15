@@ -105,8 +105,8 @@ define(
   "Castle with curtain walls",
   [32, 60, 55],
   ["Lado", "Largo", "Alto"],
-  "Monta las cuatro torres y une sus esquinas por dentro. Dobla las pestañas de las murallas hacia el patio. Pega cada muralla entre dos torres, centrada en sus lados. Deja el portón al frente.",
-  "Build four towers and tape the corners inside. Fold the wall tabs toward the courtyard. Attach each wall between two towers at the center of their sides. Keep the gateway at the front.",
+  "Monta las cuatro torres y pega sus pestañas por dentro. Dobla las pestañas de las murallas hacia el patio. Pega cada muralla entre dos torres, centrada en sus lados. Deja el portón al frente.",
+  "Build four towers and glue their corner tabs inside. Fold the wall tabs toward the courtyard. Attach each wall between two towers at the center of their sides. Keep the gateway at the front.",
 );
 define(
   "cuaderno",

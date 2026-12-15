@@ -94,10 +94,13 @@ export function tree(list) {
   visit(0);
   return joints;
 }
-export function rigid(list, joints, t) {
+export function rigid(list, joints, t, timing) {
   const m = list.map(() => new Matrix4());
   for (const { a, i, j, axis, angle } of joints) {
-    const r = new Matrix4().makeRotationAxis(axis, t * angle);
+    const r = new Matrix4().makeRotationAxis(
+      axis,
+      (timing ? timing(j, t) : t) * angle,
+    );
     r.setPosition(sub(a, a.clone().applyMatrix4(r)));
     m[j] = m[i].clone().multiply(r);
   }

@@ -504,7 +504,7 @@ Archivo `casita` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=
 
 Ancho 50 mm · Fondo 42 mm · Alto 40 mm · Tejado 18 mm
 
-Recorta los huecos de puerta y ventanas. Levanta las paredes, une las esquinas con cinta por dentro y junta el tejado en la cumbrera.
+Recorta la puerta y las ventanas. Dobla las nueve pestañas hacia dentro. Pega las cuatro esquinas por dentro. Pega el primer faldón a dos pestañas inclinadas y cierra el segundo sobre las otras dos y la pestaña de la cumbrera.
 
 ## Torre de castillo
 
@@ -512,7 +512,7 @@ Archivo `castillo` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 
 Ancho 44 mm · Fondo 44 mm · Alto 68 mm
 
-Recorta las almenas y ventanas. Levanta los cuatro muros y pega las esquinas con cinta interior. Combina varias torres para formar un castillo.
+Recorta las almenas y ventanas. Levanta los cuatro muros y pega las cuatro pestañas por dentro. Combina varias torres para formar un castillo.
 
 ## Caja libro
 
@@ -520,7 +520,7 @@ Archivo `libro` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=l
 
 Ancho 68 mm · Fondo 96 mm · Alto 18 mm
 
-Forma la bandeja y une las esquinas con cinta por dentro. Usa el lateral largo como lomo y abate la cubierta sin pegarla.
+Forma la bandeja y pega las cuatro pestañas por dentro. Usa el lateral largo como lomo y abate la cubierta sin pegarla.
 
 ## Cubierta de junk journal
 
@@ -536,7 +536,7 @@ Archivo `vitrina` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo
 
 Ancho 95 mm · Fondo 70 mm · Alto 20 mm
 
-Fija una imagen al fondo, levanta las paredes y une las esquinas con cinta. Abate los cuatro bordes biselados hacia dentro y únelos por detrás.
+Fija una imagen al fondo, levanta las paredes y pega las cuatro pestañas por dentro. Abate los cuatro bordes biselados hacia dentro y únelos por detrás.
 
 ## Mochila
 
@@ -624,7 +624,7 @@ Archivo `fortaleza` · [Editar medidas](https://templatemaker.dovaldev.com/?mode
 
 Lado 32 mm · Largo 60 mm · Alto 55 mm
 
-Monta las cuatro torres y une sus esquinas por dentro. Dobla las pestañas de las murallas hacia el patio. Pega cada muralla entre dos torres, centrada en sus lados. Deja el portón al frente.
+Monta las cuatro torres y pega sus pestañas por dentro. Dobla las pestañas de las murallas hacia el patio. Pega cada muralla entre dos torres, centrada en sus lados. Deja el portón al frente.
 
 ## Junk journal con bolsillos
 

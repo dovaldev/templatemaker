@@ -4,19 +4,19 @@ export const crafts = {
   casita: [
     "Casita de papel",
     [50, 42, 40, 18],
-    "Recorta los huecos de puerta y ventanas. Levanta las paredes, une las esquinas con cinta por dentro y junta el tejado en la cumbrera.",
+    "Recorta la puerta y las ventanas. Dobla las nueve pestañas hacia dentro. Pega las cuatro esquinas por dentro. Pega el primer faldón a dos pestañas inclinadas y cierra el segundo sobre las otras dos y la pestaña de la cumbrera.",
     ["Ancho", "Fondo", "Alto", "Tejado"],
   ],
   castillo: [
     "Torre de castillo",
     [44, 44, 68],
-    "Recorta las almenas y ventanas. Levanta los cuatro muros y pega las esquinas con cinta interior. Combina varias torres para formar un castillo.",
+    "Recorta las almenas y ventanas. Levanta los cuatro muros y pega las cuatro pestañas por dentro. Combina varias torres para formar un castillo.",
     ["Ancho", "Fondo", "Alto"],
   ],
   libro: [
     "Caja libro",
     [68, 96, 18],
-    "Forma la bandeja y une las esquinas con cinta por dentro. Usa el lateral largo como lomo y abate la cubierta sin pegarla.",
+    "Forma la bandeja y pega las cuatro pestañas por dentro. Usa el lateral largo como lomo y abate la cubierta sin pegarla.",
     ["Ancho", "Fondo", "Alto"],
   ],
   diario: [
@@ -28,7 +28,7 @@ export const crafts = {
   vitrina: [
     "Marco con profundidad",
     [95, 70, 20],
-    "Fija una imagen al fondo, levanta las paredes y une las esquinas con cinta. Abate los cuatro bordes biselados hacia dentro y únelos por detrás.",
+    "Fija una imagen al fondo, levanta las paredes y pega las cuatro pestañas por dentro. Abate los cuatro bordes biselados hacia dentro y únelos por detrás.",
     ["Ancho", "Fondo", "Alto"],
   ],
 };
@@ -49,6 +49,9 @@ export function craft(k, [w, d, h, r]) {
   }
   const base = box(0, 0, w, d);
   p.face(base);
+  const tabs = [];
+  let ridge;
+  const depth = Math.min(7, h * 0.18, d * 0.16, w * 0.15);
   for (let i = 0; i < 4; i++) {
     const a = base[i],
       b = base[(i + 1) % 4],
@@ -60,7 +63,9 @@ export function craft(k, [w, d, h, r]) {
     const opening = (x, y, dx, dy) =>
       p.hole(box(x * len, y * h, dx * len, dy * h).map(([u, v]) => at(u, v)));
     if (k === "casita" && i % 2 === 0) {
-      p.face([a, at(0, h), at(w / 2, h + r), at(w, h), b]);
+      const gable = [a, at(0, h), at(w / 2, h + r), at(w, h), b];
+      p.face(gable);
+      for (let j = 0; j < 4; j++) tabs.push([gable[j], gable[j + 1]]);
       if (i === 2) opening(0.35, 0.05, 0.3, 0.58);
       else opening(0.32, 0.33, 0.36, 0.38);
     } else if (k === "castillo") {
@@ -70,13 +75,16 @@ export function craft(k, [w, d, h, r]) {
         top.push(at((len * n) / 7, y), at((len * (n + 1)) / 7, y));
       }
       p.face([...top, b]);
+      if (i % 2 === 0) tabs.push([a, top[1]], [top.at(-1), b]);
       for (const x of [0.23, 0.64]) opening(x, 0.42, 0.13, 0.28);
     } else {
       const [c, e] = p.flap(a, b, h);
       if (k === "casita") {
         opening(0.25, 0.32, 0.5, 0.43);
-        p.flap(c, e, Math.hypot(w / 2, r));
+        const top = p.flap(c, e, Math.hypot(w / 2, r));
+        if (i === 1) ridge = top;
       }
+      if (i % 2 === 0) tabs.push([a, c], [e, b]);
       if (k === "libro" && i === 3) p.flap(c, e, w);
       if (k === "vitrina") {
         const rim = Math.min(w, d, h) * 0.3;
@@ -84,5 +92,7 @@ export function craft(k, [w, d, h, r]) {
       }
     }
   }
+  for (const [a, b] of tabs) p.flap(a, b, depth, depth);
+  if (ridge) p.flap(...ridge, depth, depth * 1.25);
   return [p.end()];
 }

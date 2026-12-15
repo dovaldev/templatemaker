@@ -1,3 +1,4 @@
+import { contacts } from "./contact.js";
 import { tr, units } from "../locale.js";
 import { covered } from "./surfaces.js";
 
@@ -101,8 +102,21 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       notes.push(action);
     }
   }
-  if (["adviento", "maleta", "multicapa", "cuaderno", "carrusel"].includes(k)) {
-    const gap = k === "cuaderno" ? 1 : k === "carrusel" ? 1.5 : a;
+  if (k === "casita") {
+    const usable = Math.min(7, h * 0.18, d * 0.16, w * 0.15);
+    check(
+      tr("Ancho de las pestañas", "Glue tab width"),
+      usable,
+      2,
+      tr(
+        "Usa papel más fino para poder doblar las pestañas.",
+        "Use thinner stock to allow the tabs to fold.",
+      ),
+    );
+  } else if (
+    ["adviento", "maleta", "multicapa", "cuaderno", "carrusel"].includes(k)
+  ) {
+    const gap = k === "cuaderno" ? 0.5 : k === "carrusel" ? 1.5 : a;
     check(
       tr("Separación entre piezas", "Gap between parts"),
       gap,
@@ -210,11 +224,10 @@ export function inspect(model, stock, tolerance, unit = "mm") {
         tr(" sin pliegues.", " thick with no folds."),
     );
   else if (k === "soma") {
-    warning = true;
     notes.push(
       tr(
-        "Los bloques comparten caras sin holgura. El grosor puede impedir el encaje.",
-        "The blocks meet without clearance. Paper thickness may prevent a snug fit.",
+        "Los siete bloques se separan según el grosor. El conjunto puede sobresalir del cubo ideal.",
+        "The seven blocks are spaced by stock thickness. The assembly can extend beyond the ideal cube.",
       ),
     );
   } else if (
@@ -288,7 +301,51 @@ export function inspect(model, stock, tolerance, unit = "mm") {
               ),
       );
   }
-  return { margin, warning, joint, detail: notes.join(" ") };
+  const final = model.draw(1, 0, stock);
+  const conflicts = contacts(final, stock).filter((c) => c.kind !== "skin");
+  const blocked = conflicts.length > 0 || (margin !== null && margin < 1e-7);
+  let limit = 1;
+  if (blocked) {
+    warning = true;
+    // Stop before insertion, not at an invented percentage of allowable force.
+    limit = [
+      "tapa",
+      "cajon",
+      "explosiva",
+      "multicapa",
+      "adviento",
+      "separador",
+      ...covered,
+    ].includes(k)
+      ? 0.7
+      : model.plans.length > 1
+        ? 0.36
+        : 0.5;
+    if (conflicts.length) {
+      const { a, b } = conflicts[0],
+        x = final[a].part + 1,
+        y = final[b].part + 1;
+      notes.push(
+        x === y
+          ? tr("Solape dentro de la pieza ", "Overlap within part ") + x + "."
+          : tr(
+              "Interferencia entre las piezas ",
+              "Interference between parts ",
+            ) +
+              x +
+              tr(" y ", " and ") +
+              y +
+              ".",
+      );
+    }
+    notes.push(
+      tr(
+        "Vista detenida antes del cierre. Reduce el grosor o revisa las medidas.",
+        "Preview stopped before closure. Reduce thickness or check dimensions.",
+      ),
+    );
+  }
+  return { margin, warning, joint, conflicts, limit, detail: notes.join(" ") };
 }
 
 // Exclude glue tabs. Open containers have one free edge per side.
@@ -315,7 +372,9 @@ export function closure(k, values, faces) {
       k === "adviento"
         ? Array.from({ length: 48 }, (_, i) => (i % 2 ? 8 : 4))
         : boundaries[k];
-    const checks = expected.map((n, i) => surface(group(i), n));
+    const checks = expected.map((n, i) =>
+      surface(k === "fortaleza" && i < 4 ? group(i).slice(0, 5) : group(i), n),
+    );
     return {
       open: checks.reduce((n, c) => n + c.open, 0),
       paired: checks.reduce((n, c) => n + c.paired, 0),
@@ -323,11 +382,10 @@ export function closure(k, values, faces) {
       parts: checks,
     };
   }
+  if (k === "casita") return surface(faces.slice(0, 7));
   const choose = (fs, idx) => idx.map((i) => fs[i]);
   if (
     [
-      "casita",
-      "libro",
       "cubo",
       "tetraedro",
       "octaedro",
@@ -351,9 +409,10 @@ export function closure(k, values, faces) {
   }
   // Four crenellated parapets (seven horizontal, six vertical edges each),
   // three open journal edges per cover plus the two spine ends, or four frame lips.
-  if (k === "castillo") return surface(faces, 4 * 13);
+  if (k === "castillo") return surface(faces.slice(0, 5), 4 * 13);
   if (k === "diario") return surface(faces, 8);
-  if (k === "vitrina") return surface(faces, 4);
+  if (k === "vitrina") return surface(faces.slice(0, 9), 4);
+  if (k === "libro") return surface(faces.slice(0, 6));
   if (k === "bolsillo") return surface(faces, 55);
   if (k === "almohada") {
     // Only the two longitudinal edges. End flaps bow and overlap.

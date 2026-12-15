@@ -17,6 +17,7 @@ export function studio() {
     tilt = 0,
     zoom = 1,
     t = 1,
+    limit = 1,
     stock,
     frame,
     drag,
@@ -54,16 +55,16 @@ export function studio() {
   }
   function play(dir) {
     stop();
-    if (dir === 1 && t === 1) t = 0;
-    if (dir === -1 && t === 0) t = 1;
+    if (dir === 1 && t >= limit) t = 0;
+    if (dir === -1 && t === 0) t = limit;
     apart.checked = false;
     const start = performance.now(),
       from = t;
     el("pause").disabled = false;
     function tick(now) {
-      t = clamp(from + (dir * (now - start)) / 4000, 0, 1);
+      t = clamp(from + (dir * (now - start)) / 4000, 0, limit);
       draw();
-      if (dir === 1 ? t < 1 : t > 0) frame = requestAnimationFrame(tick);
+      if (dir === 1 ? t < limit : t > 0) frame = requestAnimationFrame(tick);
       else stop();
     }
     frame = requestAnimationFrame(tick);
@@ -78,7 +79,7 @@ export function studio() {
   };
   apart.onchange = () => {
     stop();
-    t = 1;
+    t = limit;
     draw();
   };
   el("home").onclick = () => {
@@ -155,6 +156,10 @@ export function studio() {
     el("separation").hidden = selected >= 0 || all.plans.length === 1;
     if (el("separation").hidden) apart.checked = false;
     const report = inspect(all, stock, material.tolerance, unit);
+    const atEnd = t >= limit;
+    limit = selected < 0 ? report.limit : 1;
+    slider.max = String(Math.round(limit * 100));
+    t = atEnd ? limit : Math.min(t, limit);
     result.classList.toggle("warn", report.warning);
     result.textContent =
       (report.warning

@@ -1,3 +1,4 @@
+import { hingeTime } from "./sequence.js";
 import {
   V,
   X,
@@ -123,7 +124,11 @@ function assembly(k, [w, d, h, a, b, c], i, p, list) {
 }
 function angle(k, [w, d, h, a, b], part, p, { a: u, b: z, i, j }) {
   const vertical = Math.abs(u.x - z.x) < 1e-5;
-  if (k === "casita" && i !== 0) return half - Math.atan2(a, w / 2);
+  if (k === "casita") {
+    if (j === 15) return 2 * Math.atan2(a, w / 2);
+    if (j === 3 || j === 6) return half - Math.atan2(a, w / 2);
+    return half;
+  }
   if (solidAngles[k]) return solidAngles[k];
   if (k === "soma") return 0;
   if (
@@ -205,5 +210,20 @@ export function prepare(k, values, part, p) {
       joint.angle = Math.atan2(axis.dot(Z.clone().cross(rotated)), rotated.z);
     }
   }
-  return { target, joints, list, draw: (t) => rigid(list, joints, t) };
+  return {
+    target,
+    joints,
+    list,
+    draw: (t) =>
+      rigid(list, joints, t, (j, t) =>
+        k === "soma" &&
+        [
+          [2, 15],
+          [3, 16],
+          [4, 14],
+        ].some(([i, n]) => part === i && j === n)
+          ? Math.min(1, t * 3)
+          : hingeTime(k, j, t),
+      ),
+  };
 }

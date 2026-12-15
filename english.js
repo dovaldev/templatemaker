@@ -3,15 +3,15 @@ export const templates = {
   ...projectEnglish,
   casita: [
     "Paper house",
-    "Cut out the windows and doorway. Raise the walls, tape the corners inside and join the two roof panels along the ridge.",
+    "Cut out the windows and doorway. Fold all nine tabs inward. Glue the four corners inside the walls. Glue the first roof panel to two sloping tabs. Close the other panel over the remaining two tabs and the ridge tab.",
   ],
   castillo: [
     "Castle tower",
-    "Cut the battlements and window openings. Raise the walls and tape the corners inside. Make several towers to build a castle.",
+    "Cut the battlements and window openings. Raise the walls and glue the four tabs inside. Make several towers to build a castle.",
   ],
   libro: [
     "Book box",
-    "Raise the tray walls and tape the corners inside. Use the long side as the spine and fold the cover over the tray. Leave it unglued.",
+    "Raise the tray walls and glue the four tabs inside. Use the long side as the spine and fold the cover over the tray. Leave it unglued.",
   ],
   diario: [
     "Junk journal cover",
@@ -19,7 +19,7 @@ export const templates = {
   ],
   vitrina: [
     "Shadow box frame",
-    "Mount a picture on the back. Raise and tape the walls. Fold the beveled lips inward and tape the miters from behind.",
+    "Mount a picture on the back. Raise the walls and glue the four tabs inside. Fold the beveled lips inward and tape the miters from behind.",
   ],
   caja: [
     "Gift box",

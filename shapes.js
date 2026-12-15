@@ -51,11 +51,43 @@ function wrap(points, h, smooth = false, breaks = []) {
       .map((t) => [t, h]),
   ]);
   for (const z of scores) p.line([z, 0], [z, h]);
+  // A tab may not reach past either bisector of a convex corner.
+  // Omit tabs around the heart cusp, where the sides are almost tangent.
+  const corners = [];
+  let distance = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points.at(i - 1),
+      b = points[i],
+      c = points[(i + 1) % points.length];
+    const ux = a[0] - b[0],
+      uy = a[1] - b[1],
+      vx = c[0] - b[0],
+      vy = c[1] - b[1];
+    const cross = uy * vx - ux * vy;
+    const slope =
+      cross > 0
+        ? cross / (lengths.at(i - 1) * lengths[i] + ux * vx + uy * vy)
+        : Infinity;
+    if (!smooth || breaks.includes(i)) corners.push([distance, slope]);
+    distance += lengths[i];
+  }
   for (let i = 1; i < cuts.length; i++) {
     const a = cuts[i - 1],
       b = cuts[i],
       w = b - a;
-    p.flap([b, h], [a, h], Math.min(h * 0.35, w * 0.75, 5), w * 0.32);
+    const inset = w * 0.32;
+    let depth = Math.min(h * 0.35, w * 0.75, 5);
+    for (const [x, slope] of corners) {
+      const run = Math.min(
+        Math.abs(a + inset - x),
+        Math.abs(b - inset - x),
+        Math.abs(b - inset - x - length),
+        Math.abs(a + inset - x + length),
+      );
+      if (smooth && run < w * 1.6) depth = 0;
+      else if (!smooth) depth = Math.min(depth, run * slope * 0.94);
+    }
+    if (depth > 0.5) p.flap([b, h], [a, h], depth, inset);
   }
   p.tab(
     [length, 0],
@@ -96,9 +128,9 @@ function shaped(k, v) {
       ];
     if (k === "porcion")
       return [
-        [a / 2, 0],
         [a, b],
         [0, b],
+        [a / 2, 0],
       ];
     if (k === "corazon")
       return fit(
@@ -158,8 +190,13 @@ function shaped(k, v) {
         .map(([x, y]) => [w - x, y]),
     ];
     return [
-      ...wrap(body, h, true, [96]),
-      ...wrap(lid, l, true, [side.length - 1, side.length]),
+      ...wrap([...body.slice(48), ...body.slice(0, 48)], h, true, [48, 144]),
+      ...wrap(
+        [...lid.slice(side.length - 49), ...lid.slice(0, side.length - 49)],
+        l,
+        true,
+        [48, 49, lid.length - side.length + 49],
+      ),
     ];
   }
   const parts = (a, b, t) =>

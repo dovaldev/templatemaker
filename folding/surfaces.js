@@ -74,7 +74,8 @@ function wrapped(k, parts, index, values) {
   const tabs = faces(band).slice(1);
   return {
     target,
-    draw(t) {
+    draw(progress) {
+      const t = Math.min(1, progress / 0.6);
       let pos = mul(points[0], t);
       const strokes = segments.map(({ start, length, angle }) => {
         const u = polar(1, angle * t),
@@ -83,7 +84,7 @@ function wrapped(k, parts, index, values) {
         pos = sum(origin, mul(u, length - start));
         return { origin, u, normal, start, length };
       });
-      function at(x, y) {
+      function at(x, y, order = 0) {
         let lo = 0,
           hi = strokes.length - 1;
         while (lo < hi) {
@@ -93,7 +94,7 @@ function wrapped(k, parts, index, values) {
         }
         const { origin, u, normal, start } = strokes[lo];
         const tip = Math.max(0, y - h),
-          a = half * t;
+          a = half * Math.max(0, Math.min(1, (progress - 0.6) * 7.5 - order));
         const path = sum(
           sum(origin, mul(u, x - start)),
           mul(normal, tip * Math.sin(a)),
@@ -104,7 +105,13 @@ function wrapped(k, parts, index, values) {
           path
             .copy(pos)
             .addScaledVector(
-              end.u.clone().applyAxisAngle(Z, t * delta),
+              end.u
+                .clone()
+                .applyAxisAngle(
+                  Z,
+                  t * delta -
+                    Math.min(1, t * 3, Math.max(0, (0.72 - progress) / 0.12)),
+                ),
               x - length,
             );
         }
@@ -120,7 +127,10 @@ function wrapped(k, parts, index, values) {
           points.length < 40,
         ),
       );
-      return [...sides, ...tabs.map((f) => mapFace(f, (p) => at(p.x, p.y)))];
+      return [
+        ...sides,
+        ...tabs.map((f, i) => mapFace(f, (p) => at(p.x, p.y, i % 3))),
+      ];
     },
   };
 }
@@ -128,7 +138,7 @@ function roundTube(k, [w, h], p) {
   const len = Math.PI * w;
   return {
     target: pose(V(0, -w / 2, h), X, down),
-    draw(t) {
+    draw(t, stock = 0) {
       const at = (x, y) => {
         const a = (x * t * turn) / len;
         return t
@@ -145,7 +155,25 @@ function roundTube(k, [w, h], p) {
         ...steps(128, (a, b) =>
           quad(at(len * a, 0), at(len * b, 0), at(len * b, h), at(len * a, h)),
         ),
-        mapFace(faces(p)[1], (u) => at(u.x, u.y)),
+        ...steps(16, (a, b) => {
+          const [o, l, r, end] = p.faces[1];
+          function seam(f, from, to) {
+            const x = from[0] + f * (to[0] - from[0]),
+              y = from[1] + f * (to[1] - from[1]);
+            const angle = (turn * x * t) / len;
+            return at(x, y).addScaledVector(
+              V(Math.sin(angle), 0, -Math.cos(angle)),
+              stock * t,
+            );
+          }
+          return quad(
+            seam(a, o, l),
+            seam(b, o, l),
+            seam(b, end, r),
+            seam(a, end, r),
+            1,
+          );
+        }),
       ];
     },
   };
@@ -281,7 +309,8 @@ function pillow([w, h, t, notch], p) {
   // Two bowed panels turn about their common longitudinal seam.
   return {
     target: pose(V(), X, down),
-    draw(s) {
+    draw(progress, stock = 0) {
+      const s = Math.min(1, progress / 0.55);
       // Shorten the chord so the sampled cross-section still measures w.
       let lo = 0,
         hi = w;
@@ -309,12 +338,14 @@ function pillow([w, h, t, notch], p) {
               : 0;
           const end = level === 0 || level === 3;
           const y = level < 2 ? arc : h - arc;
-          const z = depth - (end ? (2 * arc - inset) * Math.sin(half * s) : 0);
+          const angle =
+            half * Math.max(0, Math.min(1, (progress - 0.55) / 0.225 - side));
+          const z = depth - (end ? (2 * arc - inset) * Math.sin(angle) : 0);
           const q = V(
             (side + u - 1) * width,
             y +
               (level === 0 ? -1 : 1) *
-                (end ? (2 * arc - inset) * Math.cos(half * s) : 0),
+                (end ? (2 * arc - inset) * Math.cos(angle) : 0),
             z,
           );
           return q.applyAxisAngle(Y, phi).add(mul(X, w));
@@ -384,8 +415,10 @@ function carton(k, values, p) {
   return {
     target: pose(V(0, 0, h), X, down),
     draw(t) {
-      const s = Math.min(1, t * 1.6),
-        f = Math.max(0, (t - 0.625) / 0.375);
+      const s = bag
+          ? Math.max(0, Math.min(1, (t - 0.25) * 3))
+          : Math.min(1, t * 2),
+        f = bag ? Math.min(1, t * 4) : Math.max(0, (t - 0.625) / 0.375);
       const dir = (i) => V(Math.cos(i * s * half), 0, Math.sin(i * s * half));
       const inward = (i) =>
         V(-Math.sin(i * s * half), 0, Math.cos(i * s * half));
@@ -404,7 +437,7 @@ function carton(k, values, p) {
       }
       const out = [];
       if (curved) {
-        const folded = base.draw(s);
+        const folded = base.draw(s / 3 + (Math.max(0, t - 0.5) * 4) / 3);
         for (const i of [1, 2, 4, 5, 7, 8, 10, 11]) out.push(folded[i]);
         for (let i = 0; i < 4; i++) {
           const rail = p.faces[3 * i];
@@ -442,11 +475,18 @@ function carton(k, values, p) {
           quad(body(x, 0), body(z, 0), body(z, h), body(x, h), i % 3, true),
         );
         const bottom = original[2 * i + 1];
+        const bottomTime = Math.max(
+          0,
+          Math.min(1, (t - 0.6) * 7.5 - [1, 0, 2, 0][i]),
+        );
         out.push(
           mapFace(bottom, (q) =>
-            body(q.x, h + (q.y - h) * Math.cos(half * s)).addScaledVector(
+            body(
+              q.x,
+              h + (q.y - h) * Math.cos(half * bottomTime),
+            ).addScaledVector(
               inward(i),
-              (q.y - h) * Math.sin(half * s),
+              (q.y - h) * Math.sin(half * bottomTime),
             ),
           ),
         );
@@ -495,7 +535,19 @@ function carton(k, values, p) {
               inward(i),
               Math.min(w * 0.49, d / 2) * 2 * Math.min(ratio, 1 - ratio),
             );
-            return body(u, -top - y).lerp(end, f);
+            const moving = body(u, -top - y).lerp(end, f);
+            // Keep the outside corners attached to the rotating roof.
+            const weight = Math.abs(2 * ratio - 1);
+            moving.y +=
+              weight *
+              top *
+              (1 - f + f * Math.cos(Math.atan2(d / 2, r)) - Math.cos(alpha));
+            return moving.addScaledVector(
+              dir(i),
+              Math.sign(0.5 - ratio) *
+                weight *
+                (top * Math.sin(alpha) - (f * d) / 2),
+            );
           };
           const tip = body(m, -d / 2).lerp(
             body(m, -Math.min(d / 2, r * 0.65)).addScaledVector(
@@ -523,26 +575,37 @@ function carton(k, values, p) {
       }
       const tab = original.at(-1),
         seam = starts[4];
-      out.push(
-        mapFace(tab, (q) => {
-          const a = at(3, seam, Math.max(0, q.y)).addScaledVector(
-            dir(4),
-            q.x - seam,
+      // Split the glue seam at the same scores as the adjacent wall.
+      const limits = [-top - rim, -top, 0, h];
+      const width = tab.points[1].x - seam;
+      function seamPoint(y, x, section) {
+        const q = at(3, seam, Math.max(0, y)).addScaledVector(dir(4), x);
+        if (section === 2) return q;
+        const angle = bag ? pi * f : f * Math.atan2(d / 2, r);
+        return q
+          .addScaledVector(
+            Y,
+            Math.max(-top, y) * Math.cos(angle) + Math.min(0, y + top),
+          )
+          .addScaledVector(inward(0), Math.min(top, -y) * Math.sin(angle));
+      }
+      for (let j = bag ? 1 : 0; j < 3; j++) {
+        const low = limits[j],
+          high = limits[j + 1];
+        const breaks = [low, -top - rim + width, h - width, high]
+          .filter((y) => y >= low && y <= high)
+          .sort((a, b) => a - b);
+        const edge = (y) =>
+          seamPoint(y, Math.min(width, y + top + rim, h - y), j);
+        for (let n = 1; n < breaks.length; n++) {
+          const a = breaks[n - 1],
+            b = breaks[n];
+          if (b - a < 1e-7) continue;
+          out.push(
+            quad(seamPoint(a, 0, j), edge(a), edge(b), seamPoint(b, 0, j), 3),
           );
-          if (q.y >= 0) return a;
-          if (bag)
-            return a
-              .addScaledVector(Y, q.y * Math.cos(pi * f))
-              .addScaledVector(inward(0), -q.y * Math.sin(pi * f));
-          const angle = f * Math.atan2(d / 2, r);
-          return a
-            .addScaledVector(
-              Y,
-              Math.max(-top, q.y) * Math.cos(angle) + Math.min(0, q.y + top),
-            )
-            .addScaledVector(inward(0), Math.min(top, -q.y) * Math.sin(angle));
-        }),
-      );
+        }
+      }
       return out;
     },
   };

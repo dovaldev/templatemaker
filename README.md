@@ -1,6 +1,6 @@
 # Pliega
 
-[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.3.0/Pliega-US-Letter-CC0.zip)
+[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.4.0/Pliega-US-Letter-CC0.zip)
 
 In the 3D view, open **Paper Craft Studio**. Load up to 12 local papers, select a panel or the whole model, then choose a swatch. Use the side selector to decorate the two sides independently. Curved panels are grouped by surface. Mix papers, undo changes or add a repeating color and text pattern. Studio changes are preview-only and are cleared on reload.
 
@@ -14,7 +14,7 @@ Run `node units.mjs` with the preview server running to check physical units, pa
 
 [Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 79 plantillas en SVG, PDF y DXF](plantillas/)
 
-[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.3.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
+[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.4.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad, el papel y la pieza seleccionada. No necesitas una cuenta.
 
@@ -76,3 +76,9 @@ Para comprobar que Chrome y Node producen los mismos SVG y DXF, ejecuta `node co
 Con la vista previa activa, ejecuta `node pieces.mjs` para comprobar los archivos de piezas individuales, el enlace compartido y el tamaño de papel. También admite como argumento la dirección de una instalación.
 
 Para repetir la prueba geométrica independiente, instala [Shapely](https://github.com/shapely/shapely) 2.x en un entorno de Python separado. Ejecuta `node qa/measurements.mjs | python3 qa/check.py` con `pipefail` activado. El generador usa una semilla fija y ensaya límites, valores fuera de rango y combinaciones de medidas. El verificador revisa caras, solapamientos, cierres y cruces de corte. Los pliegues de los fuelles pueden cruzarse. Esta prueba plana no evalúa el grosor ni sustituye una prueba física de montaje.
+
+## 3D assembly checks
+
+Run `npm test` for component and regression tests. Run `node collision-audit.mjs 0.3` for all slider positions at 0.3 mm, or append model IDs to limit the run. The default dimensions, 0.1 mm allowance and selected stock are used. A stopped preview is a failed fit at that thickness. The stop position is a conservative assembly stage, not a measured point of first contact.
+
+The audit triangulates panels around cutouts and tests triangular prisms. It reports transverse crossings, parallel layer contacts and other skin contacts separately. The last category includes creases and butt joints. Intermediate layer contacts can occur while flaps are being stacked. Neither category alone proves a panel has passed through another. The audit fails on a transverse crossing at a sampled position or an unresolved parallel overlap at the last displayed position. It does not certify continuous motion, adhesive thickness, paper compression, bend radii or physical print tolerances. Print one test copy at actual size.
