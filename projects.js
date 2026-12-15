@@ -174,7 +174,7 @@ function sleeve(w, d, h, at) {
   p.rect(w + h, 0, w, d);
   return finish(p, at);
 }
-function bags(k, w, d, h, a) {
+function bags(k, w, d, h, a, skirt) {
   if (k === "bolso")
     return [
       finish(
@@ -228,7 +228,7 @@ function bags(k, w, d, h, a) {
   }
   const W = w + 2 * a,
     D = d + 2 * a,
-    H = h * 0.45;
+    H = skirt ?? h * 0.45;
   const lid = finish(
     tray(W, D, H),
     [-a, -a, h + a],
@@ -404,7 +404,7 @@ function pop(w, d, s) {
   );
   return [card, step, finish(cut, [w / 2, s + 0.4, s], X, Z, {}, [0, s, 0])];
 }
-function merry(d, h, r, gap = 1.5) {
+function merry(d, h, r, gap = 1.5, stock = 0) {
   const R = d / 2,
     rad = R * Math.cos(Math.PI / 8),
     rim = regular(8, R, Math.PI / 8);
@@ -415,7 +415,7 @@ function merry(d, h, r, gap = 1.5) {
     hole(p, 0, 0, Math.min(1.7, d * 0.04));
     parts.push(finish(p, [0, 0, i * gap], X, Y, {}, [0, 0, i * h * 0.3]));
   }
-  const a = d * 0.075;
+  const a = Math.max(d * 0.075, 2 * stock + 0.5);
   for (const [x, y] of [
     [0, 1],
     [1, 0],
@@ -520,7 +520,7 @@ export function project(k, v, profile) {
     case "bolso":
     case "mochila":
     case "maleta":
-      return bags(k, ...v);
+      return bags(k, ...v, profile?.skirt);
     case "multicapa":
       return explosion(...v);
     case "petalos":
@@ -533,7 +533,7 @@ export function project(k, v, profile) {
     case "popup":
       return pop(...v);
     case "carrusel":
-      return merry(...v, profile?.gap);
+      return merry(...v, profile?.gap, profile?.stock);
     case "fortaleza":
       return fortress(...v);
     case "cuaderno":

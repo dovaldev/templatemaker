@@ -32,7 +32,7 @@ export const crafts = {
     ["Ancho", "Fondo", "Alto"],
   ],
 };
-export function craft(k, [w, d, h, r], { relief = 0 } = {}) {
+export function craft(k, [w, d, h, r], { relief = 0, tabDepth } = {}) {
   if (!Object.hasOwn(crafts, k)) return null;
   const p = piece();
   if (k === "diario") {
@@ -51,7 +51,7 @@ export function craft(k, [w, d, h, r], { relief = 0 } = {}) {
   p.face(base);
   const tabs = [];
   let ridge;
-  const depth = Math.min(7, h * 0.18, d * 0.16, w * 0.15);
+  const depth = tabDepth ?? Math.min(7, h * 0.18, d * 0.16, w * 0.15);
   for (let i = 0; i < 4; i++) {
     const a = base[i],
       b = base[(i + 1) % 4],
@@ -92,8 +92,18 @@ export function craft(k, [w, d, h, r], { relief = 0 } = {}) {
       }
     }
   }
-  for (const [a, b] of tabs)
-    p.flap(a, b, depth, depth + Math.min(depth * 0.6, relief));
+  for (const [a, b] of tabs) {
+    // Leave a positive free edge even on very short gable slopes.
+    const inset = depth + Math.min(depth * 0.6, relief);
+    p.flap(
+      a,
+      b,
+      depth,
+      k === "casita"
+        ? Math.min(inset, Math.hypot(a[0] - b[0], a[1] - b[1]) * 0.46)
+        : inset,
+    );
+  }
   if (ridge)
     p.flap(...ridge, depth, depth * 1.25 + Math.min(depth * 0.6, relief));
   return [p.end()];

@@ -148,7 +148,12 @@ export function forStock(
   const gapIndex = labels(k).indexOf("Holgura");
   // At least two layers plus the cutting allowance and 0.05 mm running clearance.
   const target = Math.max(2 * t + r + 0.05, requested[gapIndex] ?? 0);
-  const profile = { relief: (t + r) / 2, flat: flat.has(k), values: v };
+  const profile = {
+    stock: t,
+    relief: (t + r) / 2,
+    flat: flat.has(k),
+    values: v,
+  };
   if (gapIndex >= 0) v[gapIndex] = target;
   // The lid of a suitcase or layered explosion box sits above the walls.
   // Keep the underside of that lid at the requested internal height.
@@ -156,6 +161,20 @@ export function forStock(
     v[k === "maleta" ? 2 : 1] -= v[gapIndex];
 
   if (k === "separador") v[5] = Math.max(0.1, t + r + 0.02);
+  if (k === "casita") {
+    // Keep the side windows free and retain a positive tip on the roof tabs.
+    const [w, d, h, rise] = v;
+    const standard = Math.min(7, h * 0.18, d * 0.16, w * 0.15);
+    profile.tabDepth = Math.min(
+      Math.max(standard, 2 * t + r + 0.5),
+      h * 0.26,
+      d * 0.24,
+      w * 0.23,
+      Math.hypot(w / 2, rise) * 0.36,
+    );
+  }
+  if (k === "maleta")
+    profile.skirt = Math.max(v[2] * 0.45, target + t + r + 0.25);
   if (k === "cajon") profile.gap = target;
   if (k === "cuaderno") profile.gap = Math.max(0.5, t + r + 0.05);
   if (k === "carrusel") profile.gap = Math.max(1.5, t + r + 0.05);

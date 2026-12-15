@@ -15,7 +15,7 @@ import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
 if (es) {
   document.querySelector("#zip").href =
-    "https://github.com/dovaldev/templatemaker/releases/download/v3.6.0/Pliega-CC0.zip";
+    "https://github.com/dovaldev/templatemaker/releases/download/v3.6.1/Pliega-CC0.zip";
   document.documentElement.lang = "es";
   const walk = document.createTreeWalker(
     document.documentElement,

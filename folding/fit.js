@@ -102,8 +102,39 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       notes.push(action);
     }
   }
+  if (model.g.adjustment && k === "cuaderno") {
+    // Two folded signatures, plus one pocket and its folded tab on
+    // each cover. All eight layers share the pocket margins.
+    check(
+      tr(
+        "Espacio interior del lomo para hojas y bolsillos",
+        "Inside spine for pages and pockets",
+      ),
+      h - stock,
+      8,
+      tr(
+        "Usa material más fino para conservar el lomo.",
+        "Use thinner stock to keep the spine size.",
+      ),
+    );
+  }
+  if (model.g.adjustment && k === "soma") {
+    check(
+      tr(
+        "Espacio entre paredes para dos pestañas opuestas",
+        "Space between walls for two opposing tabs",
+      ),
+      w - stock,
+      2,
+      tr(
+        "Usa material más fino para conservar la arista.",
+        "Use thinner stock to keep the edge length.",
+      ),
+    );
+  }
   if (k === "casita") {
-    const usable = Math.min(7, h * 0.18, d * 0.16, w * 0.15);
+    const usable =
+      model.g.adjustment?.tabDepth ?? Math.min(7, h * 0.18, d * 0.16, w * 0.15);
     check(
       tr("Ancho de las pestañas", "Glue tab width"),
       usable,
@@ -314,7 +345,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
   if (k === "maleta" && model.g.adjustment)
     check(
       tr("Solape vertical de la tapa", "Vertical lid overlap"),
-      h * 0.45 - a,
+      (model.g.adjustment.skirt ?? h * 0.45) - a,
       1,
       tr(
         "Aumenta la altura o reduce el grosor.",
@@ -323,7 +354,27 @@ export function inspect(model, stock, tolerance, unit = "mm") {
     );
   const final = model.draw(1, 0, stock);
   const conflicts = contacts(final, stock).filter((c) => c.kind !== "skin");
-  const blocked = conflicts.length > 0 || (margin !== null && margin < 1e-7);
+  // Once the clearance falls below one sheet thickness, the spring
+  // motion can cross an opposite tab even when the final pose fits.
+  let travelLimit = 1;
+  if (k === "soma" && model.g.adjustment && w <= 4 * stock + tolerance) {
+    let clear = 0;
+    for (let i = 1; i <= 72; i++) {
+      const hits = contacts(model.draw(i / 100, 0, stock), stock);
+      if (hits.every((hit) => hit.kind === "skin")) clear = i;
+      if (hits.some((hit) => hit.kind === "cross")) {
+        travelLimit = clear / 100;
+        notes.push(
+          tr("Las pestañas se cruzan al plegar.", "Tabs cross during folding."),
+        );
+        break;
+      }
+    }
+  }
+  const blocked =
+    travelLimit < 1 ||
+    conflicts.length > 0 ||
+    (margin !== null && margin < 1e-7);
   let limit = 1;
   if (blocked) {
     warning = true;
@@ -341,7 +392,8 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       : model.plans.length > 1
         ? 0.36
         : 0.5;
-    if (conflicts.some(({ a, b }) => final[a].glue || final[b].glue)) {
+    if (travelLimit < 1) limit = travelLimit;
+    else if (conflicts.some(({ a, b }) => final[a].glue || final[b].glue)) {
       // Thick tabs can collide well before the usual insertion stage.
       // Stop at the last clear slider position, including along the reverse path.
       let lastClear = 0;

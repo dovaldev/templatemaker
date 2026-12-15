@@ -17,8 +17,8 @@ for (const [k, [, defaults]] of Object.entries(models))
       const g = forStock(k, input, { stock, tolerance: 0.1 }),
         m = model3d(k, input, g);
       const report = inspect(m, stock, 0.1);
-      if (stock <= 1.2)
-        assert.equal(report.limit, 1, k + stock + report.detail);
+      const blocked = stock === 5 && ["soma", "cuaderno"].includes(k);
+      assert.equal(report.limit < 1, blocked, k + stock + report.detail);
       if (report.limit < 1) assert.ok(report.warning);
       if (report.joint)
         assert.equal(report.joint.open, report.joint.expected, k);
@@ -100,4 +100,84 @@ test("Las medidas incorrectas no se vuelven válidas al sumar el grosor", () => 
     () => forStock("cubo", [9.9], { stock: 1, tolerance: 0 }),
     RangeError,
   );
+});
+
+test("Cartón de 5 mm · las pestañas llegan a las caras de destino", () => {
+  for (const k of [
+    "estrella3d",
+    "oblicuo",
+    "octaedro",
+    "icosaedro",
+    "maleta",
+    "carrusel",
+  ]) {
+    const v = models[k][1],
+      g = forStock(k, v, { stock: 5, tolerance: 0.1 });
+    const m = model3d(k, v, g),
+      fs = m.draw(1, 0, 5),
+      hits = contacts(fs, 5.015);
+    const parts = m.plans.map(({ i }) =>
+      fs.filter((f) => !f.glue && f.part === i),
+    );
+    for (const [i, f] of fs.entries()) {
+      if (!f.glue) continue;
+      const j = fs.indexOf(parts[f.tab.target][f.tab.receiver]);
+      assert.ok(
+        j >= 0 &&
+          hits.some(({ a, b }) => (i === a && j === b) || (i === b && j === a)),
+        k + " " + i,
+      );
+    }
+  }
+});
+test("Cartón de 5 mm · solape de la maleta y pestañas de la casa", () => {
+  for (const k of ["maleta", "casita"]) {
+    const v = models[k][1],
+      g = forStock(k, v, { stock: 5, tolerance: 0.1 });
+    const fs = model3d(k, v, g).draw(1, 0, 5);
+    const p = fs[0].points;
+    near(p[0].distanceTo(p[1]) - 5, v[0]);
+    near(p[1].distanceTo(p[2]) - 5, v[1]);
+    if (k === "maleta") {
+      const top = fs.find((f) => f.part === 1).points[0].z;
+      near(top - p[0].z - 5, v[2]);
+      const bottom = Math.min(
+        ...fs
+          .filter((f) => f.part === 1 && !f.glue)
+          .flatMap((f) => f.points.map((p) => p.z)),
+      );
+      assert.ok(g.adjustment.values[2] - bottom > 5.1);
+    } else {
+      near(g.adjustment.values[2] - 2.5, v[2]);
+      for (const face of g.parts[0].faces.slice(-9)) {
+        const [a, b, , c] = face;
+        const area = Math.abs(
+          (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]),
+        );
+        near(
+          area / Math.hypot(...a.map((x, j) => x - c[j])),
+          g.adjustment.tabDepth,
+        );
+        assert.ok(g.adjustment.tabDepth > 10.1);
+      }
+    }
+  }
+});
+test("Alternativas de menor espesor con las mismas cotas", () => {
+  for (const [k, stock] of [
+    ["soma", 3],
+    ["cuaderno", 1.5],
+  ]) {
+    const v = models[k][1],
+      m = model3d(k, v, forStock(k, v, { stock, tolerance: 0.1 }));
+    assert.equal(inspect(m, stock, 0.1).limit, 1);
+    for (let i = 0; i <= 100; i++)
+      assert.ok(
+        !contacts(m.draw(i / 100, 0, stock), stock).some(
+          (hit) => hit.kind === "cross",
+        ),
+      );
+    const thick = model3d(k, v, forStock(k, v, { stock: 5, tolerance: 0.1 }));
+    assert.ok(inspect(thick, 5, 0.1).margin < 0);
+  }
 });

@@ -65,10 +65,39 @@ try {
   );
   await page.click('[data-key="casita"]');
   await page.fill("#stock", "5");
-  assert.ok(await page.isVisible("#adjusted.warn"));
   await page.click("#solid");
-  await page.waitForSelector("#fit.warn");
-  assert.ok(Number(await page.inputValue("#progress")) < 100);
+  for (const key of [
+    "casita",
+    "maleta",
+    "estrella3d",
+    "oblicuo",
+    "octaedro",
+    "icosaedro",
+    "carrusel",
+    "soma",
+    "cuaderno",
+  ]) {
+    await page.locator('[data-key="' + key + '"]').evaluate((el) => el.click());
+    const blocked = ["soma", "cuaderno"].includes(key);
+    await page.waitForSelector(blocked ? "#fit.warn" : "#fit:not(.warn)");
+    assert.equal(await page.isVisible("#adjusted.warn"), blocked, key);
+    assert.equal(
+      Number(await page.inputValue("#progress")) < 100,
+      blocked,
+      key,
+    );
+    assert.equal(
+      await download("svg"),
+      svg(forStock(key, models[key][1], { stock: 5, tolerance: 0.1 })),
+      key,
+    );
+    if (blocked) {
+      await page.fill("#stock", key === "soma" ? "3" : "1.5");
+      await page.waitForSelector("#fit:not(.warn)");
+      assert.equal(await page.inputValue("#progress"), "100");
+      await page.fill("#stock", "5");
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(
     "Inside dimensions, thickness, manual links, US/ES, SVG, DXF, separate lid, slots, invalid input and blocked closure OK",

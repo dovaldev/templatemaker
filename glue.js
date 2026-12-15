@@ -123,12 +123,24 @@ function candidate(k, e, r, parts, base, closed, relief) {
   const taper = ["tetraedro", "octaedro", "icosaedro", "carrusel"].includes(k)
     ? 1.52
     : 1.04;
+  // Thick tabs on facets meeting at a vertex need a clear run from
+  // both ends of the edge. Leave enough width for the sloping shoulders.
+  const inset =
+    k === "estrella3d"
+      ? 6.5 * relief
+      : ["oblicuo", "octaedro", "icosaedro", "soma"].includes(k) ||
+          (k === "carrusel" && e.part === 6)
+        ? 4 * relief
+        : 0;
   const reverse = axis.clone().cross(rad).z < 0;
   for (const factor of [1, 0.75, 0.5, 0.32, 0.2]) {
     const depth = start * factor,
-      offset = r.depth ? len * 0.095 : Math.max(len * 0.13, depth * 0.78),
+      offset = r.depth
+        ? len * 0.095
+        : Math.max(len * 0.13, depth * 0.78, Math.min(len * 0.34, inset)),
       bevel = Math.min(
         len * 0.47 - offset,
+        inset > len * 0.13 ? depth : Infinity,
         (r.depth ? Math.min(depth * 1.12, len * 0.12) : depth * taper) +
           Math.min(relief, depth * 0.5),
       );
