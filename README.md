@@ -1,8 +1,10 @@
 # Pliega
 
-[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.1.0/Pliega-US-Letter-CC0.zip)
+[Open in US English](https://templatemaker.dovaldev.com/) · [Español](https://templatemaker.dovaldev.com/?lang=es) · [Try floral paper in 3D](https://templatemaker.dovaldev.com/?modelo=explosiva&sample=meadow&vista=3d) · [Download US Letter templates and English instructions](https://github.com/dovaldev/templatemaker/releases/download/v3.2.0/Pliega-US-Letter-CC0.zip)
 
-Create and fold 62 paper templates in your browser. The default is US English, inches, and US Letter. Switch between inches, centimeters, and millimeters without rescaling the design. Values in share links use millimeters. The printed size depends on printing at 100% without page fitting. SVG and DXF use millimeters. The code is MIT licensed and the original template designs and floral demo are CC0. Your own artwork retains its existing rights.
+In the 3D view, open **Paper Craft Studio**. Load up to 12 local papers, select a panel or the whole model, then choose a swatch. Use the side selector to decorate the two sides independently. Curved panels are grouped by surface. Mix papers, undo changes or add a repeating color and text pattern. Studio changes are preview-only and are cleared on reload.
+
+Create and fold 67 paper templates in your browser. The default is US English, inches, and US Letter. Switch between inches, centimeters, and millimeters without rescaling the design. Values in share links use millimeters. The printed size depends on printing at 100% without page fitting. SVG and DXF use millimeters. The code is MIT licensed and the original template designs and floral demo are CC0. Your own artwork retains its existing rights.
 
 Only the built-in pattern and its settings can travel in a link. Local images are not sent to the server or included in downloads. Changing language reloads the editor and clears local images. To make a private PNG preview, run `npm ci`, `npm run build`, then `node local-preview.mjs paper.jpg preview.png explosiva` with Chrome installed. The preview command uses an offline browser context and reads the build locally. Keep personal files outside the repository. Review the rendered content before sharing.
 
@@ -10,9 +12,9 @@ Run `node units.mjs` with the preview server running to check physical units, pa
 
 ## Español
 
-[Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 62 plantillas en SVG, PDF y DXF](plantillas/)
+[Crear una plantilla](https://templatemaker.dovaldev.com/) · [Abrir las 67 plantillas en SVG, PDF y DXF](plantillas/)
 
-[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.0.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
+[Descargar ZIP CC0](https://github.com/dovaldev/templatemaker/releases/download/v3.2.0/Pliega-CC0.zip) · [Guía de montaje](GUIA.md) · [Comparación de las 40 familias](CATALOGO.md) · [Créditos y licencias](https://templatemaker.dovaldev.com/creditos.html)
 
 Generador en español de cajas, sobres, bandejas, fundas y figuras de papel. El cálculo y la exportación se hacen en el navegador. El botón Compartir copia una URL que contiene las medidas, el modelo, la unidad, el papel y la pieza seleccionada. No necesitas una cuenta.
 

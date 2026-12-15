@@ -284,6 +284,8 @@ export function closure(k, values, faces) {
   const choose = (fs, idx) => idx.map((i) => fs[i]);
   if (
     [
+      "casita",
+      "libro",
       "cubo",
       "tetraedro",
       "octaedro",
@@ -305,6 +307,11 @@ export function closure(k, values, faces) {
     });
     return surface(walls, walls.length - 2);
   }
+  // Four crenellated parapets (seven horizontal, six vertical edges each),
+  // three open journal edges per cover plus the two spine ends, or four frame lips.
+  if (k === "castillo") return surface(faces, 4 * 13);
+  if (k === "diario") return surface(faces, 8);
+  if (k === "vitrina") return surface(faces, 4);
   if (k === "bolsillo") return surface(faces, 55);
   if (k === "almohada") {
     // Only the two longitudinal edges. End flaps bow and overlap.

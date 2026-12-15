@@ -2,6 +2,7 @@ import { models, make } from "../geometry.js";
 import { templates } from "../english.js";
 import { model3d } from "../folding/engine.js";
 import { paint } from "../folding/render.js";
+import { mixer } from "../folding/panels.js";
 import { placement } from "../paper.js";
 
 const $ = (id) => document.getElementById(id);
@@ -26,6 +27,16 @@ let folded,
   drag,
   frame,
   moving = false;
+const papers = [];
+const mix = mixer(canvas, $("targets"), sync);
+function sync() {
+  const id = mix.common() ?? papers.indexOf(paper);
+  for (const [j, b] of [...$("samples").children].entries())
+    b.setAttribute("aria-pressed", j === id);
+  $("status").textContent = id < 0 ? "Mixed" : id + 1 + " of " + papers.length;
+  $("undoMix").disabled = !mix.canUndo();
+  render();
+}
 function render() {
   if (!texture || !canvas.clientWidth) return;
   paint(
@@ -37,6 +48,11 @@ function render() {
     1,
     texture,
     uv,
+    mix.bind((group, s, i) => {
+      const id = mix.value(group, s);
+      if (id === undefined) return;
+      return { texture: papers[id], coords: uv[i] };
+    }),
   );
   slider.value = Math.round(progress * 100);
   $("percent").textContent = slider.value + "%";
@@ -75,7 +91,10 @@ function selectModel() {
     v = models[k][1];
   folded = model3d(k, v, make(k, v));
   flat = folded.draw(0);
+  const previous = mix.common();
+  mix.setup(flat, k, previous >= 0 ? previous : 0);
   reset();
+  sync();
 }
 function setMode() {
   $("mode").setAttribute("aria-pressed", moving);
@@ -96,22 +115,15 @@ function move(x, y) {
     render();
   }
 }
-function selectPaper(button, index, count) {
-  for (const b of $("samples").children)
-    b.setAttribute("aria-pressed", b === button);
-  const size = sheet.naturalHeight;
-  const buffer = document.createElement("canvas");
+function readPaper(index) {
+  const size = sheet.naturalHeight,
+    buffer = document.createElement("canvas");
   buffer.width = buffer.height = size;
   const ctx = buffer.getContext("2d");
   ctx.drawImage(sheet, index * size, 0, size, size, 0, 0, size, size);
-  paper = {
-    width: size,
-    height: size,
-    pixels: ctx.getImageData(0, 0, size, size).data,
-  };
+  const pixels = ctx.getImageData(0, 0, size, size).data;
   buffer.width = 0;
-  $("status").textContent = index + 1 + " of " + count;
-  map();
+  return { width: size, height: size, pixels, repeat: true };
 }
 async function start() {
   await sheet.decode();
@@ -141,10 +153,21 @@ async function start() {
       .drawImage(sheet, i * size, 0, size, size, 0, 0, 144, 144);
     button.setAttribute("aria-label", "Paper " + (i + 1));
     button.append(tile);
-    button.onclick = () => selectPaper(button, i, count);
+    papers.push(readPaper(i));
+    button.onclick = () => mix.apply(i);
     $("samples").append(button);
   }
-  $("samples").firstChild.click();
+  paper = papers[0];
+  map();
+  sync();
+  $("undoMix").onclick = mix.undo;
+  $("mix").onclick = () => mix.shuffle(count);
+  $("surprise").onclick = () => {
+    const options = keys.filter((k) => k !== model.value);
+    model.value = options[Math.floor(Math.random() * options.length)];
+    selectModel();
+    mix.shuffle(count);
+  };
   model.onchange = selectModel;
   scale.oninput = map;
   $("reset").onclick = reset;

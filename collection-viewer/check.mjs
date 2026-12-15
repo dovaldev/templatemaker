@@ -78,7 +78,7 @@ try {
       .replaceAll("SCRIPT_URL", url + "/viewer.js")
       .replace("SHEET_DATA", img);
     html =
-      '<section id="paper-preview"><iframe style="width:95%;height:650px" referrerpolicy="no-referrer" sandbox="allow-scripts" srcdoc="' +
+      '<section id="paper-preview"><iframe style="width:95%;height:810px" referrerpolicy="no-referrer" sandbox="allow-scripts" srcdoc="' +
       frame.replaceAll("&", "&amp;").replaceAll('"', "&quot;") +
       '"></iframe></section>';
     await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -99,7 +99,7 @@ try {
   const start = await pic(),
     count = await f.locator("#samples button").count();
   assert.ok(count >= 2);
-  assert.equal(await f.locator("#model option").count(), 62);
+  assert.equal(await f.locator("#model option").count(), 67);
   const before = page.url();
   const initial = requests.length;
   const resources = () =>
@@ -116,6 +116,21 @@ try {
     await page.screenshot({ path: process.env.PICS + "/viewer.png" });
   await f.getByRole("button", { name: "Paper 2", exact: true }).click();
   assert.ok(start !== (await pic()));
+  await f.locator("#model").selectOption("casita");
+  await f.locator("#mix").click();
+  assert.equal(await f.locator("#status").innerText(), "Mixed");
+  const mixed = await pic();
+  await scene.click();
+  assert.notEqual(await f.locator("#panelTarget").inputValue(), "0");
+  await f.locator("#panelSide").selectOption("-1");
+  await f.getByRole("button", { name: "Paper 1", exact: true }).click();
+  await f.locator("#undoMix").click();
+  await f.locator("#panelTarget").selectOption("0");
+  await f.locator("#panelSide").selectOption("0");
+  assert.equal(mixed, await pic());
+  await f.locator("#surprise").click();
+  assert.notEqual(await f.locator("#model").inputValue(), "casita");
+  await f.locator("#model").selectOption("casita");
   await f.locator("#toggle").click();
   await page.waitForTimeout(500);
   await f.locator("#toggle").click();
@@ -154,7 +169,7 @@ try {
     ),
   );
   console.log(
-    "62 models, two credits, private selection, folding and mobile OK",
+    "67 models, two credits, private selection, folding and mobile OK",
   );
 } finally {
   server?.close();

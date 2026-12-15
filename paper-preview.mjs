@@ -137,7 +137,7 @@ try {
   assert.deepEqual(failures, []);
   assert.deepEqual(uploads, []);
   console.log(
-    "62 modelos con papel en tres posiciones, arrastre, giro, tamaño, repetición, pieza, móvil y borrado verificados",
+    "67 modelos con papel en tres posiciones, arrastre, giro, tamaño, repetición, pieza, móvil y borrado verificados",
   );
 } finally {
   await browser.close();

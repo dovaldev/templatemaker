@@ -123,6 +123,7 @@ function assembly(k, [w, d, h, a, b, c], i, p, list) {
 }
 function angle(k, [w, d, h, a, b], part, p, { a: u, b: z, i, j }) {
   const vertical = Math.abs(u.x - z.x) < 1e-5;
+  if (k === "casita" && i !== 0) return half - Math.atan2(a, w / 2);
   if (solidAngles[k]) return solidAngles[k];
   if (k === "soma") return 0;
   if (

@@ -1,3 +1,4 @@
+import { crafts, craft } from "./crafts.js";
 import { stationery, makeStationery } from "./stationery.js";
 import { equipment, requireFit } from "./packaging.js";
 import { shapes } from "./shapes.js";
@@ -313,9 +314,14 @@ export function dimension(name) {
     return [1, 500, false, true];
   return [10, 1000, false, true];
 }
+Object.assign(extra, crafts);
 export function generate(k, v) {
   const pieces =
-    makeStationery(k, v) || solids(k, v[0]) || shapes(k, v) || equipment(k, v);
+    craft(k, v) ||
+    makeStationery(k, v) ||
+    solids(k, v[0]) ||
+    shapes(k, v) ||
+    equipment(k, v);
   const g = layout(pieces);
   requireFit(
     Math.max(g.width, g.height) < 5000,

@@ -497,3 +497,43 @@ Archivo `esquinas` · [Editar medidas](https://templatemaker.dovaldev.com/?model
 Lado 28 mm · Pestaña 5 mm
 
 Pliega los dos bordes rectos y pega las pestañas por debajo de la foto, sobre la página. Deja libre la diagonal para deslizar la foto.
+
+## Casita de papel
+
+Archivo `casita` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=casita)
+
+Ancho 50 mm · Fondo 42 mm · Alto 40 mm · Tejado 18 mm
+
+Recorta los huecos de puerta y ventanas. Levanta las paredes, une las esquinas con cinta por dentro y junta el tejado en la cumbrera.
+
+## Torre de castillo
+
+Archivo `castillo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=castillo)
+
+Ancho 44 mm · Fondo 44 mm · Alto 68 mm
+
+Recorta las almenas y ventanas. Levanta los cuatro muros y pega las esquinas con cinta interior. Combina varias torres para formar un castillo.
+
+## Caja libro
+
+Archivo `libro` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=libro)
+
+Ancho 68 mm · Fondo 96 mm · Alto 18 mm
+
+Forma la bandeja y une las esquinas con cinta por dentro. Usa el lateral largo como lomo y abate la cubierta sin pegarla.
+
+## Cubierta de junk journal
+
+Archivo `diario` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=diario)
+
+Ancho 85 mm · Alto 120 mm · Fondo 14 mm
+
+Recorta los tres orificios del lomo y dobla las tapas. Sujeta las páginas dobladas con hilo por los tres orificios.
+
+## Marco con profundidad
+
+Archivo `vitrina` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=vitrina)
+
+Ancho 95 mm · Fondo 70 mm · Alto 20 mm
+
+Fija una imagen al fondo, levanta las paredes y une las esquinas con cinta. Abate los cuatro bordes biselados hacia dentro y únelos por detrás.

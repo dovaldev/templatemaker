@@ -11,7 +11,7 @@ import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
 if (es) {
   document.querySelector("#zip").href =
-    "https://github.com/dovaldev/templatemaker/releases/download/v3.0.0/Pliega-CC0.zip";
+    "https://github.com/dovaldev/templatemaker/releases/download/v3.2.0/Pliega-CC0.zip";
   document.documentElement.lang = "es";
   const walk = document.createTreeWalker(
     document.documentElement,
@@ -39,11 +39,11 @@ if (es) {
   link.setAttribute("aria-label", "English");
 }
 const categories = {
-  "Papelería y eventos": "botella faja mesa album bolsillo esquinas",
+  "Papelería y eventos": "botella faja mesa album bolsillo esquinas diario vitrina",
   "Cajas y envases":
-    "caja tapa tarjetas curva cajon baja almohada paneles trapecio funda",
+    "caja tapa tarjetas curva cajon baja almohada paneles trapecio funda libro",
   "Regalos y fiesta":
-    "corazon ataud porcion huevo estrellaCaja explosiva leche asa cesta etiqueta farol",
+    "corazon ataud porcion huevo estrellaCaja explosiva leche asa cesta etiqueta farol casita castillo",
   "Sobres y bolsas": "sobre correo bolsa",
   Organización: "bandeja separador marco inserto encajable expositor",
   "Cajas geométricas":

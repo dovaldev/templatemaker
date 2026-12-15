@@ -1,4 +1,24 @@
 export const templates = {
+  casita: [
+    "Paper house",
+    "Cut out the windows and doorway. Raise the walls, tape the corners inside and join the two roof panels along the ridge.",
+  ],
+  castillo: [
+    "Castle tower",
+    "Cut the battlements and window openings. Raise the walls and tape the corners inside. Make several towers to build a castle.",
+  ],
+  libro: [
+    "Book box",
+    "Raise the tray walls and tape the corners inside. Use the long side as the spine and fold the cover over the tray. Leave it unglued.",
+  ],
+  diario: [
+    "Junk journal cover",
+    "Cut the three spine holes. Fold the covers up and sew folded pages through the holes.",
+  ],
+  vitrina: [
+    "Shadow box frame",
+    "Mount a picture on the back. Raise and tape the walls. Fold the beveled lips inward and tape the miters from behind.",
+  ],
   caja: [
     "Gift box",
     "Glue the side tab inside. Fold the short flaps first, then tape the long flaps shut.",

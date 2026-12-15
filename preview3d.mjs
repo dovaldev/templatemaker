@@ -52,7 +52,7 @@ try {
       assert.equal((await image()) === end, n === 100, k + " " + n);
     }
   }
-  console.log("62 modelos en 3D");
+  console.log("67 modelos en 3D");
   await page.locator("[data-key=tapa]").evaluate((e) => e.click());
   await click("unfold");
   await page.waitForFunction(

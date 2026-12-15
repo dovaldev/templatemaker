@@ -12,7 +12,7 @@ const palette = [
   [242, 189, 67],
   [90, 181, 221],
 ];
-export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
+export function paint(canvas, faces, stock, az, el, zoom, texture, uv, mixer) {
   const ctx = canvas.getContext("2d");
   const ratio = Math.min(2, 1350 / canvas.clientWidth);
   const w = Math.round(canvas.clientWidth * ratio),
@@ -58,8 +58,14 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
     h / 2 - ((u + b) * scale) / 2,
   );
   const screen = (p) => view(p).multiplyScalar(scale).add(center);
+  let material = texture,
+    hit = 0;
+  if (mixer) {
+    if (mixer.hits?.length !== w * h) mixer.hits = new Int16Array(w * h);
+    else mixer.hits.fill(0);
+  }
   function sample(u, v, shade) {
-    const { pixels, width, height, repeat } = texture;
+    const { pixels, width, height, repeat } = material;
     let x = Math.floor(u),
       y = Math.floor(v);
     if (repeat) {
@@ -99,6 +105,9 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
                 shade,
               )
             : color;
+          if (mixer) {
+            mixer.hits[i] = hit;
+          }
           depth[i] = z;
         }
       }
@@ -123,7 +132,7 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
     index,
     { points, holes, style, part, outline },
   ] of faces.entries()) {
-    const coords = uv?.[index];
+    let coords = uv?.[index];
     const normal = V();
     for (let j = 1; j < points.length - 1; j++)
       normal.add(
@@ -131,6 +140,18 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
       );
     if (normal.lengthSq() < 1e-18) continue;
     normal.normalize();
+    material = texture;
+    if (mixer) {
+      const f = mixer.faces()[index],
+        s = normal.dot(front) * f.sign < 0 ? -1 : 1;
+      hit = f.group * s;
+
+      const override = mixer.get(f.group, s, index);
+      if (override) {
+        material = override.texture;
+        coords = override.coords;
+      }
+    }
     if (normal.dot(front) < 0) normal.negate();
     const rings = [points, ...holes],
       all = [],
@@ -153,7 +174,7 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
         : points.length === 3
           ? [0, 1, 2]
           : [0, 1, 2, 0, 2, 3];
-    const base = texture ? [227, 220, 210] : palette[part % palette.length];
+    const base = material ? [227, 220, 210] : palette[part % palette.length];
     const color = (f) =>
       base.reduce(
         (c, n, i) => c | (Math.min(255, Math.round(n * f)) << (8 * i)),
@@ -196,6 +217,23 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv) {
         triangle(top[a], top[b], bottom[b], rim);
         if (outline) line(top[a], top[b], edge);
       }
+  }
+  if (mixer?.active()) {
+    const ids = mixer.hits,
+      group = mixer.active(),
+      side = mixer.which();
+    const d = Math.max(1, Math.round(1.5 * ratio));
+    for (let i = 0; i < ids.length; i++) {
+      const n = ids[i];
+      if (Math.abs(n) !== group || (side && n * side < 0)) continue;
+      if (
+        ids[i - d] !== n ||
+        ids[i + d] !== n ||
+        ids[i - w * d] !== n ||
+        ids[i + w * d] !== n
+      )
+        pixels[i] = 0xff24dffa;
+    }
   }
   ctx.putImageData(image, 0, 0);
 }

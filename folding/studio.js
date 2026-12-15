@@ -1,3 +1,4 @@
+import { palette } from "./palette.js";
 import { tr } from "../locale.js";
 import { model3d } from "./engine.js";
 import { paint } from "./render.js";
@@ -20,6 +21,7 @@ export function studio() {
     frame,
     drag,
     lastKey;
+  const colors = palette(canvas, draw);
   function draw() {
     if (!model || !canvas.clientWidth) return;
     const faces = model.draw(t, apart.checked ? 0.85 : 0, stock);
@@ -32,6 +34,7 @@ export function studio() {
       zoom,
       texture,
       uv,
+      colors.layer(),
     );
     slider.value = t * 100;
     el("percent").textContent = Math.round(t * 100) + " %";
@@ -111,6 +114,7 @@ export function studio() {
     result.classList.remove("warn");
     if (!valid) {
       model = null;
+      colors.setup(null);
       result.textContent = g
         ? tr(
             "Introduce un grosor de 0,01 a 5 mm y una reserva de 0 a 5 mm.",
@@ -137,6 +141,7 @@ export function studio() {
             [...f.points, ...f.holes.flat()].map((p) => texture.uv(p)),
           )
       : null;
+    colors.setup(model, k + ":" + selected);
     el("motion").hidden = k === "etiqueta";
     el("separation").hidden = selected >= 0 || all.plans.length === 1;
     if (el("separation").hidden) apart.checked = false;

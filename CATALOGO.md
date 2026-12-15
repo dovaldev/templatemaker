@@ -66,3 +66,8 @@ Se revisaron las 40 categorías públicas del catálogo español de Templatemake
 | Adicional | [Miniálbum acordeón](plantillas/album.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=album) |
 | Adicional | [Bolsillo de álbum](plantillas/bolsillo.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=bolsillo) |
 | Adicional | [Esquineras para fotos](plantillas/esquinas.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=esquinas) |
+| Adicional | [Casita de papel](plantillas/casita.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=casita) |
+| Adicional | [Torre de castillo](plantillas/castillo.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=castillo) |
+| Adicional | [Caja libro](plantillas/libro.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=libro) |
+| Adicional | [Cubierta de junk journal](plantillas/diario.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=diario) |
+| Adicional | [Marco con profundidad](plantillas/vitrina.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=vitrina) |

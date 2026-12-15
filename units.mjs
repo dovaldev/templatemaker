@@ -92,7 +92,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "US Letter, inch/cm/mm, default English, 62 models, stock, sample and Spanish OK",
+    "US Letter, inch/cm/mm, default English, 67 models, stock, sample and Spanish OK",
   );
 } finally {
   await browser.close();
