@@ -29,7 +29,16 @@ export function studio() {
       canvas,
       faces,
       stock,
-      az + 0.59 * t,
+      az +
+        (0.59 +
+          ((
+            texture
+              ? ["adviento", "mochila", "maleta"].includes(model.k)
+              : model.k === "popup"
+          )
+            ? Math.PI
+            : 0)) *
+          t,
       Math.PI / 2 - t * 0.94 + tilt,
       zoom,
       texture,

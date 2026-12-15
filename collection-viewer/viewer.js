@@ -43,7 +43,12 @@ function render() {
     canvas,
     folded.draw(progress, 0, 0.3),
     0.3,
-    az + 0.59 * progress,
+    az +
+      (0.59 +
+        (["adviento", "mochila", "maleta"].includes(model.value)
+          ? Math.PI
+          : 0)) *
+        progress,
     Math.PI / 2 - 0.94 * progress + tilt,
     1,
     texture,

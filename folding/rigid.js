@@ -183,9 +183,15 @@ function angle(k, [w, d, h, a, b], part, p, { a: u, b: z, i, j }) {
 export function prepare(k, values, part, p) {
   const list = faces(p),
     joints = tree(list);
-  const target = assembly(k, values, part, p, list);
+  const target = p.rig
+    ? pose(v(p.rig.at), v(p.rig.x), v(p.rig.y))
+    : assembly(k, values, part, p, list);
   for (const joint of joints) {
-    joint.angle = joint.sign * angle(k, values, part, p, joint);
+    joint.angle =
+      joint.sign *
+      (p.rig
+        ? (p.rig.angles?.[joint.j] ?? half)
+        : angle(k, values, part, p, joint));
     if (k === "soma") {
       // Recover the signed fold from the actual voxel surface, including reflex edges.
       const { i, j, axis } = joint;

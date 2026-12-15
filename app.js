@@ -12,7 +12,7 @@ import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
 if (es) {
   document.querySelector("#zip").href =
-    "https://github.com/dovaldev/templatemaker/releases/download/v3.2.0/Pliega-CC0.zip";
+    "https://github.com/dovaldev/templatemaker/releases/download/v3.3.0/Pliega-CC0.zip";
   document.documentElement.lang = "es";
   const walk = document.createTreeWalker(
     document.documentElement,
@@ -41,13 +41,13 @@ if (es) {
 }
 const categories = {
   "Papelería y eventos":
-    "botella faja mesa album bolsillo esquinas diario vitrina",
+    "botella faja mesa album bolsillo esquinas diario vitrina popup cuaderno",
   "Cajas y envases":
-    "caja tapa tarjetas curva cajon baja almohada paneles trapecio funda libro",
+    "caja tapa tarjetas curva cajon baja almohada paneles trapecio funda libro maleta caramelo",
   "Regalos y fiesta":
-    "corazon ataud porcion huevo estrellaCaja explosiva leche asa cesta etiqueta farol casita castillo",
-  "Sobres y bolsas": "sobre correo bolsa",
-  Organización: "bandeja separador marco inserto encajable expositor",
+    "corazon ataud porcion huevo estrellaCaja explosiva leche asa cesta etiqueta farol casita castillo fortaleza carrusel mariposa petalos multicapa",
+  "Sobres y bolsas": "sobre correo bolsa mochila bolso",
+  Organización: "bandeja separador marco inserto encajable expositor adviento",
   "Cajas geométricas":
     "prisma hexagono rombo redonda elipse poligonal poligonalTapa",
   "Sólidos y adornos":
@@ -356,7 +356,15 @@ function render() {
   if (parts.length > 1 && select.options.length !== parts.length + 1) {
     select.replaceChildren(new Option(tr("Conjunto", "All pieces"), ""));
     parts.forEach((_, i) =>
-      select.add(new Option(tr("Pieza ", "Piece ") + (i + 1), String(i))),
+      select.add(
+        new Option(
+          k === "adviento"
+            ? (i % 2 ? tr("Funda ", "Sleeve ") : tr("Cajón ", "Drawer ")) +
+                (1 + Math.floor(i / 2))
+            : tr("Pieza ", "Piece ") + (i + 1),
+          String(i),
+        ),
+      ),
     );
   }
   if (requestedPart && parts.length > 1) {

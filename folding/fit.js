@@ -101,7 +101,18 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       notes.push(action);
     }
   }
-  if (["explosiva", "tapa", ...covered].includes(k)) {
+  if (["adviento", "maleta", "multicapa", "cuaderno", "carrusel"].includes(k)) {
+    const gap = k === "cuaderno" ? 1 : k === "carrusel" ? 1.5 : a;
+    check(
+      tr("Separación entre piezas", "Gap between parts"),
+      gap,
+      1,
+      tr(
+        "Usa papel más fino o aumenta la separación.",
+        "Use thinner stock or increase the gap.",
+      ),
+    );
+  } else if (["explosiva", "tapa", ...covered].includes(k)) {
     const cover = covered.includes(k) ? 2 : 1;
     const gap = clearance(group(0)[0].points, group(cover)[0].points);
     check(
@@ -254,7 +265,10 @@ export function inspect(model, stock, tolerance, unit = "mm") {
       ),
     );
   if (joint) {
-    if (joint.open !== joint.expected) {
+    if (
+      joint.open !== joint.expected ||
+      joint.parts?.some((c) => c.open !== c.expected)
+    ) {
       warning = true;
       notes.push(
         tr(
@@ -281,6 +295,34 @@ export function inspect(model, stock, tolerance, unit = "mm") {
 export function closure(k, values, faces) {
   const group = (i) => faces.filter((f) => f.part === i);
   const surface = (fs, expected = 0) => ({ ...seams(fs), expected });
+  // Count open boundaries per part. Matching edges on two separate parts
+  // (e.g. the strap resting on a lid) are not seams within either net.
+  const boundaries = {
+    mochila: [3, 4, 8, 8],
+    bolso: [8],
+    maleta: [4, 4, 8, 8, 8],
+    multicapa: [4, 4, 4, 4],
+    petalos: [4 * 24],
+    mariposa: [2 * 10 + 6],
+    caramelo: [2 * 6],
+    popup: [6, 10, 64],
+    carrusel: [8, 8, 8, 8, 8, 8, 0],
+    fortaleza: [52, 52, 52, 52, 24, 24, 24, 24],
+    cuaderno: [8, 6, 6, 4, 4, 8],
+  };
+  if (k === "adviento" || Object.hasOwn(boundaries, k)) {
+    const expected =
+      k === "adviento"
+        ? Array.from({ length: 48 }, (_, i) => (i % 2 ? 8 : 4))
+        : boundaries[k];
+    const checks = expected.map((n, i) => surface(group(i), n));
+    return {
+      open: checks.reduce((n, c) => n + c.open, 0),
+      paired: checks.reduce((n, c) => n + c.paired, 0),
+      expected: expected.reduce((a, b) => a + b),
+      parts: checks,
+    };
+  }
   const choose = (fs, idx) => idx.map((i) => fs[i]);
   if (
     [

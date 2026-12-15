@@ -537,3 +537,99 @@ Archivo `vitrina` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo
 Ancho 95 mm · Fondo 70 mm · Alto 20 mm
 
 Fija una imagen al fondo, levanta las paredes y une las esquinas con cinta. Abate los cuatro bordes biselados hacia dentro y únelos por detrás.
+
+## Mochila
+
+Archivo `mochila` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=mochila)
+
+Ancho 52 mm · Fondo 28 mm · Alto 64 mm
+
+Levanta las cuatro paredes y une las esquinas con cinta interior. Abate la tapa y su solapa. Monta el bolsillo con la abertura hacia arriba, fíjalo al frente y pega los extremos de los dos tirantes detrás.
+
+## Bolso de regalo
+
+Archivo `bolso` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=bolso)
+
+Ancho 64 mm · Fondo 32 mm · Alto 49 mm · Subida asa 21 mm
+
+Recorta las dos asas y los ojales centrales. Levanta los laterales, une las esquinas por dentro y pasa una cinta por los dos ojales para cerrar.
+
+## Maleta vintage
+
+Archivo `maleta` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=maleta)
+
+Ancho 72 mm · Fondo 48 mm · Alto 20 mm · Holgura 1 mm
+
+Monta las dos bandejas con cinta interior. Encaja la mayor sobre la menor. Pega el asa al frontal y sujeta las dos correas al dorso. Pliega las correas sobre la tapa y fija sus extremos con puntos adhesivos.
+
+## Caja sorpresa de tres niveles
+
+Archivo `multicapa` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=multicapa)
+
+Lado 54 mm · Alto 48 mm · Alto tapa 15 mm · Holgura 1 mm
+
+Centra las tres cruces de mayor a menor y pega únicamente sus bases. Deja los lados libres. Une las esquinas de la tapa con cinta. Levanta los paneles desde dentro hacia fuera y coloca la tapa. Al quitarla, los niveles se abren.
+
+## Caja de pétalos
+
+Archivo `petalos` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=petalos)
+
+Lado 47 mm · Alto 28 mm
+
+Perfora los pétalos y los ocho ojales laterales. Levanta las paredes y ata los pares de ojales de las esquinas con hilo. Dobla los cuatro pétalos y pasa una cinta por sus extremos. Cierra con un lazo, sin pegamento.
+
+## Caja mariposa
+
+Archivo `mariposa` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=mariposa)
+
+Ancho 54 mm · Fondo 42 mm · Alto 30 mm
+
+Recorta las alas y perfora los ojales. Levanta y une las esquinas con cinta. Dobla las dos medias tapas hacia el centro y las alas hacia arriba por las líneas naranjas. Ata los ojales con un lazo.
+
+## Calendario de Adviento
+
+Archivo `adviento` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=adviento)
+
+Ancho 28 mm · Fondo 34 mm · Alto 25 mm · Holgura 1 mm
+
+Cada pareja incluye un cajón y una funda. Numera los frentes del 1 al 24. Une las esquinas de cada cajón. Cierra cada funda con cinta exterior. Forma seis columnas de cuatro fundas con las aberturas al frente. Pega las fundas entre sí e introduce los cajones.
+
+## Envoltorio de caramelo
+
+Archivo `caramelo` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=caramelo)
+
+Lado 23 mm · Largo 74 mm · Frontal 26 mm
+
+Cierra el tubo hexagonal con cinta interior. Pliega los seis segmentos de cada extremo hacia el centro, abre las puntas por las líneas naranjas y ata cada cuello con cinta. Para dulces ya envueltos.
+
+## Tarjeta pop-up
+
+Archivo `popup` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=popup)
+
+Ancho 84 mm · Alto 65 mm · Profundidad 21 mm
+
+Dobla la tarjeta en ángulo recto. Forma un escalón con la tira, pega sus pestañas al fondo y al suelo a una distancia del pliegue igual a la profundidad. Fija solo la parte inferior del corazón al frente del escalón. Comprueba el cierre antes de pegar.
+
+## Carrusel de papel
+
+Archivo `carrusel` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=carrusel)
+
+Diámetro 94 mm · Alto 62 mm · Tejado 27 mm
+
+Une los dos discos inferiores por el centro con un encuadernador de latón holgado. Cierra los cuatro postes cuadrados y fíjalos en los cuatro puntos cardinales del disco móvil, a un tercio del diámetro desde el centro. Coloca el techo, levanta sus ocho triángulos y une sus aristas. Gira a mano.
+
+## Castillo con murallas
+
+Archivo `fortaleza` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=fortaleza)
+
+Lado 32 mm · Largo 60 mm · Alto 55 mm
+
+Monta las cuatro torres y une sus esquinas por dentro. Dobla las pestañas de las murallas hacia el patio. Pega cada muralla entre dos torres, centrada en sus lados. Deja el portón al frente.
+
+## Junk journal con bolsillos
+
+Archivo `cuaderno` · [Editar medidas](https://templatemaker.dovaldev.com/?modelo=cuaderno)
+
+Ancho 76 mm · Alto 102 mm · Fondo 14 mm
+
+Dobla la cubierta por el lomo. Pliega los dos cuadernillos y cóselos por el centro a la cubierta con hilo. Pega los bolsillos por tres lados en las caras interiores. Rodea el diario con la banda y cierra su unión con cinta.

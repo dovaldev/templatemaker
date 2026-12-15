@@ -51,6 +51,11 @@ export function render(k, n) {
     model = model3d(k, v, g);
   const floral = [
     "casita",
+    "mochila",
+    "petalos",
+    "carrusel",
+    "bolso",
+    "cuaderno",
     "tapa",
     "huevo",
     "sobre",
@@ -69,6 +74,14 @@ export function render(k, n) {
     .draw(0)
     .map((f) => [...f.points, ...f.holes.flat()].map((p) => tx.uv(p)));
   const [t, az, el] = {
+    mochila: [1, Math.PI + 0.62, 0.49],
+    maleta: [0.89, Math.PI + 0.41, 0.62],
+    multicapa: [0.51, 0.4, 0.85],
+    adviento: [1, Math.PI + 0.48, 0.42],
+    popup: [1, 0.25, 0.58],
+    caramelo: [1, 0.54, 0.34],
+    carrusel: [1, 0.5, 0.37],
+    cuaderno: [0.75, 0.3, 0.76],
     explosiva: [0.89, 0.52, 0.52],
     album: [0.7, 0.32, 0.88],
     sobre: [0.72, 0.1, 1.25],

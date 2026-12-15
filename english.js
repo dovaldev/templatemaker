@@ -1,4 +1,6 @@
+import { projectEnglish } from "./projects.js";
 export const templates = {
+  ...projectEnglish,
   casita: [
     "Paper house",
     "Cut out the windows and doorway. Raise the walls, tape the corners inside and join the two roof panels along the ridge.",
@@ -293,6 +295,13 @@ export const fields = {
   Pestaña: "Tab width",
 };
 export const errors = {
+  "Reduce la profundidad del escalón.":
+    "Use a step depth below 44% of the card height.",
+  "La tapa no debe superar la altura.":
+    "Keep the lid height at or below the box height.",
+  "Reduce el fondo del lomo.": "Use a spine depth under half the cover width.",
+  "Reduce la holgura de la maleta.":
+    "Use a clearance below 8% of the suitcase height.",
   "Reduce la curvatura para dejar espacio entre pliegues.":
     "Reduce the curve to leave room between folds.",
   "La altura debe superar medio fondo para el fuelle.":

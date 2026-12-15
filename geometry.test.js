@@ -35,7 +35,7 @@ test("Cobertura de tipos y modelos adicionales", () => {
   assert.equal(Object.keys(coverage).length, 40);
   assert.equal(new Set(ids).size, 44);
   for (const id of ids) assert.ok(Object.hasOwn(models, id));
-  assert.equal(Object.keys(models).length, 67);
+  assert.equal(Object.keys(models).length, 79);
 });
 for (const [k, [, v]] of Object.entries(models))
   test(k, async () => {

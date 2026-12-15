@@ -63,6 +63,11 @@ try {
   await p.waitForSelector("#paperTile", { state: "attached" });
   const matrix = () => p.getAttribute("#paperTile", "patternTransform");
   const initial = await matrix();
+  await p
+    .locator("#view")
+    .evaluate((e) =>
+      e.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
   const box = await p.locator("#view").boundingBox();
   await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await p.mouse.down();
@@ -137,7 +142,7 @@ try {
   assert.deepEqual(failures, []);
   assert.deepEqual(uploads, []);
   console.log(
-    "67 modelos con papel en tres posiciones, arrastre, giro, tamaño, repetición, pieza, móvil y borrado verificados",
+    "79 modelos con papel en tres posiciones, arrastre, giro, tamaño, repetición, pieza, móvil y borrado verificados",
   );
 } finally {
   await browser.close();

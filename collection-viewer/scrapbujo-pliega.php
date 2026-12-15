@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ScrapBujo Paper Preview
  * Description: Show curated paper swatches in an isolated 3D viewer.
- * Version: 1.3.0
+ * Version: 1.4.0
  * License: MIT
  */
 defined('ABSPATH') || exit;
@@ -15,7 +15,7 @@ add_filter('the_content', static function ($content) {
         return $content;
     }
     $id = (int) get_the_ID();
-    $path = "studio/$id.html";
+    $path = "studio33/$id.html";
     if (!is_file(__DIR__ . '/' . $path)) return $content;
     $src = plugins_url($path, __FILE__) . '?v=' . filemtime(__DIR__ . '/' . $path);
     $html = '<section class="sb-fold" id="paper-preview" aria-label="Paper preview in 3D">'

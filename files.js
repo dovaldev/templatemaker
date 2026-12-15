@@ -1,3 +1,4 @@
+import { packedSheets } from "./packing.js";
 import { tr } from "./locale.js";
 import {
   PDFDocument,
@@ -122,6 +123,10 @@ export function sheet(g, type) {
   let [a, b] = { A4: [210, 297], A3: [297, 420], Carta: [215.9, 279.4] }[type];
   if (w > h) [a, b] = [b, a];
   if (!g.separate && w <= a && h <= b) return [a, b];
+  if (g.parts?.[0]?.rig && g.parts.length > 1) {
+    const packed = packedSheets(g.parts, a, b);
+    if (packed) return packed;
+  }
   if (g.parts?.every((p) => sheet(p, type)))
     return g.parts.map((p) => sheet(p, type));
   return null;
@@ -197,7 +202,8 @@ export async function pdf(model, size) {
     if (tile) page.pushOperators(popGraphicsState());
   };
   if (size.tiles) for (const tile of size.tiles) draw(model, [210, 297], tile);
-  else if (multiple) model.parts.forEach((g, i) => draw(g, size[i]));
+  else if (multiple)
+    (size.drawings || model.parts).forEach((g, i) => draw(g, size[i]));
   else draw(model, size);
   return doc.save();
 }

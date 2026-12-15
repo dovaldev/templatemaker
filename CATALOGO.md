@@ -71,3 +71,15 @@ Se revisaron las 40 categorías públicas del catálogo español de Templatemake
 | Adicional | [Caja libro](plantillas/libro.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=libro) |
 | Adicional | [Cubierta de junk journal](plantillas/diario.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=diario) |
 | Adicional | [Marco con profundidad](plantillas/vitrina.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=vitrina) |
+| Adicional | [Mochila](plantillas/mochila.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=mochila) |
+| Adicional | [Bolso de regalo](plantillas/bolso.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=bolso) |
+| Adicional | [Maleta vintage](plantillas/maleta.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=maleta) |
+| Adicional | [Caja sorpresa de tres niveles](plantillas/multicapa.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=multicapa) |
+| Adicional | [Caja de pétalos](plantillas/petalos.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=petalos) |
+| Adicional | [Caja mariposa](plantillas/mariposa.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=mariposa) |
+| Adicional | [Calendario de Adviento](plantillas/adviento.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=adviento) |
+| Adicional | [Envoltorio de caramelo](plantillas/caramelo.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=caramelo) |
+| Adicional | [Tarjeta pop-up](plantillas/popup.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=popup) |
+| Adicional | [Carrusel de papel](plantillas/carrusel.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=carrusel) |
+| Adicional | [Castillo con murallas](plantillas/fortaleza.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=fortaleza) |
+| Adicional | [Junk journal con bolsillos](plantillas/cuaderno.svg) | [Abrir](https://templatemaker.dovaldev.com/?modelo=cuaderno) |

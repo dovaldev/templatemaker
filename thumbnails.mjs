@@ -17,6 +17,8 @@ try {
   await page.addScriptTag({ content: bundle[0].output[0].code });
   await mkdir("previews", { recursive: true });
   for (const [i, key] of Object.keys(models).entries()) {
+    if (process.argv.length > 2 && !process.argv.slice(2).includes(key))
+      continue;
     const url = await page.evaluate(
       ([k, n]) => window.Gallery.render(k, n),
       [key, i],

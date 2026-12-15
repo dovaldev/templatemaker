@@ -12,11 +12,26 @@ export function model3d(k, values, g, selected = -1) {
     return { ...plan, p, start, i };
   });
   function draw(t, explode = 0, stock = 0) {
+    const popup = k === "popup" && selected < 0 && !explode;
+    const spin = k === "carrusel" && selected < 0;
+    const phase = popup
+      ? Math.min(1, t / 0.62)
+      : spin
+        ? Math.min(1, t / 0.8)
+        : t;
+    const turn = spin && t > 0.8 ? (t - 0.8) * Math.PI * 10 : 0;
+    // After assembly, the step forms a parallelogram with the card leaves.
+    const book =
+      popup && t > 0.62
+        ? (Math.PI / 2 - 0.035) * Math.sin((Math.PI * (t - 0.62)) / 0.38)
+        : 0;
     const wrap = covered.includes(k),
       lid = wrap || ["tapa", "explosiva", "cajon"].includes(k);
-    const staged = selected < 0 && (lid || k === "separador");
-    const fold = staged ? Math.min(1, t / 0.72) : t;
-    const lift = staged ? Math.min(1, (1 - t) / 0.28) : 0;
+    const project =
+      selected < 0 && plans.some((plan) => plan.p.rig?.lift?.some(Boolean));
+    const staged = selected < 0 && (project || lid || k === "separador");
+    const fold = staged ? Math.min(1, phase / 0.72) : phase;
+    const lift = staged ? Math.min(1, (1 - phase) / 0.28) : 0;
     const groups = plans.map(({ p, i, target, start, draw }) => {
       if (selected >= 0 && i !== selected) return [];
       const move = target || pose();
@@ -38,6 +53,14 @@ export function model3d(k, values, g, selected = -1) {
               ? plans[1].p.faces[0][2][1] * 1.3
               : values[2] + values[1] * 0.6);
       }
+      if (project && p.rig?.lift)
+        offset.addScaledVector(v(p.rig.lift), fold * lift + explode);
+      if (k === "multicapa" && i < 3)
+        offset.z += (stock + explode * values[1] * 0.6) * i * fold;
+      if (k === "adviento" && selected < 0 && i % 2 === 0 && fold === 1) {
+        const distance = Math.min(1, lift * (1 + (i % 12) / 14));
+        offset.y -= values[1] * 1.12 * (distance - lift);
+      }
       return draw(fold).map((f, j) => {
         const layer =
           k === "album"
@@ -51,7 +74,26 @@ export function model3d(k, values, g, selected = -1) {
         shift.z += layer * stock * fold;
         if (wrap && i % 2 === 0) shift.z += (i === 0 ? -1 : 1) * stock * fold;
         return {
-          ...mapFace(f, (u) => u.clone().applyQuaternion(q).add(shift)),
+          ...mapFace(f, (u) => {
+            const point = u.clone().applyQuaternion(q).add(shift);
+            if (book) {
+              const s = values[2],
+                y = point.y,
+                z = point.z;
+              if ((i === 0 && j === 1) || (i === 1 && j === 1)) {
+                point.y = z * Math.sin(book);
+                point.z = z * Math.cos(book);
+              } else if (i === 1 && j === 0) {
+                point.y = y + s * Math.sin(book);
+                point.z = s * Math.cos(book);
+              } else if ((i === 1 && j === 2) || i === 2) {
+                point.y = s + (y - s) * Math.cos(book) + z * Math.sin(book);
+                point.z = z * Math.cos(book) - (y - s) * Math.sin(book);
+              }
+            }
+            if (turn && i) point.applyAxisAngle(v([0, 0, 1]), turn);
+            return point;
+          }),
           part: i,
         };
       });

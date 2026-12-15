@@ -1,3 +1,4 @@
+import { project, projects } from "./projects.js";
 import { crafts, craft } from "./crafts.js";
 import { stationery, makeStationery } from "./stationery.js";
 import { equipment, requireFit } from "./packaging.js";
@@ -314,9 +315,18 @@ export function dimension(name) {
     return [1, 500, false, true];
   return [10, 1000, false, true];
 }
-Object.assign(extra, crafts);
+Object.assign(extra, crafts, projects);
 export function generate(k, v) {
+  if (k === "popup")
+    requireFit(v[2] * 2.25 < v[1], "Reduce la profundidad del escalón.");
+  if (k === "multicapa")
+    requireFit(v[2] <= v[1], "La tapa no debe superar la altura.");
+  if (k === "cuaderno")
+    requireFit(v[2] < v[0] * 0.5, "Reduce el fondo del lomo.");
+  if (k === "maleta")
+    requireFit(v[3] < v[2] * 0.08, "Reduce la holgura de la maleta.");
   const pieces =
+    project(k, v) ||
     craft(k, v) ||
     makeStationery(k, v) ||
     solids(k, v[0]) ||

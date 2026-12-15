@@ -99,7 +99,7 @@ try {
   const start = await pic(),
     count = await f.locator("#samples button").count();
   assert.ok(count >= 2);
-  assert.equal(await f.locator("#model option").count(), 67);
+  assert.equal(await f.locator("#model option").count(), 79);
   const before = page.url();
   const initial = requests.length;
   const resources = () =>
@@ -169,7 +169,7 @@ try {
     ),
   );
   console.log(
-    "67 models, two credits, private selection, folding and mobile OK",
+    "79 models, two credits, private selection, folding and mobile OK",
   );
 } finally {
   server?.close();
