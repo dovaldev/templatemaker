@@ -1,3 +1,4 @@
+import { strips } from "./soma-strips.js";
 import { tr } from "./locale.js";
 import { bounds, layout, dist } from "./drawing.js";
 import { model3d } from "./folding/engine.js";
@@ -184,7 +185,8 @@ function candidate(k, e, r, parts, base, closed, relief) {
 }
 // Match two different cut edges by their position after folding. Internal
 // scores cannot be matched because they are absent from the cutting paths.
-export function withTabs(k, values, g, { relief = 0 } = {}) {
+export function withTabs(k, values, g, { relief = 0, stock, innerStock } = {}) {
+  const loose = k === "soma" && innerStock !== undefined;
   if (!seamsToGlue.has(k)) return g;
   const parts = g.parts || [g],
     m = model3d(k, values, g),
@@ -263,7 +265,14 @@ export function withTabs(k, values, g, { relief = 0 } = {}) {
       return Math.round((b.depth - a.depth) * 1e6);
     })[0];
     if (!pick) noRoom();
-    install(pick.p, pick.source, pick.tab, pick.poly);
+    if (loose) {
+      const mid = avg(pick.source.map(v));
+      const nearest = pick.p.marks.reduce((a, b) =>
+        v(a.at).distanceTo(mid) < v(b.at).distanceTo(mid) ? a : b,
+      );
+      pick.tab.label = nearest.label;
+      pick.p.glue.push(pick.tab);
+    } else install(pick.p, pick.source, pick.tab, pick.poly);
   }
   function noRoom() {
     throw new RangeError(
@@ -356,6 +365,7 @@ export function withTabs(k, values, g, { relief = 0 } = {}) {
       }
   for (const p of parts) Object.assign(p, bounds(p.cut.flat()));
   if (!g.parts) return g;
+  if (loose) for (const p of parts) strips(p, values[0], stock, innerStock);
   const net = layout(parts);
   if (k === "adviento") net.drawerPairs = true;
   return net;

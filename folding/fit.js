@@ -363,7 +363,7 @@ export function inspect(model, stock, tolerance, unit = "mm") {
   let travelLimit = 1;
   if (k === "soma" && model.g.adjustment && w <= 4 * stock + tolerance) {
     let clear = 0;
-    for (let i = 1; i <= 72; i++) {
+    for (let i = 1; i <= (model.g.sheets ? 100 : 72); i++) {
       const hits = contacts(model.draw(i / 100, 0, stock), stock);
       if (hits.every((hit) => hit.kind === "skin")) clear = i;
       if (hits.some((hit) => hit.kind === "cross")) {

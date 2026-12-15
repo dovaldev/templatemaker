@@ -1188,3 +1188,9 @@ aside h2 {
   background: #f6faf6;
   color: #296451;
 }
+#stripStage {
+  color: #81334a;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 8px 0;
+}

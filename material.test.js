@@ -208,7 +208,10 @@ for (const k of ["soma", "cuaderno"])
       fs.map((f) => ({ ...f, gauge: (f.gauge ?? 5) + 0.015 })),
       5.015,
     ).filter((c) => c.kind === "layers");
-    assert.equal(fs.filter((f) => f.glue).length, added[k]);
+    assert.equal(
+      fs.filter((f) => f.glue).length,
+      added[k] * (k === "soma" ? 2 : 1),
+    );
     fs.forEach((f, i) => {
       const thin = f.glue || (k === "cuaderno" && f.part !== 0);
       near(f.gauge ?? 5, thin ? 0.3 : 5);
@@ -227,3 +230,64 @@ for (const k of ["soma", "cuaderno"])
     for (const innerStock of [0, 5.1, NaN])
       assert.throws(() => forStock(k, v, { ...opts, innerStock }), RangeError);
   });
+test("Soma · 129 tiras independientes numeradas con dos alas apoyadas", () => {
+  const v = [12],
+    g = forStock("soma", v, { stock: 5, innerStock: 0.3, tolerance: 0.1 });
+  for (const format of ["A4", "Carta", "Libre"])
+    assert.equal(sheet(g, format).drawings.length, 14);
+  assert.equal(sheet(g, "Mosaico A4").tiles.length, 14);
+  assert.equal(
+    g.parts.reduce((sum, p) => sum + p.paper.fold.length, 0),
+    113,
+  );
+  const m = model3d("soma", v, g);
+  const fs = m.draw(1, 0, 5);
+  const pairs = contacts(
+    fs.map((f) => ({ ...f, gauge: (f.gauge ?? 5) + 0.01 })),
+    5.01,
+  ).filter((c) => c.kind === "layers");
+  for (const [i, p] of g.parts.entries()) {
+    const { board, paper } = p;
+    assert.equal(board.faces.length, board.voxels.length);
+    assert.equal(paper.faces.length, p.glue.length * 2);
+    assert.equal(new Set(paper.marks.map((m) => m.label)).size, p.glue.length);
+    const body = fs.filter((f) => !f.glue && f.part === i);
+    for (const tab of p.glue) {
+      assert.equal(board.marks.filter((m) => m.label === tab.label).length, 2);
+      const wings = fs.filter((f) => f.tab === tab);
+      assert.equal(wings.length, 2);
+      for (const wing of wings) {
+        const idx = fs.indexOf(wing),
+          target = fs.indexOf(body[wing.side ? tab.receiver : tab.face]);
+        assert.ok(
+          pairs.some(
+            ({ a, b }) =>
+              (a === idx && b === target) || (a === target && b === idx),
+          ),
+        );
+      }
+    }
+    const single = model3d("soma", v, g, i);
+    for (let j = 0; j <= 100; j++)
+      assert.deepEqual(
+        contacts(single.draw(j / 100, 0, 5), 5).filter(
+          (c) => c.kind !== "skin",
+        ),
+        [],
+      );
+  }
+  for (let j = 0; j <= 1000; j++)
+    assert.deepEqual(
+      contacts(m.draw(j / 1000, 0, 5), 5).filter((c) => c.kind !== "skin"),
+      [],
+      String(j),
+    );
+});
+test("Soma · tiras en módulos de 10 y 16 mm", () => {
+  for (const w of [10, 16]) {
+    const v = [w],
+      g = forStock("soma", v, { stock: 5, innerStock: 0.3, tolerance: 0.1 });
+    const m = model3d("soma", v, g);
+    assert.equal(inspect(m, 5, 0.1).limit, 1);
+  }
+});

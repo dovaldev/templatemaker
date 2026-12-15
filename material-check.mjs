@@ -94,6 +94,36 @@ try {
           }),
         ),
       );
+      if (key === "soma") {
+        await page.selectOption("#part", "0");
+        const part = forStock("soma", models.soma[1], {
+          stock: 5,
+          tolerance: 0.1,
+          innerStock: 0.3,
+        }).parts[0];
+        for (const kind of ["board", "paper"]) {
+          await page.selectOption("#vectorStock", kind);
+          assert.equal(await download("svg"), svg(part[kind]));
+          assert.equal(await download("dxf"), dxf(part[kind]));
+        }
+        await page.selectOption("#vectorStock", "all");
+        for (const [pct, stage] of [
+          [0, 1],
+          [25, 2],
+          [60, 3],
+          [100, 3],
+        ]) {
+          await page.locator("#progress").evaluate((el, n) => {
+            el.value = n;
+            el.dispatchEvent(new Event("input"));
+          }, pct);
+          assert.ok(
+            (await page.innerText("#stripStage")).startsWith(String(stage)),
+          );
+        }
+        await page.selectOption("#part", "");
+        assert.ok((await page.innerText("#stripStage")).startsWith("4"));
+      }
       await page.fill("#innerStock", "0.25");
       await page.selectOption("#unit", "cm");
       assert.equal(await page.inputValue("#innerStock"), "0.025");

@@ -78,7 +78,7 @@
     <div id="gallery"></div>
     <div class="row download">
       <a
-        href="https://github.com/dovaldev/templatemaker/releases/download/v3.7.0/Pliega-US-Letter-CC0.zip"
+        href="https://github.com/dovaldev/templatemaker/releases/download/v3.7.1/Pliega-US-Letter-CC0.zip"
         id="zip"
         >Download US Letter templates · 0.3 mm ↓ </a
       ><small>PDF · SVG · DXF</small>
@@ -156,6 +156,14 @@
           </select></label
         >
         <div id="notice" role="status"></div>
+        <label id="vectorChoice" hidden
+          ><span id="vectorLabel">SVG / DXF</span
+          ><select id="vectorStock">
+            <option value="all">All</option>
+            <option value="board">Faces</option>
+            <option value="paper">Strips</option>
+          </select></label
+        >
         <div id="actions">
           <button id="pdf"><i data-lucide="download"></i>Download PDF</button
           ><button id="svg">SVG</button><button id="dxf">DXF</button>
@@ -239,6 +247,7 @@
             </label>
           </div>
           <div id="motion">
+            <div id="stripStage" hidden></div>
             <label
               ><span>Flat </span
               ><input

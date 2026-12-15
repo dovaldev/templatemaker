@@ -46,6 +46,29 @@ export function studio() {
       uv,
       colors.layer(),
     );
+    const stage = el("stripStage");
+    stage.hidden = !model.g.sheets;
+    if (!stage.hidden)
+      stage.textContent =
+        t < 0.18
+          ? tr(
+              "1 · Coloca las tiras numeradas",
+              "1 · Position the numbered strips",
+            )
+          : t < 0.36
+            ? tr(
+                "2 · Pliega y pega la primera mitad",
+                "2 · Fold and glue the first half",
+              )
+            : t < 0.821 || model.selected >= 0
+              ? tr(
+                  "3 · Cierra los bloques y pega la otra mitad",
+                  "3 · Close the blocks and glue the other half",
+                )
+              : tr(
+                  "4 · Encaja los siete bloques",
+                  "4 · Fit the seven blocks together",
+                );
     slider.value = t * 100;
     el("percent").textContent = Math.round(t * 100) + " %";
   }
@@ -62,7 +85,11 @@ export function studio() {
       from = t;
     el("pause").disabled = false;
     function tick(now) {
-      t = clamp(from + (dir * (now - start)) / 4000, 0, limit);
+      t = clamp(
+        from + (dir * (now - start)) / (model.g.sheets ? 10000 : 4000),
+        0,
+        limit,
+      );
       draw();
       if (dir === 1 ? t < limit : t > 0) frame = requestAnimationFrame(tick);
       else stop();

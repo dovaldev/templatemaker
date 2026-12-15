@@ -107,6 +107,16 @@ export function dxf(g) {
   return data.concat(0, "ENDSEC", 0, "EOF", "").join("\r\n");
 }
 export function sheet(g, type) {
+  if (g.sheets) {
+    const sizes = g.sheets.map((p) => sheet(p, type));
+    if (!sizes.every(Boolean)) return null;
+    if (type === "Mosaico A4")
+      return {
+        tiles: sizes.flatMap((s, i) => s.tiles.map((tile) => [...tile, i])),
+      };
+    sizes.drawings = g.sheets;
+    return sizes;
+  }
   if (g.splitStock && type !== "Mosaico A4") {
     const sizes = g.parts.map((p) => sheet(p, type));
     return sizes.every(Boolean) ? sizes : null;
@@ -220,7 +230,9 @@ export async function pdf(model, size) {
     }
     if (tile) page.pushOperators(popGraphicsState());
   };
-  if (size.tiles) for (const tile of size.tiles) draw(model, [210, 297], tile);
+  if (size.tiles)
+    for (const tile of size.tiles)
+      draw(model.sheets?.[tile[2]] ?? model, [210, 297], tile);
   else if (multiple)
     (size.drawings || model.parts).forEach((g, i) => draw(g, size[i]));
   else draw(model, size);

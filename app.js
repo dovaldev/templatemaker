@@ -1,3 +1,4 @@
+import { layout } from "./drawing.js";
 import { forStock } from "./material.js";
 import { model3d } from "./folding/engine.js";
 import { inspect } from "./folding/fit.js";
@@ -15,7 +16,7 @@ import { svg, dxf, pdf, sheet } from "./files.js";
 import { dimension } from "./catalog.js";
 if (es) {
   document.querySelector("#zip").href =
-    "https://github.com/dovaldev/templatemaker/releases/download/v3.7.0/Pliega-CC0.zip";
+    "https://github.com/dovaldev/templatemaker/releases/download/v3.7.1/Pliega-CC0.zip";
   document.documentElement.lang = "es";
   const walk = document.createTreeWalker(
     document.documentElement,
@@ -323,7 +324,15 @@ function describeFit(g) {
     lines.push(
       tr("Medidas de trazado · ", "Layout dimensions · ") + changes.join(" · "),
     );
-  else
+  else if (g.sheets) {
+    const offset = mm((material.stock + g.adjustment.innerStock) / 2);
+    lines.push(
+      tr(
+        `En esquinas exteriores, pega el pliegue a ${offset} del borde hacia dentro. En las entrantes, deja que sobresalga ${offset}.`,
+        `At outside corners, position the crease ${offset} inside the edge. At inside corners, extend it ${offset} past the edge.`,
+      ),
+    );
+  } else
     lines.push(
       tr("Pestañas ajustadas al grosor.", "Tabs adjusted for thickness."),
     );
@@ -333,8 +342,8 @@ function describeFit(g) {
     lines.unshift(
       k === "soma"
         ? tr(
-            `Caras de ${outer}. Rebaja solo las solapas hasta ${inner}, incluido el pliegue. Prueba primero una pieza.`,
-            `Use ${outer} faces. Thin each glue tab and its hinge to ${inner}. Test one block first.`,
+            `Caras de ${outer}. Corta las tiras aparte en papel de ${inner}. El PDF separa los materiales.`,
+            `Use ${outer} faces. Cut separate strips from ${inner} paper. The PDF separates both materials.`,
           )
         : tr(
             `Cubierta de ${outer} (1). Usa ${inner} para hojas, bolsillos, solapas y faja (2–6).`,
@@ -511,6 +520,24 @@ function render() {
       ? display(g.adjustment.values[5], unit())
       : "";
 
+  $("#vectorChoice").hidden = !g?.sheets;
+  if (k === "soma") {
+    $("#guide").textContent = g?.sheets
+      ? tr(
+          "Empareja cada tira con los dos bordes del mismo número en su bloque. Pliega por la línea central azul o en sentido contrario si es naranja. Deja lisas las tiras sin línea. Pega una mitad por dentro, cierra el bloque y pega la otra mitad. Prueba un bloque primero.",
+          "Match each strip to the two edges with the same number on its block. Fold on blue lines, reverse orange folds and leave unscored strips flat. Glue one half inside, close the block and glue the other half. Test one block first.",
+        )
+      : tr(models[k][2], templates[k][1]);
+    if (g?.sheets)
+      Array.from($("#vectorStock").options).forEach(
+        (opt, i) =>
+          (opt.textContent = [
+            tr("Todo", "All"),
+            tr("Caras", "Faces") + " · " + material.stock + " mm",
+            tr("Tiras", "Strips") + " · " + material.innerStock + " mm",
+          ][i]),
+      );
+  }
   material.report = describeFit(g);
   const valid = !!g;
   const parts = g?.parts || [];
@@ -641,18 +668,32 @@ $("#share").onclick = async () => {
 for (const id of ["pdf", "svg", "dxf"])
   $("#" + id).onclick = async () => {
     const a = document.createElement("a");
+    const layer =
+      id !== "pdf" && drawing.sheets ? $("#vectorStock").value : "all";
+    let vector = drawing;
+    if (layer !== "all") {
+      const stockParts = (drawing.parts ?? [drawing]).map((p) => p[layer]);
+      vector =
+        stockParts.length === 1
+          ? stockParts[0]
+          : {
+              ...layout(stockParts),
+              stockLabel: stockParts[0].stockLabel.split(" - ").at(-1),
+            };
+    }
     a.download =
       "pliega-" +
       k +
       (drawing === g ? "" : "-pieza-" + (Number($("#part").value) + 1)) +
+      (layer === "all" ? "" : "-" + layer) +
       "-CC0." +
       id;
     const data =
       id === "pdf"
         ? await pdf(drawing, page)
         : id === "svg"
-          ? svg(drawing)
-          : dxf(drawing);
+          ? svg(vector)
+          : dxf(vector);
     a.href = URL.createObjectURL(
       new Blob([data], {
         type: {

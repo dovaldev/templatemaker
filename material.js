@@ -219,14 +219,21 @@ export function forStock(
         k === "soma"
           ? "Faces / Caras " +
             t +
-            " mm - Thin tabs / Rebajar solapas " +
+            " mm - Separate strips / Tiras aparte " +
             inner +
             " mm"
           : cover + " - " + pages;
       g.parts.forEach((p, i) => {
         p.stockLabel = k === "soma" ? g.stockLabel : i ? pages : cover;
+        if (k === "soma") {
+          const block = "Block / Bloque " + (i + 1) + " - ";
+          p.board.stockLabel = block + "Faces / Caras " + t + " mm";
+          p.paper.stockLabel = block + "Strips / Tiras " + inner + " mm";
+          p.sheets = [p.board, p.paper];
+        }
       });
       g.splitStock = k === "cuaderno";
+      if (k === "soma") g.sheets = g.parts.flatMap((p) => p.sheets);
     }
     g.adjustment = profile;
     return g;

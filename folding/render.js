@@ -130,7 +130,7 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv, mixer) {
   const light = V(-0.35, -0.52, 0.8).normalize();
   for (const [
     index,
-    { points, holes, style, part, outline, gauge },
+    { points, holes, style, part, outline, gauge, side: wing },
   ] of faces.entries()) {
     let coords = uv?.[index];
     const normal = V();
@@ -174,7 +174,12 @@ export function paint(canvas, faces, stock, az, el, zoom, texture, uv, mixer) {
         : points.length === 3
           ? [0, 1, 2]
           : [0, 1, 2, 0, 2, 3];
-    const base = material ? [227, 220, 210] : palette[part % palette.length];
+    const base =
+      wing !== undefined && !material
+        ? [255, 249, 218]
+        : material
+          ? [227, 220, 210]
+          : palette[part % palette.length];
     const color = (f) =>
       base.reduce(
         (c, n, i) => c | (Math.min(255, Math.round(n * f)) << (8 * i)),

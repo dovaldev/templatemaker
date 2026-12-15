@@ -1,3 +1,4 @@
+import { attach } from "../soma-strips.js";
 import { foldedTabs } from "./tabs.js";
 import { allowance } from "./layers.js";
 import { register } from "./sequence.js";
@@ -12,7 +13,8 @@ export function model3d(k, values, g, selected = -1) {
   const plans = parts.map((p, i) => {
     const start = v(g.faces[at][0]).sub(v(p.faces[0][0]));
     at += p.faces.length;
-    if (p.glue?.length)
+    if (p.paper) p = { ...p, faces: p.board.faces };
+    else if (p.glue?.length)
       p = {
         ...p,
         extension: p.faces.at(-1),
@@ -23,6 +25,9 @@ export function model3d(k, values, g, selected = -1) {
   });
   let offsets;
   function draw(t, explode = 0, stock = 0, includeTabs = false) {
+    const loose = !!parts[0]?.paper;
+    const time = t;
+    if (loose) t = Math.max(0, (t - 0.36) / 0.64);
     const inner = stock ? (g.adjustment?.innerStock ?? stock) : 0;
     const popup = k === "popup" && selected < 0 && !explode;
     const spin = k === "carrusel" && selected < 0;
@@ -216,7 +221,8 @@ export function model3d(k, values, g, selected = -1) {
               p.addScaledVector(delta, gauge);
         }
     }
-    if (includeTabs && !groups[0]?.some((f) => f.glue)) {
+    if (loose && includeTabs) attach(groups, plans, time, stock, inner, fold);
+    else if (includeTabs && !groups[0]?.some((f) => f.glue)) {
       for (const f of foldedTabs(
         groups.flat(),
         parts,
@@ -227,7 +233,7 @@ export function model3d(k, values, g, selected = -1) {
       ))
         groups[f.part].push(f);
     }
-    if (multi) register(groups, k, travel, stock, wrap);
+    if (multi) register(groups, k, loose ? time : travel, stock, wrap);
     if (!staged && explode > 0 && selected < 0 && groups.length > 1) {
       const centers = groups.map((group) =>
         avg(group.flatMap((f) => f.points)),
@@ -252,6 +258,7 @@ export function model3d(k, values, g, selected = -1) {
   }
   return {
     plans,
+    selected,
     draw: parts.some((p) => p.glue?.length) ? assembly : draw,
     k,
     values,
